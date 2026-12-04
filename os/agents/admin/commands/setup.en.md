@@ -162,6 +162,23 @@ This is where the technical level goes up, and that has to be said first:
 In both cases you **don't need** to have finished this phase to use the system on the repo: say so,
 and propose Phase 5.
 
+## Phase 4b — Link the supervisor hook
+
+The core ships a hook that reminds supervisor, skill and closing line on every message
+(`tools/hooks/supervisor.sh`, rules in `os/kernel/core.en.md`). Register it in the instance's
+`.claude/settings.json`:
+
+```bash
+python3 tools/hooks/link-hook.py
+```
+
+The step registers the hook as `UserPromptSubmit`, keeping the keys and hooks already there and
+without duplicating it: it can be run again. If the existing file is not valid JSON, the script
+stops without writing: say so and have the file fixed. `.claude/settings.json` stays the
+instance's own: it is not in the MANIFEST and the pull never touches it.
+
+On Windows without bash the hook does not run: warn the person and skip the step.
+
 ## Phase 5 — Check
 
 Run these and comment on each in one line, translated into language people can understand:
@@ -170,7 +187,10 @@ Run these and comment on each in one line, translated into language people can u
 python3 tools/osctl/osctl.py status
 python3 scripts/audit/link-lint.py
 python3 scripts/audit/system-health.py
+echo '{}' | bash tools/hooks/supervisor.sh
 ```
+
+The last command must print the supervisor reminder and exit 0.
 
 If `status` flags people without an email, report it here, not before.
 
@@ -191,7 +211,7 @@ Always close with this block, even if the interview was interrupted halfway thro
 
 ```
 ✅ Configured
-   Company: {name} · language: {it|en} · LLM: {local|cloud|hybrid} · {N} people · {N} integrations connected
+   Company: {name} · language: {it|en} · LLM: {local|cloud|hybrid} · {N} people · {N} integrations connected · supervisor hook: {linked|skipped}
 
 ⏳ Still open (does not block using the system)
    • {what} — {who/how}
