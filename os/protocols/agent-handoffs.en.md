@@ -13,7 +13,7 @@ sales ──won──────────▶ delivery (new-partner)      del
 sales ──won──────────▶ finance (invoicing)         delivery ──feature req─▶ product
 sales ──feature req──▶ product (evaluate-request)  delivery ──critical────▶ ceo
 sales ──contract─────▶ compliance (contract-review)
-sales ──clauses──────▶ legal                       legal ──clause outcome─▶ sales
+sales ──clauses──────▶ compliance                  sales ──privacy/ToS──▶ legal
 product ──approved spec──▶ cto (estimate)          cto ──estimates/limits─▶ product
 product ──compliance-impact▶ compliance            cto ──controls impact──▶ compliance
 product ──shipped────▶ marketing (launch-plan)     cto ──critical risk────▶ ceo
