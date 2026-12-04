@@ -106,5 +106,74 @@ class ExportRun(unittest.TestCase):
         self.assertIn("os/b.md", r.stdout)
 
 
+CORE_YAML = """target: "../tpl"
+include:
+  - os
+  - tools
+template_owned:
+  - "config/**"
+deny_terms:
+  - "Acmecorp"
+"""
+
+CORE_FILES = ("os/protocols/p.md", "tools/rag/x.py", "os/kernel/core.md")
+
+
+class ExportSkipsCore(unittest.TestCase):
+    """Il core arriva alle istanze col sync (ADR-008): l'export non lo riporta nel template."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.src = os.path.join(self.tmp, "src")
+        self.tpl = os.path.join(self.tmp, "tpl")
+        _write(os.path.join(self.src, "config", "export.yaml"), CORE_YAML)
+        _write(os.path.join(self.src, "config", "company.yaml"), "company:\n  short_name: Zetaco\n")
+        _write(os.path.join(self.src, "config", "people.yaml"), "people: {}\n")
+        _write(os.path.join(self.src, "config", "acl.yaml"), "zones: {}\n")
+        _write(os.path.join(self.src, "tools", "core", "MANIFEST"),
+               "# version 1.0.0\n" + "".join("%s  %s\n" % ("0" * 64, f) for f in CORE_FILES[:2]
+                                           ) + "%s  %s\n" % ("0" * 64, CORE_FILES[2]))
+        for f in CORE_FILES:
+            _write(os.path.join(self.src, f), "istanza\n")
+            _write(os.path.join(self.tpl, f), "template\n")
+        _write(os.path.join(self.src, "tools", "core", "sync.py"), "istanza\n")
+        _write(os.path.join(self.tpl, "tools", "core", "sync.py"), "template\n")
+        _write(os.path.join(self.src, "os", "protocols", "p.en.md"), "istanza\n")
+        _write(os.path.join(self.tpl, "os", "protocols", "p.en.md"), "template\n")
+        _write(os.path.join(self.src, "os", "noncore.md"), "nuovo non core\n")
+        _write(os.path.join(self.src, "os", "agents", "extra", "AGENT.md"), "agente d'istanza\n")
+        _write(os.path.join(self.src, "os", "local", "v.md"), "variante\n")
+        subprocess.run(["git", "init", "-q", self.tpl], check=True)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def _run(self, *args):
+        return subprocess.run([sys.executable, OSCTL, "--repo", self.src, "export-template"] + list(args),
+                              capture_output=True, text=True)
+
+    def test_core_paths_reads_manifest(self):
+        from lib.export_template import core_paths  # noqa: E402
+        self.assertEqual(core_paths(self.src), set(CORE_FILES))
+        self.assertEqual(core_paths(self.tmp), set())
+
+    def test_dry_run_lists_noncore_only(self):
+        r = self._run()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for f in CORE_FILES + ("tools/core/sync.py", "os/protocols/p.en.md"):
+            self.assertNotIn(f, r.stdout)
+        self.assertIn("os/noncore.md", r.stdout)
+        self.assertIn("os/agents/extra/AGENT.md", r.stdout)
+        self.assertNotIn("os/local", r.stdout)
+
+    def test_apply_leaves_core_bytes(self):
+        r = self._run("--apply")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for f in CORE_FILES + ("tools/core/sync.py", "os/protocols/p.en.md"):
+            self.assertEqual(open(os.path.join(self.tpl, f)).read(), "template\n", f)
+        self.assertTrue(os.path.exists(os.path.join(self.tpl, "os", "noncore.md")))
+        self.assertFalse(os.path.exists(os.path.join(self.tpl, "os", "local")))
+
+
 if __name__ == "__main__":
     unittest.main()

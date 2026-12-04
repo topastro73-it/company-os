@@ -28,6 +28,8 @@ zero dati dell'istanza privata sorgente. La derivazione deve essere meccanica, n
      `company/`, `vault/`, `system/`, `zones/*/context/`, il brand kit placeholder, `i18n-parity`)
      hanno contenuto proprio nel template: l'export non li tocca e segnala se il gemello qui è
      cambiato, perché il porting lì è a mano;
+   - il core (agenti, skill, protocolli elencati nel MANIFEST di `tools/core/`, modulo RAG, kernel comune) non
+     passa dall'export: arriva alle istanze da company-os con il sync (ADR-008); `os/local/` non esce mai;
    - nessun commit e nessun push.
 4. **Nel clone del template**: traduci i file "da tradurre" e ritraduci quelli "da ritradurre"
    (`os/protocols/language.md` §4), aggiorna `system/CHANGELOG.md` del template (nuova versione,

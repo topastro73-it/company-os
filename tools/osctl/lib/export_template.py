@@ -26,6 +26,29 @@ MARK_RE = re.compile(r"(?:<!--|#|//)\s*@instance(-begin|-end)?(?![\w-])")
 TEXT_EXT = {".md", ".py", ".sh", ".js", ".yml", ".yaml", ".txt", ".html", ".css", ".json", ""}
 
 
+# Radici interamente del core: arrivano alle istanze col sync (ADR-008), mai dall'export.
+CORE_OWNED = ["tools/core/**", "tools/rag/**", "os/kernel/**"]
+# Mai nel template: le varianti d'istanza non escono.
+DEFAULT_EXCLUDE = ["os/local/**"]
+CORE_MANIFEST = "tools/core/MANIFEST"
+
+
+def core_paths(repo):
+    """Percorsi del core elencati in `tools/core/MANIFEST` (righe `sha256  percorso`)."""
+    try:
+        with open(os.path.join(repo, CORE_MANIFEST), encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return set()
+    paths = set()
+    for line in lines:
+        if line.strip() and not line.startswith("#"):
+            parts = line.split(None, 1)
+            if len(parts) == 2:
+                paths.add(parts[1].strip())
+    return paths
+
+
 def _match(path, patterns):
     for pat in patterns:
         if fnmatch.fnmatch(path, pat):
@@ -119,8 +142,11 @@ def leak_scan(root, terms, skip=()):
 
 def plan_export(repo, ecfg, target):
     include = ecfg.get("include") or []
-    exclude = ecfg.get("exclude") or []
-    owned = ecfg.get("template_owned") or []
+    exclude = list(ecfg.get("exclude") or []) + DEFAULT_EXCLUDE
+    manifest = core_paths(repo)
+    # le varianti .en.md dei file del core sono core anch'esse
+    core = sorted(manifest | {p[:-3] + ".en.md" for p in manifest if p.endswith(".md")})
+    owned = list(ecfg.get("template_owned") or []) + CORE_OWNED + core
 
     src = {}
     for rel in _walk(repo, include):

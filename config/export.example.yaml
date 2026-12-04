@@ -23,6 +23,7 @@ exclude:
   - "**/node_modules/**"
   - "**/__pycache__/**"
   - "**/.DS_Store"
+  - "os/local/**"   # varianti d'istanza del core: non escono mai
 
 # File che nel template hanno contenuto proprio: l'export non li sovrascrive né li cancella.
 template_owned:
@@ -37,6 +38,12 @@ template_owned:
   - "vault/**"
   - "system/**"
   - "zones/*/context/**"
+  # Core: arriva alle istanze da company-os con il sync (ADR-008), non dall'export.
+  # Il resto del core (agenti, skill, protocolli del MANIFEST) è escluso in automatico
+  # leggendo `tools/core/MANIFEST`.
+  - "tools/core/**"
+  - "tools/rag/**"
+  - "os/kernel/**"
 
 # Leak-scan: oltre a questi termini l'export aggiunge da solo ragione sociale, nome breve e
 # dominio (company.yaml), nomi ed email delle persone (people.yaml) e gli slug dei clienti
