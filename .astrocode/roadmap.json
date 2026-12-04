@@ -6,8 +6,12 @@
       "number": 1,
       "name": "Distribuzione del core: meccanismo del modulo RAG (master, MANIFEST, sync.py) esteso ad agenti, skill, protocolli e regole del kernel, con company-os come master",
       "slug": "01-distribuzione-del-core-meccanismo-del",
-      "status": "verified",
-      "milestone": 2
+      "status": "complete",
+      "milestone": 2,
+      "accepted_by": "claude (remote session)",
+      "accepted_kind": "agent",
+      "accepted_at": "2026-12-04T10:43:12.456Z",
+      "cited_evidence": "Andrea in the project thread, message cmsg_01J9kaA4JWKpnMibFoCJ7bEETcYmGsoQWcmvTYNMWGfR69: 'accetta la fase 1 e unisci la PR 3'"
     },
     {
       "number": 2,
