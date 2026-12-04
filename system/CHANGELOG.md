@@ -4,6 +4,41 @@ Ogni modifica ai file di sistema (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tool
 una entry qui nello stesso commit. Categorie: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distribuirla su Drive.
 
+## [0.11.0] — feat: distribuzione del core da company-os
+
+- feat(core): company-os è l'unico master del core: agenti, skill, protocolli, regole comuni del kernel
+  e modulo RAG. Un solo `tools/core/MANIFEST` (righe `sha256  percorso` e `# version`), con una sola
+  versione, quella di questo changelog. `tools/core/sync.py` tira il core con `--from` (cartella o URL
+  `.tar.gz`), verifica con `--check` (exit 1 se un file del core è modificato o manca, e sul master se
+  la versione del MANIFEST non è l'ultima di questo changelog) e rigenera il MANIFEST con
+  `--update-manifest`, permesso solo al master. L'opzione `--to` è tolta: il sync verso una cartella
+  non esiste più. Protocollo in `os/protocols/sync.md`.
+- feat(rag): il modulo RAG vive in `tools/rag/` (con i wrapper `rag-index.py`, `rag-embed.py`,
+  `rag-search.py`, `rag-refresh.py`) ed è parte del core; company-os è il suo master, senza `VERSION`
+  e `sync` propri. Il profilo dei pattern resta d'istanza in `config/rag-profile.json`; l'indice
+  `system/rag/` è ignorato da git.
+- change(kernel): le regole comuni del kernel stanno in `os/kernel/core.md` (e `core.en.md`). Le
+  varianti d'istanza vanno in `os/local/`, che il sync non legge e non scrive mai. `.gitignore`:
+  `local/` diventa `/local/`.
+- change(admin): `/admin export-template` non esporta più il core (agenti, skill, protocolli, kernel
+  comune, RAG): l'istanza nuova lo riceve con il sync. `/admin setup` indica il primo pull del core.
+- feat(ci): `.github/workflows/core-sync.yml` gira ogni notte e a mano, tira il core, apre o aggiorna
+  la PR "core vX.Y.Z" dal branch `core-sync`, richiama `audit.yml` e unisce solo se è verde.
+  `audit.yml` è richiamabile e ha il passo bloccante `python3 tools/core/sync.py --check`.
+- Migrazione per le istanze esistenti:
+  1. Sposta in `os/local/` le varianti proprie oggi dentro `os/agents/`, `os/skills/`, `os/protocols/`.
+  2. Copia dal template `.github/workflows/core-sync.yml` e lo step `--check` di `audit.yml`: i
+     workflow non arrivano col sync.
+  3. Nelle impostazioni del repo attiva "Allow GitHub Actions to create and approve pull requests".
+  4. `.gitignore`: sostituisci `local/` con `/local/` e aggiungi `system/rag/`.
+  5. Prima esecuzione: `python3 <clone>/tools/core/sync.py --root . --from <clone>`, poi
+     `python3 tools/core/sync.py --check`.
+  6. Dopo la prima PR del sync rimuovi a mano i vecchi percorsi del RAG: `scripts/rag/`,
+     `scripts/rag-*.py`, i `tools/rag/rag-*.py` di layout diverso e il `MANIFEST` e il `VERSION` del
+     modulo. Il sync non cancella ciò che non conosce.
+  7. L'istanza che oggi è master del RAG imposta `"master": false` in `config/rag-profile.json`: il
+     master è company-os e il workflow si ferma se trova `"master": true`.
+
 ## [0.10.0] — feat: pianificazione con astro-code e roadmap del core comune
 
 - feat(system): il repo adotta [astro-code](https://github.com/uublive/astro-code) per pianificare il
