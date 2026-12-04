@@ -83,3 +83,4 @@ folder (`10-Commerciale/`, `20-Clienti/{slug}/`).
 | `finance` | Deal won → invoicing and collections |
 | `ceo` | Strategic deal >€50k or discount requested |
 | `compliance` | Contract to review / RFP with certification requirements |
+| `legal` | A customer's questions on privacy or terms of service |

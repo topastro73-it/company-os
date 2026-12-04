@@ -9,8 +9,8 @@ Drafts and analysis, never a definitive legal opinion.
 - Counterparty · the text (if review) or the key terms (if draft)
 
 ## Steps
-1. Load previous contracts with the same counterparty (`clienti/{slug}/contratti/` if partner —
-   restricted ACL) and the standard templates; consistency with clauses already negotiated.
+1. Load previous contracts with the same counterparty (`vault/contratti/{slug}/` if partner —
+   🔴, restricted access) and the standard templates; consistency with clauses already negotiated.
 2. **Review checklist**:
    - clear subject matter and consideration · term, renewal, termination · SLAs and penalties ·
      limitation of liability (cap, exclusions) · IP (who owns what) ·
@@ -43,7 +43,7 @@ counterparty: {slug}
 
 ## Destination
 Analysis: `compliance` zone → `audits/contract-{controparte}-{YYYY-MM-DD}.md`.
-The signed contract (🔴) goes ONLY in `clienti/{slug}/contratti/` or `vault/`.
+The signed contract (🔴) goes ONLY in `vault/contratti/{slug}/` (or `70-Contratti-Riservati/` on Drive); `20-Clienti/{slug}/contratti/` holds only a README pointer.
 Commit (admin): `[compliance] contract: review {controparte}`.
 
 ## Handoff

@@ -34,7 +34,7 @@ owner-delivery: {persona}
 target-pmi: 40
 ---
 # {Nome Partner}
-## Contatti  ## Contratto (rif. clienti/{slug}/contratti/ 🔴)
+## Contatti  ## Contratto (rif. a `vault/contratti/{slug}/` 🔴, mai il testo)
 ## Onboarding 90gg — checklist per fase (task, owner, deadline, stato)
 ## Timeline  ## Note
 ```

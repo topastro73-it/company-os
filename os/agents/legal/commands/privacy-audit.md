@@ -11,7 +11,7 @@ Nessuno. Cadenza consigliata: annuale, o dopo una nuova funzione che tratta dati
    (da `zones/_root/context/` e `compliance/`).
 2. Valuta la base legale di ogni trattamento (consenso, contratto, legittimo interesse).
 3. Verifica: informativa aggiornata, consenso per i cookie, accordi con i fornitori (DPA),
-   politica di conservazione dei dati. Un fornitore senza valutazione è un flag: handoff a
+   politica di conservazione dei dati. I DPA si leggono soltanto: la loro verifica resta a `compliance`. Un fornitore senza valutazione è un flag: handoff a
    `/compliance vendor-assessment`.
 4. Elenca gap e rischi per gravità, ognuno con un'azione, un owner e una scadenza.
 5. Proponi il piano di rimedio.

@@ -11,7 +11,7 @@ None. Recommended cadence: yearly, or after a new feature that processes persona
    (from `zones/_root/context/` and `compliance/`).
 2. Assess the legal basis of each processing (consent, contract, legitimate interest).
 3. Verify: up-to-date privacy notice, cookie consent, agreements with vendors (DPA), data
-   retention policy. A vendor without an assessment is a flag: hand off to
+   retention policy. DPAs are read only: verifying them stays with `compliance`. A vendor without an assessment is a flag: hand off to
    `/compliance vendor-assessment`.
 4. List gaps and risks by severity, each with an action, an owner and a deadline.
 5. Propose the remediation plan.

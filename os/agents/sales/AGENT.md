@@ -83,3 +83,4 @@ Drive (`10-Commerciale/`, `20-Clienti/{slug}/`).
 | `finance` | Deal won → fatturazione e incassi |
 | `ceo` | Deal strategico >€50k o discount richiesto |
 | `compliance` | Contratto da rivedere / RFP con requisiti certificazioni |
+| `legal` | Domande di un cliente su privacy o termini di servizio |

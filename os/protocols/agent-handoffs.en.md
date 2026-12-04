@@ -28,6 +28,7 @@ ceo ──role/hiring────▶ hr                          hr ──role t
 hr ──person hired────▶ admin (onboard-person)      hr ──contract──────────▶ compliance
 hr ──training/policy─▶ compliance                  hr ──hiring budget─────▶ finance
 legal ──contract review▶ compliance (contract-review)
+hr ──legal question──▶ legal                       legal ──people opinion▶ hr
 compliance ──privacy/IP/ToS/legal risk▶ legal      legal ──strategic risk─▶ ceo
 judge ◀──outgoing number or status fact── finance / sales / delivery / ceo / cos
 judge ──discrepancy──▶ finance (realign)           judge ──blocked number─▶ ceo

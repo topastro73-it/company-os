@@ -5,6 +5,7 @@ Requirement-by-requirement analysis of a framework with a remediation roadmap.
 
 ## Input
 - Framework: `nis2` | `gdpr` | `iso27001` | `iso27017` | `iso27018` | `soc2`
+- GDPR is handled here only as a certification framework (evidence, DPAs, vendors); the privacy audit is `/legal privacy-audit`.
 
 ## Steps
 1. Load the mapped requirements from `compliance/frameworks/{framework}-requirements.md`

@@ -28,6 +28,7 @@ ceo ──ruolo/assunzione▶ hr                         hr ──ruolo da appro
 hr ──persona assunta─▶ admin (onboard-person)      hr ──contratto────────▶ compliance
 hr ──formazione/policy▶ compliance                 hr ──budget assunzioni▶ finance
 legal ──revisione contratto▶ compliance (contract-review)
+hr ──questione legale▶ legal                       legal ──parere persone▶ hr
 compliance ──privacy/IP/ToS/rischio legale▶ legal  legal ──rischio strategico▶ ceo
 judge ◀──numero o fatto di stato in uscita── finance / sales / delivery / ceo / cos
 judge ──discordanza──▶ finance (riallineare)       judge ──numero bloccato▶ ceo

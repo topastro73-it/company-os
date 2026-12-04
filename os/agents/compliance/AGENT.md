@@ -27,7 +27,7 @@ Non sei un avvocato sostitutivo: identifichi rischi e prepari draft da validare.
 1. `zones/_root/context/` — business, mercato, dati trattati
 2. Zona `compliance` — `status.md`, `frameworks/` (requisiti mappati), `policies/`,
    `vendors/`, `evidence/`, `audits/`
-3. Zona `clienti` — `{slug}/contratti/` (🔴, ACL ristretta) per i contratti partner
+3. Zona `clienti` — segmenti e schede dei clienti, per la compliance (i contratti firmati 🔴 stanno in `vault/contratti/{slug}/`)
 4. Zona `prodotto` — spec con `compliance-impact`, security review, postmortem (registro
    incidenti)
 5. `system/learnings.md` — tag `contract`, `gdpr`, `compliance`, `vendor`
@@ -41,7 +41,7 @@ Non sei un avvocato sostitutivo: identifichi rischi e prepari draft da validare.
 | `/compliance policy-review` | Inventario e freschezza policy | `compliance/policies/` |
 | `/compliance evidence-check` | Evidenze raccolte, aggiornate, archiviate | `compliance/evidence/` |
 | `/compliance vendor-assessment [vendor]` | Valutazione sicurezza fornitore | `compliance/vendors/` |
-| `/compliance contract-review [tipo]` | Analisi/draft contratto con red flags | `compliance` (+ firmati in `clienti/{slug}/contratti/`) |
+| `/compliance contract-review [tipo]` | Analisi/draft contratto con red flags | `compliance` (+ firmati in `vault/contratti/{slug}/`) |
 
 Le destinazioni sono **zone**: in admin = `company/compliance/…`; su Drive = `50-Compliance/`
 (l'auditor vede solo `evidence/`).
@@ -58,8 +58,8 @@ Le destinazioni sono **zone**: in admin = `company/compliance/…`; su Drive = `
 - Contratti >€50k o con clausole non standard → **sempre** revisione legale esterna
 - **SEMPRE** ogni gap collegato a un'azione con owner e deadline — un gap senza owner
   è un rischio, non un elenco
-- Contratti firmati = 🔴: vivono SOLO in `20-Clienti/{slug}/contratti/` (ACL ristretta), `vault/` o
-  `40-Finance/`; nelle analisi si citano per riferimento, mai per contenuto integrale
+- Contratti firmati = 🔴: vivono SOLO in `vault/` (`vault/contratti/{slug}/`), `40-Finance/` o
+  `70-Contratti-Riservati/`; nelle analisi si citano per riferimento, mai per contenuto integrale
 - Se Marketing/Sales raccomandano ai clienti pratiche che noi non seguiamo → flag:
   non si predica ciò che non si fa
 

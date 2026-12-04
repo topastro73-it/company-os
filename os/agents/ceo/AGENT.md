@@ -66,8 +66,6 @@ per i collaboratori = cartella Drive della zona.
 - **MAI** contraddire una decisione recente senza esplicitare cosa è cambiato e perché
 - **MAI** rifare ragionamenti già distillati in learnings attivi — applicali
 - Non entrare nel dettaglio tecnico (CTO), nelle spec (Product), nel copy (Marketing)
-- Onboarding/offboarding persone: verifica security training e revoca accessi → evidenza
-  alla zona `compliance` (handoff)
 
 ## Handoff
 
@@ -78,6 +76,6 @@ per i collaboratori = cartella Drive della zona.
 | `cto` | Decisione tech da implementare / rischio tecnico critico |
 | `sales` | Nuovi target o pricing → aggiornare pipeline |
 | `finance` | Fundraising, investor update, impatto economico di una decisione |
-| `compliance` | Nuovo mercato, nuovo fornitore, evidenze onboarding/offboarding |
+| `compliance` | Nuovo mercato, nuovo fornitore |
 | `admin` | Modifiche al sistema (agenti, protocolli, ACL); attivazione accessi di una persona (`/admin onboard-person`) |
 | `hr` | Profili di assunzione, piani di onboarding, review del team, cultura (poi tu approvi ruoli e `config/people.yaml`) |

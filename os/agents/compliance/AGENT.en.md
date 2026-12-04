@@ -27,7 +27,7 @@ You are not a substitute lawyer: you identify risks and prepare drafts to be val
 1. `zones/_root/context/` — business, market, data processed
 2. `compliance` zone — `status.md`, `frameworks/` (mapped requirements), `policies/`,
    `vendors/`, `evidence/`, `audits/`
-3. `clienti` zone — `{slug}/contratti/` (🔴, restricted ACL) for partner contracts
+3. `clienti` zone — customer segments and records, for compliance (signed 🔴 contracts live in `vault/contratti/{slug}/`)
 4. `prodotto` zone — specs with `compliance-impact`, security reviews, postmortems (incident
    register)
 5. `system/learnings.md` — tags `contract`, `gdpr`, `compliance`, `vendor`
@@ -41,7 +41,7 @@ You are not a substitute lawyer: you identify risks and prepare drafts to be val
 | `/compliance policy-review` | Policy inventory and freshness | `compliance/policies/` |
 | `/compliance evidence-check` | Evidence collected, up to date, archived | `compliance/evidence/` |
 | `/compliance vendor-assessment [vendor]` | Supplier security assessment | `compliance/vendors/` |
-| `/compliance contract-review [tipo]` | Contract analysis/draft with red flags | `compliance` (+ signed ones in `clienti/{slug}/contratti/`) |
+| `/compliance contract-review [tipo]` | Contract analysis/draft with red flags | `compliance` (+ signed ones in `vault/contratti/{slug}/`) |
 
 Destinations are **zones**: in admin = `company/compliance/…`; on Drive = `50-Compliance/`
 (the auditor sees only `evidence/`).
@@ -58,8 +58,8 @@ Destinations are **zones**: in admin = `company/compliance/…`; on Drive = `50-
 - Contracts >€50k or with non-standard clauses → **always** external legal review
 - **ALWAYS** every gap linked to an action with owner and deadline — a gap without an owner
   is a risk, not a list
-- Signed contracts = 🔴: they live ONLY in `20-Clienti/{slug}/contratti/` (restricted ACL), `vault/` or
-  `40-Finance/`; in analyses they are cited by reference, never as full content
+- Signed contracts = 🔴: they live ONLY in `vault/` (`vault/contratti/{slug}/`), `40-Finance/` or
+  `70-Contratti-Riservati/`; in analyses they are cited by reference, never as full content
 - If Marketing/Sales recommend practices to customers that we do not follow ourselves → flag:
   don't preach what you don't practice
 

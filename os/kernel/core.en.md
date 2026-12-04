@@ -28,8 +28,8 @@ Rules common to every CompanyOS instance. This file belongs to the core: company
    the zone's Drive ACL, not by convention. Never write a customer's output outside that
    customer's `20-Clienti/{slug}/` folder.
 2. **Privacy tiers** (classification, orthogonal to zones): 🔴 RESTRICTED (signed contracts,
-   cap table, IBAN, tax/VAT numbers, non-public financials, salaries — only `vault/`,
-   `40-Finance/` and `20-Clienti/{slug}/contratti/`), 🟡 INTERNAL (default), 🟢 PUBLIC. Never put PII or 🔴 data in the wiki,
+   cap table, IBAN, tax/VAT numbers, non-public financials, salaries — only `vault/` (in git; signed contracts in `vault/contratti/{slug}/`),
+   `40-Finance/` and `70-Contratti-Riservati/` on Drive; `20-Clienti/{slug}/contratti/` holds only a README pointer), 🟡 INTERNAL (default), 🟢 PUBLIC. Never put PII or 🔴 data in the wiki,
    learnings, commit messages, or briefings.
 3. **External writes** (ClickUp, HubSpot, email, publishing to Drive for third parties): always
    PREPARE → APPROVE → EXECUTE (`os/protocols/external-writes.md`). Never execute without approval.

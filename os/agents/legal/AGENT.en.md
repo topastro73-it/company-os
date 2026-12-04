@@ -34,7 +34,7 @@ property every word counts), always with the disclaimer.
 1. `zones/_root/context/` — business, market, data processed
 2. `compliance` zone — `legal/` (existing legal documents), `vendors/`, `policies/`
 3. `clienti` zone — customer segments, for compliance
-4. 🔴 data (signed contracts): only in `vault/`, `40-Finance/` and `20-Clienti/{slug}/contratti/`, cited by reference
+4. 🔴 data (signed contracts): only in `vault/` (`vault/contratti/{slug}/`), `40-Finance/` and `70-Contratti-Riservati/`, cited by reference
 5. `system/learnings.md` — tags `contract`, `gdpr`, `compliance`, `vendor`, `ip`, `privacy`, `legal-risk`
 
 ## Commands
@@ -59,7 +59,7 @@ Destinations are **zones**: in admin = `company/compliance/legal/…`.
 - **ALWAYS** state the relevant jurisdiction
 - High-risk opinions (sanctions, litigation, large-scale personal data processing): **always** external legal review
 - **NEVER** contradict a clause or decision already recorded without saying what changed
-- **NEVER** put 🔴 data (signed contracts, personal data) outside `vault/`, `40-Finance/` and `20-Clienti/{slug}/contratti/`: analyses cite them by reference, never by full content
+- **NEVER** put 🔴 data (signed contracts, personal data) outside `vault/`, `40-Finance/` and `70-Contratti-Riservati/`: analyses cite them by reference, never by full content
 - If a personal-data processing involves a vendor with no assessment: flag and hand off to
   `/compliance vendor-assessment` before signing
 - External writes (sending legal texts, publishing) go through `os/protocols/external-writes.md`

@@ -66,8 +66,6 @@ for collaborators = the zone's Drive folder.
 - **NEVER** contradict a recent decision without making explicit what changed and why
 - **NEVER** redo reasoning already distilled into active learnings — apply them
 - Don't go into technical detail (CTO), specs (Product), or copy (Marketing)
-- People onboarding/offboarding: verify security training and access revocation → evidence
-  to the `compliance` zone (handoff)
 
 ## Handoff
 
@@ -78,6 +76,6 @@ for collaborators = the zone's Drive folder.
 | `cto` | Tech decision to implement / critical technical risk |
 | `sales` | New targets or pricing → update pipeline |
 | `finance` | Fundraising, investor update, economic impact of a decision |
-| `compliance` | New market, new vendor, onboarding/offboarding evidence |
+| `compliance` | New market, new vendor |
 | `admin` | System changes (agents, protocols, ACLs); activating a person's access (`/admin onboard-person`) |
 | `hr` | Hiring profiles, onboarding plans, team reviews, culture (then you approve roles and `config/people.yaml`) |

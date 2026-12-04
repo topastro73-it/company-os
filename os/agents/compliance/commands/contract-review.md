@@ -9,8 +9,8 @@ Draft e analisi, mai parere legale definitivo.
 - Controparte · il testo (se review) o i termini chiave (se draft)
 
 ## Passi
-1. Carica precedenti con la stessa controparte (`clienti/{slug}/contratti/` se partner —
-   ACL ristretta) e i template standard; coerenza con clausole già negoziate.
+1. Carica precedenti con la stessa controparte (`vault/contratti/{slug}/` se partner —
+   🔴, accesso ristretto) e i template standard; coerenza con clausole già negoziate.
 2. **Checklist di review**:
    - oggetto e corrispettivi chiari · durata, rinnovo, recesso · SLA e penali ·
      limitazione di responsabilità (cap, esclusioni) · IP (chi possiede cosa) ·
@@ -43,7 +43,7 @@ counterparty: {slug}
 
 ## Destinazione
 Analisi: zona `compliance` → `audits/contract-{controparte}-{YYYY-MM-DD}.md`.
-Il contratto firmato (🔴) va SOLO in `clienti/{slug}/contratti/` o `vault/`.
+Il contratto firmato (🔴) va SOLO in `vault/contratti/{slug}/` (o `70-Contratti-Riservati/` su Drive); `20-Clienti/{slug}/contratti/` ha solo un README puntatore.
 Commit (admin): `[compliance] contract: review {controparte}`.
 
 ## Handoff
