@@ -170,12 +170,28 @@ Il core porta un gancio che a ogni messaggio ricorda supervisore, skill e riga f
 python3 tools/hooks/link-hook.py
 ```
 
-Il passo registra il gancio come `UserPromptSubmit` conservando le chiavi e i ganci già presenti e
-senza duplicarlo: si può rilanciare. Se il file esistente non è JSON valido, lo script si ferma
+Il passo registra due ganci, `UserPromptSubmit` (il supervisore) e `SessionStart` (la Fase 4c),
+conservando le chiavi e i ganci già presenti e senza duplicarli: si può rilanciare. Se il file esistente non è JSON valido, lo script si ferma
 senza scrivere: dillo e fai correggere il file. `.claude/settings.json` resta dell'istanza: non è
 nel MANIFEST e il pull non lo tocca.
 
 Su Windows senza bash il gancio non gira: avvisa la persona e salta il passo.
+
+## Fase 4c — Collega le skill a Claude Code
+
+Claude Code carica le skill solo da `.claude/skills/`. Un helper del core ci collega quelle di
+`os/skills/` e di `os/local/skills/`:
+
+```bash
+python3 tools/hooks/link-skills.py
+```
+
+Per ogni skill crea in `.claude/skills/` un link relativo alla cartella sorgente; se una skill locale
+ha lo stesso nome di una del core vince la locale (prima della locale, poi del core), con un avviso. Su
+Windows, o dove i link non sono possibili, copia le cartelle. Il gancio `SessionStart` della Fase 4b lo
+rilancia a ogni sessione, quindi le skill nuove o rinominate arrivano da sole; le skill appena collegate
+potrebbero comparire solo dalla sessione successiva: dillo alla persona. `.claude/skills/` è
+dell'istanza: resta fuori da git e dal MANIFEST, e l'helper non tocca mai ciò che non ha creato lui.
 
 ## Fase 5 — Verifica
 
@@ -185,10 +201,12 @@ Esegui e commenta in una riga ciascuno, tradotti in linguaggio comprensibile:
 python3 tools/osctl/osctl.py status
 python3 scripts/audit/link-lint.py
 python3 scripts/audit/system-health.py
+python3 tools/hooks/link-skills.py --check
 echo '{}' | bash tools/hooks/supervisor.sh
 ```
 
-L'ultimo comando deve stampare il promemoria del supervisore ed uscire con 0.
+`link-skills.py --check` deve uscire con 0 (ogni skill ha un `SKILL.md` leggibile e `name` uguale alla
+cartella). L'ultimo comando deve stampare il promemoria del supervisore ed uscire con 0.
 
 Se `status` segnala persone senza email, riportalo qui, non prima.
 
@@ -209,7 +227,7 @@ Chiudi sempre con questo blocco, anche se l'intervista è stata interrotta a met
 
 ```
 ✅ Configurato
-   Azienda: {nome} · lingua: {it|en} · LLM: {local|cloud|hybrid} · {N} persone · {N} integrazioni collegate · gancio supervisore: {collegato|saltato}
+   Azienda: {nome} · lingua: {it|en} · LLM: {local|cloud|hybrid} · {N} persone · {N} integrazioni collegate · gancio supervisore: {collegato|saltato} · skill in Claude Code: {collegate|saltato}
 
 ⏳ Da completare (non blocca l'uso del sistema)
    • {cosa} — {chi/come}

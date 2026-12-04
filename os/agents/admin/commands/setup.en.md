@@ -172,12 +172,28 @@ The core ships a hook that reminds supervisor, skill and closing line on every m
 python3 tools/hooks/link-hook.py
 ```
 
-The step registers the hook as `UserPromptSubmit`, keeping the keys and hooks already there and
-without duplicating it: it can be run again. If the existing file is not valid JSON, the script
+The step registers two hooks, `UserPromptSubmit` (the supervisor) and `SessionStart` (Phase 4c),
+keeping the keys and hooks already there and without duplicating them: it can be run again. If the existing file is not valid JSON, the script
 stops without writing: say so and have the file fixed. `.claude/settings.json` stays the
 instance's own: it is not in the MANIFEST and the pull never touches it.
 
 On Windows without bash the hook does not run: warn the person and skip the step.
+
+## Phase 4c — Link the skills to Claude Code
+
+Claude Code loads skills only from `.claude/skills/`. A core helper links those in `os/skills/` and
+`os/local/skills/` there:
+
+```bash
+python3 tools/hooks/link-skills.py
+```
+
+For each skill it creates in `.claude/skills/` a relative link to the source folder; if a local skill
+has the same name as a core one the local one wins (local first, then core), with a warning. On
+Windows, or where links are not possible, it copies the folders. The `SessionStart` hook from
+Phase 4b runs it again on every session, so new or renamed skills arrive by themselves; newly linked
+skills may only show up from the next session: tell the person. `.claude/skills/` belongs to the
+instance: it stays out of git and the MANIFEST, and the helper never touches what it did not create.
 
 ## Phase 5 — Check
 
@@ -187,10 +203,12 @@ Run these and comment on each in one line, translated into language people can u
 python3 tools/osctl/osctl.py status
 python3 scripts/audit/link-lint.py
 python3 scripts/audit/system-health.py
+python3 tools/hooks/link-skills.py --check
 echo '{}' | bash tools/hooks/supervisor.sh
 ```
 
-The last command must print the supervisor reminder and exit 0.
+`link-skills.py --check` must exit 0 (every skill has a readable `SKILL.md` and `name` equal to its
+folder). The last command must print the supervisor reminder and exit 0.
 
 If `status` flags people without an email, report it here, not before.
 
@@ -211,7 +229,7 @@ Always close with this block, even if the interview was interrupted halfway thro
 
 ```
 ✅ Configured
-   Company: {name} · language: {it|en} · LLM: {local|cloud|hybrid} · {N} people · {N} integrations connected · supervisor hook: {linked|skipped}
+   Company: {name} · language: {it|en} · LLM: {local|cloud|hybrid} · {N} people · {N} integrations connected · supervisor hook: {linked|skipped} · skills in Claude Code: {linked|skipped}
 
 ⏳ Still open (does not block using the system)
    • {what} — {who/how}
