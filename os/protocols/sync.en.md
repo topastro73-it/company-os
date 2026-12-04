@@ -73,3 +73,60 @@ Missing MCP/network/credentials do not block the work:
 3. System changes stay in git and get published at the first usable `osctl publish`
 4. On restore: first `snapshot` (align the state), then `publish` (distribute the system)
 5. No manual operation on Drive that simulates the sync (risk of a double master)
+
+## 7. Core: master company-os → instances
+
+Besides the two git/Drive planes, the **core** (agents, skills, protocols, kernel, RAG module) has a
+single master: **company-os**. Instances never receive pushes: they **pull** it (ADR-004, ADR-008).
+
+**What the core is.** The explicit list of files in tools/core/MANIFEST: one `sha256  path` line per
+file plus the `# version X.Y.Z` line. The master generates the MANIFEST from the files tracked under
+`tools/core/`, `tools/rag/`, `os/agents/`, `os/skills/`, `os/protocols/` and `os/kernel/` (the common
+kernel rules live in `os/kernel/core.md`). The indexes that mix in instance entries stay out
+(`os/agents/AGENTS.md`, `os/skills/SKILLS.md`, `os/protocols/README.md` and their `.en.md` twins):
+they belong to the instance.
+
+**One version.** The core has a single version, the one in company-os's `system/CHANGELOG.md`.
+Instances have no core version of their own: their changelog is theirs.
+
+**Receiving it the first time and after.** From the instance root, with a company-os clone nearby or
+a `.tar.gz` archive:
+
+```bash
+python3 <clone>/tools/core/sync.py --root . --from <clone>              # local folder
+python3 <clone>/tools/core/sync.py --root . --from <.tar.gz URL>        # e.g. a GitHub ref archive
+python3 <clone>/tools/core/sync.py --root . --from <clone> --dry-run    # list, write nothing
+python3 tools/core/sync.py --check                                      # verify
+```
+
+The pull checks every source sha256 before writing, installs files atomically and writes the MANIFEST
+last. A second pull with nothing new changes nothing. A version older than yours is refused (needs
+`--force`). A file removed from the core is deleted if untouched; if you changed it locally it stays
+and a warning appears. `--report FILE` writes the PR text and `--github-output FILE` appends
+`changed=` and `version=`. No token is needed. Syncing the other way (from the master to a folder) no
+longer exists.
+
+**Where variants go.** In `os/local/` (your own agents, skills or protocols). The sync never reads or
+writes it. A file of your own inside a core folder (for example an extra agent in `os/agents/`) is not
+touched: `--check` reports it as a warning and does not fail.
+
+**What the sync never touches.** `config/` (including `config/rag-profile.json` with the instance's
+patterns), `os/local/`, `CLAUDE.md`, the workflows in `.github/workflows/` and any file outside the
+MANIFEST. A source MANIFEST entry pointing there is rejected.
+
+**What makes `--check` fail** (exit 1, with the file name): a core file modified, deleted or with a
+hash different from the MANIFEST; a missing MANIFEST or invalid entries; on the master, a `# version`
+that differs from the newest entry of `system/CHANGELOG.md`. Exit 2: invalid source or source MANIFEST
+during a pull. In an instance the fix is always to run `--from` again: never patch the core by hand.
+
+**Nightly workflow.** `.github/workflows/core-sync.yml` (not part of the core: it comes with the
+template or is copied once) runs every night and by hand (`workflow_dispatch`, with an optional ref).
+It downloads the source without a token (the instance's `CORE_SOURCE` variable moves it; empty =
+public company-os), pulls the core and, if it changed, opens or updates the PR **core vX.Y.Z** from
+the `core-sync` branch. It then calls the instance's `audit.yml` on that branch and merges the PR only
+if it is green (auto-merge, otherwise direct merge). If CI fails the PR stays open to be looked at.
+The workflow stops if `config/rag-profile.json` says `"master": true` in an instance.
+
+**How the core is fixed.** Only in company-os, never in an instance: edit the file, add the
+`system/CHANGELOG.md` entry, run `python3 tools/core/sync.py --update-manifest` (only the master
+allows it) and commit everything together. Instances receive it the next night.

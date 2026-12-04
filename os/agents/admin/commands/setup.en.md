@@ -174,6 +174,17 @@ python3 scripts/audit/system-health.py
 
 If `status` flags people without an email, report it here, not before.
 
+### Core: three one-time steps for a new instance
+
+The common core (agents, skills, protocols, RAG) comes from company-os (`os/protocols/sync.en.md`, section 7).
+For a new instance, once only:
+
+1. In `config/rag-profile.json` set `"master": false` and `"repo"` to this instance's name.
+2. On GitHub: Settings → Actions → General → enable "Allow GitHub Actions to create and approve pull requests".
+3. First pull: by hand with `python3 <clone>/tools/core/sync.py --root . --from <clone>`, or run the `core-sync` workflow with `workflow_dispatch`. Then `python3 tools/core/sync.py --check` must exit 0.
+
+Your own variants go in `os/local/`, never in the core folders.
+
 ## Phase 6 — Recap and next step
 
 Always close with this block, even if the interview was interrupted halfway through:

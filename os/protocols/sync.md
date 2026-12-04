@@ -73,3 +73,60 @@ MCP/rete/credenziali assenti non bloccano il lavoro:
 3. Le modifiche di sistema restano in git e si pubblicano al primo `osctl publish` utile
 4. Al ripristino: prima `snapshot` (allinei lo stato), poi `publish` (distribuisci il sistema)
 5. Nessuna operazione manuale su Drive che simuli il sync (rischio doppio master)
+
+## 7. Core: master company-os → istanze
+
+Oltre ai due piani git/Drive, il **core** (agenti, skill, protocolli, kernel, modulo RAG) ha un solo master:
+**company-os**. Le istanze non ricevono push: lo **tirano** (ADR-004, ADR-008).
+
+**Cos'è il core.** La lista esplicita di file in tools/core/MANIFEST: una riga `sha256  percorso` per file
+e la riga `# version X.Y.Z`. Il MANIFEST lo genera il master dai file tracciati sotto `tools/core/`,
+`tools/rag/`, `os/agents/`, `os/skills/`, `os/protocols/` e `os/kernel/` (regole comuni del kernel in
+`os/kernel/core.md`). Restano fuori gli indici che mescolano voci d'istanza (`os/agents/AGENTS.md`,
+`os/skills/SKILLS.md`, `os/protocols/README.md` e i gemelli `.en.md`): sono dell'istanza.
+
+**Una sola versione.** Il core ha un'unica versione, quella di `system/CHANGELOG.md` di company-os.
+Le istanze non hanno una versione propria del core: il loro changelog è loro.
+
+**Riceverlo la prima volta e poi.** Dalla radice dell'istanza, con un clone di company-os accanto
+oppure con un archivio `.tar.gz`:
+
+```bash
+python3 <clone>/tools/core/sync.py --root . --from <clone>              # cartella locale
+python3 <clone>/tools/core/sync.py --root . --from <URL .tar.gz>        # es. archivio di un ref di GitHub
+python3 <clone>/tools/core/sync.py --root . --from <clone> --dry-run    # elenca, non scrive
+python3 tools/core/sync.py --check                                      # verifica
+```
+
+Il pull verifica ogni sha256 della sorgente prima di scrivere, installa i file in modo atomico e scrive
+il MANIFEST per ultimo. Un secondo pull senza novità non cambia nulla. Una versione più vecchia della
+tua viene rifiutata (serve `--force`). Un file tolto dal core viene rimosso se è intatto; se l'hai
+modificato in locale resta e compare un avviso. `--report FILE` scrive il testo della PR e
+`--github-output FILE` appende `changed=` e `version=`. Non serve alcun token.
+Il sync in direzione opposta (dal master verso una cartella) non esiste più.
+
+**Dove vanno le varianti.** In `os/local/` (agenti, skill o protocolli propri dell'istanza). Il sync
+non lo legge e non lo scrive mai. Un file proprio in una cartella del core (per esempio un agente
+extra in `os/agents/`) non viene toccato: `--check` lo segnala come avviso, senza fallire.
+
+**Cosa il sync non tocca mai.** `config/` (compreso `config/rag-profile.json` con i pattern
+dell'istanza), `os/local/`, `CLAUDE.md`, i workflow in `.github/workflows/` e ogni file fuori dal
+MANIFEST. Una voce del MANIFEST sorgente che punti lì viene rifiutata.
+
+**Cosa fa fallire `--check`** (exit 1, con il nome del file): un file del core modificato, cancellato
+o con un hash diverso dal MANIFEST; un MANIFEST che non c'è o ha voci non valide; sul master, un
+`# version` diverso dalla voce più recente di `system/CHANGELOG.md`. Exit 2: sorgente o MANIFEST
+sorgente non validi nel pull. Il rimedio in un'istanza è sempre rifare `--from`: non si corregge il
+core a mano.
+
+**Workflow notturno.** `.github/workflows/core-sync.yml` (non fa parte del core: arriva col template o
+si copia una volta) gira ogni notte e a mano (`workflow_dispatch`, con un ref opzionale). Scarica la
+sorgente senza token (la variabile `CORE_SOURCE` dell'istanza la sposta, vuota = company-os
+pubblico), tira il core e, se è cambiato, apre o aggiorna la PR **core vX.Y.Z** dal branch
+`core-sync`. Poi richiama `audit.yml` dell'istanza su quel branch e solo se è verde unisce la PR
+(auto-merge, altrimenti merge diretto). Se la CI non passa, la PR resta aperta per essere guardata.
+Il workflow si ferma se `config/rag-profile.json` dice `"master": true` in un'istanza.
+
+**Come si corregge il core.** Solo in company-os, mai in un'istanza: modifica il file, aggiungi la
+voce di `system/CHANGELOG.md`, lancia `python3 tools/core/sync.py --update-manifest` (solo il master
+lo permette) e committa tutto insieme. Le istanze lo ricevono alla notte successiva.
