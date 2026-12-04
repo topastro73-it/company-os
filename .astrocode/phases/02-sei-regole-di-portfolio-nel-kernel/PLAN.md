@@ -238,6 +238,8 @@ proprietario per ondata.
 
 ## Domande per Andrea
 
+> Risposte: tutte confermate come raccomandato (Andrea, 2026-12-04, "tutte come consigli").
+
 1. **Collegamento via script, non a mano.** Il passo di `/admin setup` richiama un piccolo helper del
    core, `tools/hooks/link-hook.py`, invece di far scrivere il JSON all'agente. Rende testabile
    "due lanci, un solo gancio, il resto conservato" (C5) e serve uguale alle istanze nella
