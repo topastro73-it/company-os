@@ -1,0 +1,469 @@
+#!/usr/bin/env python3
+"""Sync del core comune di company-os: un solo MANIFEST, un solo verso (l'istanza tira).
+
+Il core è la lista di file in `tools/core/MANIFEST` (sha256 + percorso, con `# version X.Y.Z`).
+Il master è il repo con `config/rag-profile.json` → `"master": true` (company-os). Le istanze
+non ricevono push: tirano il core con `--from` e lo verificano con `--check`.
+
+Uso:
+    python3 tools/core/sync.py --check
+        Il core locale corrisponde al MANIFEST? Exit 1 se manca, è modificato o una voce non è
+        valida (e, sul master, se `# version` non è la versione più recente di
+        `system/CHANGELOG.md`). Avvisi (exit 0): file extra nelle radici del core,
+        `CLAUDE.md` che non cita `os/kernel/core.md`.
+    python3 tools/core/sync.py --update-manifest
+        Solo sul master: ricostruisce il MANIFEST dai file tracciati da git nelle radici del
+        core (meno gli indici che mescolano voci d'istanza). La versione viene dal changelog.
+    python3 tools/core/sync.py --from <cartella | URL> [--dry-run] [--force]
+                               [--report FILE] [--github-output FILE]
+        Tira il core da una cartella locale o da un URL (https://, http://, file://) di un
+        archivio .tar.gz del master. Verifica ogni sha256 della sorgente prima di scrivere,
+        installa i file in modo atomico, scrive il MANIFEST per ultimo. Non tocca mai
+        `config/`, `os/local/`, `CLAUDE.md` né file fuori dal MANIFEST. Rifiuta un downgrade
+        senza `--force`. Un file esistente non previsto dal vecchio MANIFEST e diverso dal nuovo
+        è un conflitto: viene riportato e sovrascritto (il percorso del core è unico).
+
+Altre opzioni: `--root <dir>` (default: radice git della cartella corrente, altrimenti la
+cartella corrente), `--report` scrive il corpo di PR in markdown (`core vX.Y.Z`),
+`--github-output` appende `changed=true|false` e `version=X.Y.Z`.
+Codici di uscita: 0 ok, 1 controllo o regola non rispettati, 2 sorgente o MANIFEST non validi.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tarfile
+import tempfile
+import urllib.request
+from pathlib import Path, PurePosixPath
+
+MANIFEST_REL = "tools/core/MANIFEST"
+CORE_ROOTS = ("tools/core/", "tools/rag/", "os/agents/", "os/skills/", "os/protocols/", "os/kernel/")
+CORE_EXCLUDE = frozenset({
+    "os/agents/AGENTS.md", "os/agents/AGENTS.en.md",
+    "os/skills/SKILLS.md", "os/skills/SKILLS.en.md",
+    "os/protocols/README.md", "os/protocols/README.en.md",
+    MANIFEST_REL,
+})
+FORBIDDEN_PREFIXES = ("config/", "os/local/", ".github/workflows/")
+EXEC_FILES = ("tools/core/sync.py",)
+EXEC_PATTERN = re.compile(r"^tools/rag/rag-[a-z]+\.py$")
+SKIP_PARTS = {"__pycache__"}
+SHA_RE = re.compile(r"^[0-9a-f]{64}$")
+CHANGELOG_RE = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", re.M)
+
+
+class SyncError(Exception):
+    def __init__(self, msg, code=1):
+        super().__init__(msg)
+        self.code = code
+
+
+def sha256_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path):
+    return sha256_bytes(Path(path).read_bytes())
+
+
+def default_root():
+    try:
+        out = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True,
+                             text=True, check=True).stdout.strip()
+        if out:
+            return Path(out)
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return Path.cwd()
+
+
+def is_master(root):
+    try:
+        data = json.loads((Path(root) / "config" / "rag-profile.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return isinstance(data, dict) and data.get("master") is True
+
+
+def changelog_version(root):
+    p = Path(root) / "system" / "CHANGELOG.md"
+    try:
+        m = CHANGELOG_RE.search(p.read_text(encoding="utf-8"))
+    except OSError:
+        m = None
+    if not m:
+        raise SyncError("system/CHANGELOG.md: nessuna voce `## [X.Y.Z]` trovata")
+    return m.group(1)
+
+
+def vkey(version):
+    return tuple(int(x) for x in version.split("."))
+
+
+def validate_entry(rel):
+    """Messaggio d'errore se la voce del MANIFEST non è accettabile, altrimenti None."""
+    if not rel or rel != rel.strip():
+        return "percorso vuoto o con spazi ai bordi"
+    if rel.startswith("/") or re.match(r"^[A-Za-z]:", rel) or "\\" in rel:
+        return "percorso assoluto o con separatori non POSIX"
+    parts = PurePosixPath(rel).parts
+    if any(p in ("..", ".", "") for p in parts):
+        return "percorso con `..` o `.`"
+    if rel.startswith(FORBIDDEN_PREFIXES):
+        return "percorso in una zona che il sync non tocca mai"
+    if not rel.startswith(CORE_ROOTS):
+        return "percorso fuori dalle radici del core"
+    return None
+
+
+def parse_manifest(text, label="MANIFEST"):
+    """Ritorna (versione, {percorso: sha256}). Solleva SyncError(code=2) se non valido."""
+    version, entries, seen = None, {}, {}
+    for n, line in enumerate(text.splitlines(), 1):
+        if line.startswith("# version "):
+            version = line.split()[-1]
+            continue
+        if not line.strip() or line.startswith("#"):
+            continue
+        bits = line.split(None, 1)
+        if len(bits) != 2 or not SHA_RE.match(bits[0]):
+            raise SyncError(f"{label} riga {n}: voce non valida: {line!r}", 2)
+        digest, rel = bits[0], bits[1].rstrip("\n")
+        err = validate_entry(rel)
+        if err:
+            raise SyncError(f"{label}: voce rifiutata `{rel}`: {err}", 2)
+        if rel in entries:
+            raise SyncError(f"{label}: voce duplicata `{rel}`", 2)
+        if rel.lower() in seen:
+            raise SyncError(f"{label}: voci che differiscono solo per maiuscole: "
+                            f"`{seen[rel.lower()]}` e `{rel}`", 2)
+        seen[rel.lower()] = rel
+        entries[rel] = digest
+    if not version or not re.match(r"^\d+\.\d+\.\d+$", version):
+        raise SyncError(f"{label}: manca la riga `# version X.Y.Z`", 2)
+    return version, entries
+
+
+def read_local_manifest(root):
+    p = Path(root) / MANIFEST_REL
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError:
+        return None, None, None
+    version, entries = parse_manifest(text, MANIFEST_REL)
+    return version, entries, text
+
+
+def core_files_on_disk(root):
+    root = Path(root)
+    out = []
+    for r in CORE_ROOTS:
+        base = root / r
+        for dirpath, dirs, files in os.walk(base):
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_PARTS)
+            for f in files:
+                if f.endswith((".pyc", ".pyo")):
+                    continue
+                out.append(Path(dirpath, f).relative_to(root).as_posix())
+    return sorted(out)
+
+
+# --- --check ------------------------------------------------------------------------------
+
+def do_check(root):
+    root = Path(root)
+    try:
+        version, entries, _ = read_local_manifest(root)
+    except SyncError as e:
+        print(f"✗ {e}", file=sys.stderr)
+        return 1
+    if entries is None:
+        print(f"✗ manca {MANIFEST_REL}: il core non è installato (usa --from)", file=sys.stderr)
+        return 1
+    problems, warnings = [], []
+    for rel, digest in sorted(entries.items()):
+        p = root / rel
+        if not p.is_file():
+            problems.append(f"mancante: {rel}")
+        elif sha256_file(p) != digest:
+            problems.append(f"modificato: {rel}")
+    if is_master(root):
+        try:
+            cv = changelog_version(root)
+            if cv != version:
+                problems.append(f"versione: MANIFEST {version} ≠ system/CHANGELOG.md {cv} "
+                                "(lancia --update-manifest)")
+        except SyncError as e:
+            problems.append(str(e))
+    for rel in core_files_on_disk(root):
+        if rel not in entries and rel not in CORE_EXCLUDE:
+            warnings.append(f"file del core non nel MANIFEST (proprio dell'istanza?): {rel}")
+    claude = root / "CLAUDE.md"
+    if claude.is_file() and "os/kernel/core.md" not in claude.read_text(encoding="utf-8",
+                                                                         errors="replace"):
+        warnings.append("CLAUDE.md non cita os/kernel/core.md")
+    for w in warnings:
+        print(f"! avviso: {w}")
+    if problems:
+        print("✗ core diverso dal MANIFEST:", file=sys.stderr)
+        for pr in problems:
+            print(f"  {pr}", file=sys.stderr)
+        print("  Le correzioni si fanno nel master; nelle istanze si ripristina con --from.",
+              file=sys.stderr)
+        return 1
+    print(f"✓ core v{version}: identico al MANIFEST ({len(entries)} file)")
+    return 0
+
+
+# --- --update-manifest --------------------------------------------------------------------
+
+def do_update_manifest(root):
+    root = Path(root)
+    if not is_master(root):
+        raise SyncError("--update-manifest solo nel master (config/rag-profile.json con "
+                        "\"master\": true): qui il core è una copia.")
+    version = changelog_version(root)
+    try:
+        out = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True,
+                             check=True).stdout.decode("utf-8")
+    except (OSError, subprocess.CalledProcessError) as e:
+        raise SyncError(f"git ls-files non riuscito in {root}: {e}")
+    rels = []
+    for rel in out.split("\0"):
+        if not rel or not rel.startswith(CORE_ROOTS) or rel in CORE_EXCLUDE:
+            continue
+        if SKIP_PARTS & set(rel.split("/")) or rel.endswith((".pyc", ".pyo")):
+            continue
+        if not (root / rel).is_file():
+            continue
+        rels.append(rel)
+    rels.sort()
+    lines = ["# MANIFEST del core comune di company-os. Generato da tools/core/sync.py: non editare "
+             "a mano.",
+             "# Un solo MANIFEST, una sola versione (system/CHANGELOG.md). Vedi ADR-004 e ADR-008.",
+             f"# version {version}"]
+    lines += [f"{sha256_file(root / rel)}  {rel}" for rel in rels]
+    text = "\n".join(lines) + "\n"
+    parse_manifest(text, "MANIFEST generato")  # rifiuta voci non valide prima di scrivere
+    target = root / MANIFEST_REL
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8", newline="\n")
+    print(f"✓ MANIFEST aggiornato: core v{version}, {len(rels)} file")
+    return 0
+
+
+# --- --from -------------------------------------------------------------------------------
+
+def _safe_extract(tar_path, dest):
+    dest = Path(dest)
+    with tarfile.open(tar_path, "r:*") as tf:
+        for m in tf.getmembers():
+            name = m.name
+            parts = PurePosixPath(name).parts
+            if name.startswith("/") or ".." in parts or re.match(r"^[A-Za-z]:", name):
+                raise SyncError(f"archivio rifiutato: percorso non sicuro `{name}`", 2)
+            if m.isdir():
+                (dest / name).mkdir(parents=True, exist_ok=True)
+            elif m.isreg():
+                target = dest / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                src = tf.extractfile(m)
+                with open(target, "wb") as f:
+                    shutil.copyfileobj(src, f)
+            else:
+                raise SyncError(f"archivio rifiutato: membro non ammesso `{name}` "
+                                "(link, dispositivi)", 2)
+
+
+def _find_source_root(base):
+    base = Path(base)
+    if (base / MANIFEST_REL).is_file():
+        return base
+    kids = [k for k in base.iterdir() if k.is_dir()]
+    if len(kids) == 1 and (kids[0] / MANIFEST_REL).is_file():
+        return kids[0]
+    raise SyncError(f"la sorgente non contiene {MANIFEST_REL}", 2)
+
+
+def resolve_source(spec, workdir):
+    """Cartella locale con la sorgente: copia un percorso, oppure scarica ed estrae un URL."""
+    if re.match(r"^(https?|file)://", spec):
+        archive = Path(workdir) / "core.tar.gz"
+        try:
+            with urllib.request.urlopen(spec, timeout=60) as resp, open(archive, "wb") as f:
+                shutil.copyfileobj(resp, f)
+        except (OSError, ValueError) as e:
+            raise SyncError(f"download non riuscito da {spec}: {e}", 2)
+        out = Path(workdir) / "extracted"
+        out.mkdir()
+        try:
+            _safe_extract(archive, out)
+        except tarfile.TarError as e:
+            raise SyncError(f"archivio non valido: {e}", 2)
+        return _find_source_root(out)
+    p = Path(spec)
+    if not p.is_dir():
+        raise SyncError(f"sorgente non trovata: {spec}", 2)
+    return _find_source_root(p)
+
+
+def wants_exec(rel):
+    return rel in EXEC_FILES or bool(EXEC_PATTERN.match(rel))
+
+
+def atomic_write(path, data, executable=False):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".sync-")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.chmod(tmp, 0o755 if executable else 0o644)
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def do_pull(root, spec, dry_run, force, report, github_output):
+    root = Path(root)
+    if is_master(root):
+        raise SyncError("il master non tira il core: è lui la sorgente (--from non ammesso).")
+    old_version, old_entries, old_text = read_local_manifest(root)
+    old_entries = old_entries or {}
+    with tempfile.TemporaryDirectory() as work:
+        src = resolve_source(spec, work)
+        new_text = (src / MANIFEST_REL).read_text(encoding="utf-8")
+        new_version, new_entries = parse_manifest(new_text, "MANIFEST della sorgente")
+        payload = {}
+        for rel, digest in sorted(new_entries.items()):
+            p = src / rel
+            if not p.is_file():
+                raise SyncError(f"sorgente incoerente: manca {rel}", 2)
+            data = p.read_bytes()
+            if sha256_bytes(data) != digest:
+                raise SyncError(f"sorgente incoerente: sha256 diverso dal MANIFEST per {rel}", 2)
+            payload[rel] = data
+        if old_version and vkey(new_version) < vkey(old_version) and not force:
+            raise SyncError(f"downgrade rifiutato: sorgente v{new_version} < locale "
+                            f"v{old_version} (usa --force)")
+        added, updated, removed, conflicts, warnings = [], [], [], [], []
+        for rel, data in payload.items():
+            p = root / rel
+            if not p.is_file():
+                added.append(rel)
+            elif sha256_file(p) != new_entries[rel]:
+                (updated if rel in old_entries else conflicts).append(rel)
+        for rel, digest in sorted(old_entries.items()):
+            if rel in new_entries:
+                continue
+            p = root / rel
+            if not p.is_file():
+                continue
+            if sha256_file(p) == digest:
+                removed.append(rel)
+            else:
+                warnings.append(f"{rel}: tolto dal core ma modificato in locale, resta dov'è")
+        manifest_changed = old_text != new_text
+        changed = bool(added or updated or removed or conflicts or manifest_changed)
+        if changed and not (added or updated or removed or conflicts):
+            print("(cambia solo il MANIFEST)")
+        print_summary(new_version, added, updated, removed, conflicts, warnings, changed, dry_run)
+        if changed and not dry_run:
+            for rel in added + updated + conflicts:
+                atomic_write(root / rel, payload[rel], wants_exec(rel))
+            for rel in new_entries:  # ripristina il bit eseguibile anche sui file invariati
+                p = root / rel
+                if wants_exec(rel) and p.is_file():
+                    p.chmod(p.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+            for rel in removed:
+                (root / rel).unlink()
+                prune_empty_dirs(root, (root / rel).parent)
+            atomic_write(root / MANIFEST_REL, new_text.encode("utf-8"))
+        if not dry_run:
+            if report and changed:
+                Path(report).write_text(render_report(new_version, added, updated, removed,
+                                                      conflicts, warnings), encoding="utf-8")
+            if github_output:
+                with open(github_output, "a", encoding="utf-8") as f:
+                    f.write(f"changed={'true' if changed else 'false'}\nversion={new_version}\n")
+    return 0
+
+
+def prune_empty_dirs(root, d):
+    d = Path(d)
+    while d != root and d.is_dir() and not any(d.iterdir()):
+        d.rmdir()
+        d = d.parent
+
+
+def print_summary(version, added, updated, removed, conflicts, warnings, changed, dry_run):
+    prefix = "[dry-run] " if dry_run else ""
+    print(f"{prefix}core v{version}")
+    if not changed:
+        print("nessun cambiamento")
+        return
+    for title, items in (("aggiunti", added), ("aggiornati", updated), ("rimossi", removed),
+                         ("conflitti (sovrascritti)", conflicts)):
+        if items:
+            print(f"{title}:")
+            for rel in items:
+                print(f"  {rel}")
+    for w in warnings:
+        print(f"! avviso: {w}")
+
+
+def render_report(version, added, updated, removed, conflicts, warnings):
+    out = [f"# core v{version}", "",
+           "Aggiornamento del core comune tirato dal master con `tools/core/sync.py --from`.", ""]
+    for title, items in (("Aggiunti", added), ("Aggiornati", updated), ("Rimossi", removed),
+                         ("Conflitti (file d'istanza sovrascritti: rivedere)", conflicts),
+                         ("Avvisi", warnings)):
+        if items:
+            out.append(f"## {title}")
+            out += [f"- `{i}`" if title != "Avvisi" else f"- {i}" for i in items]
+            out.append("")
+    return "\n".join(out)
+
+
+def build_parser():
+    ap = argparse.ArgumentParser(
+        prog="sync.py", allow_abbrev=False,
+        description="Sync del core comune: l'istanza tira dal master (--from), verifica "
+                    "(--check); il master rigenera il MANIFEST (--update-manifest).")
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--check", action="store_true", help="verifica il core contro il MANIFEST")
+    g.add_argument("--update-manifest", action="store_true", help="solo master: rigenera il MANIFEST")
+    g.add_argument("--from", dest="source", metavar="CARTELLA|URL",
+                   help="tira il core da una cartella o da un URL .tar.gz")
+    ap.add_argument("--root", help="radice del repo (default: radice git della cartella corrente)")
+    ap.add_argument("--dry-run", action="store_true", help="con --from: elenca senza scrivere")
+    ap.add_argument("--force", action="store_true", help="con --from: ammette un downgrade")
+    ap.add_argument("--report", metavar="FILE", help="con --from: scrive il corpo PR in markdown")
+    ap.add_argument("--github-output", metavar="FILE", help="con --from: appende changed= e version=")
+    return ap
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    root = Path(args.root).resolve() if args.root else default_root()
+    try:
+        if args.check:
+            return do_check(root)
+        if args.update_manifest:
+            return do_update_manifest(root)
+        return do_pull(root, args.source, args.dry_run, args.force, args.report, args.github_output)
+    except SyncError as e:
+        print(f"✗ {e}", file=sys.stderr)
+        return e.code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

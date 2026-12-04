@@ -1,0 +1,444 @@
+"""Selftest di `tools/core/sync.py`: manifest, check, pull da cartella e da URL.
+
+Costruisce in cartelle temporanee un master e istanze finte e lancia lo script vero via
+subprocess. Contenuti fittizi, nessun dato reale.
+"""
+
+import hashlib
+import http.server
+import io
+import os
+import shutil
+import stat
+import subprocess
+import sys
+import tarfile
+import tempfile
+import threading
+import unittest
+from functools import partial
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+SYNC = os.path.join(ROOT, "tools", "core", "sync.py")
+
+CORE_FILES = {
+    "tools/core/sync.py": "# finto sync\n",
+    "tools/rag/cli.py": "def main():\n    return 0\n",
+    "tools/rag/README.md": "# RAG finto\n",
+    "tools/rag/rag-index.py": "#!/usr/bin/env python3\nprint('index')\n",
+    "os/agents/alfa/AGENT.md": "# Alfa\n",
+    "os/agents/alfa/AGENT.en.md": "# Alpha\n",
+    "os/agents/AGENTS.md": "# Indice con voci d'istanza\n",
+    "os/skills/beta/SKILL.md": "# Beta\n",
+    "os/skills/SKILLS.md": "# Indice skill\n",
+    "os/protocols/p.md": "# Protocollo\n",
+    "os/protocols/README.md": "# Indice protocolli\n",
+    "os/kernel/core.md": "# Kernel comune\n",
+    "os/kernel/core.en.md": "# Common kernel\n",
+}
+EXCLUDED = ("os/agents/AGENTS.md", "os/skills/SKILLS.md", "os/protocols/README.md")
+EXEC = ("tools/rag/rag-index.py", "tools/core/sync.py")
+
+
+def sha(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def rd(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def write(root, rel, text):
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+    return p
+
+
+def git(root, *args):
+    subprocess.run(["git", "-C", root, *args], check=True, capture_output=True)
+
+
+def make_master(tmp, version="1.2.3"):
+    m = os.path.join(tmp, "master")
+    os.makedirs(m)
+    git(m, "init", "-q")
+    for rel, text in CORE_FILES.items():
+        p = write(m, rel, text)
+        if rel in EXEC:
+            os.chmod(p, 0o755)
+    write(m, "config/rag-profile.json", '{"master": true}\n')
+    write(m, "system/CHANGELOG.md", f"# Changelog\n\n## [{version}] — feat: prova\n\n- x\n\n"
+                                    "## [0.0.1] — feat: vecchia\n")
+    write(m, "tools/rag/untracked.py", "x = 1\n")
+    write(m, "tools/rag/__pycache__/cli.pyc", "bin")
+    git(m, "add", "-A")
+    git(m, "rm", "-q", "--cached", "tools/rag/untracked.py", "tools/rag/__pycache__/cli.pyc")
+    return m
+
+
+def make_instance(tmp, name="inst"):
+    i = os.path.join(tmp, name)
+    os.makedirs(i)
+    git(i, "init", "-q")
+    write(i, "CLAUDE.md", "# Istanza finta\nRegola propria.\n")
+    return i
+
+
+def run(root, *args, cwd=None):
+    return subprocess.run([sys.executable, SYNC, "--root", root, *args], capture_output=True,
+                          text=True, cwd=cwd)
+
+
+def manifest_entries(root):
+    out = {}
+    with open(os.path.join(root, "tools/core/MANIFEST"), encoding="utf-8") as f:
+        for line in f:
+            if line.strip() and not line.startswith("#"):
+                d, rel = line.split(None, 1)
+                out[rel.strip()] = d
+    return out
+
+
+def snapshot_mtimes(root, prefixes=("tools", "os")):
+    out = {}
+    for pre in prefixes:
+        for dp, _, fs in os.walk(os.path.join(root, pre)):
+            for f in fs:
+                p = os.path.join(dp, f)
+                out[p] = os.stat(p).st_mtime_ns
+    return out
+
+
+class SyncCase(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.master = make_master(self.tmp)
+        r = run(self.master, "--update-manifest")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def pulled(self, name="inst"):
+        inst = make_instance(self.tmp, name)
+        r = run(inst, "--from", self.master)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return inst
+
+
+class TestManifest(SyncCase):
+    def test_1_update_manifest_lists_core_and_check_passes(self):
+        entries = manifest_entries(self.master)
+        self.assertEqual(set(entries), set(CORE_FILES) - set(EXCLUDED))
+        for rel, digest in entries.items():
+            self.assertEqual(digest, sha(os.path.join(self.master, rel)))
+        text = rd(os.path.join(self.master, "tools/core/MANIFEST"))
+        self.assertIn("# version 1.2.3", text)
+        self.assertEqual(list(entries), sorted(entries))
+        r = run(self.master, "--check")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_2_new_changelog_entry_breaks_check_until_updated(self):
+        p = os.path.join(self.master, "system/CHANGELOG.md")
+        old = rd(p)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(old.replace("# Changelog\n", "# Changelog\n\n## [1.3.0] — feat: nuova\n", 1))
+        r = run(self.master, "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("1.3.0", r.stdout + r.stderr)
+        self.assertEqual(run(self.master, "--update-manifest").returncode, 0)
+        self.assertIn("# version 1.3.0",
+                      rd(os.path.join(self.master, "tools/core/MANIFEST")))
+        self.assertEqual(run(self.master, "--check").returncode, 0)
+
+    def test_11_master_rules(self):
+        inst = self.pulled()
+        before = sha(os.path.join(inst, "tools/core/MANIFEST"))
+        write(inst, "config/rag-profile.json", '{"master": false, "restricted_patterns": ["x"]}\n')
+        r = run(inst, "--update-manifest")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(sha(os.path.join(inst, "tools/core/MANIFEST")), before)
+        before_m = sha(os.path.join(self.master, "tools/core/MANIFEST"))
+        r = run(self.master, "--from", inst)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(sha(os.path.join(self.master, "tools/core/MANIFEST")), before_m)
+
+    def test_13_no_push_option(self):
+        dest = os.path.join(self.tmp, "vuota")
+        os.makedirs(dest)
+        r = run(self.master, "--to", dest)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(os.listdir(dest), [])
+        h = run(self.master, "--help")
+        self.assertEqual(h.returncode, 0)
+        self.assertNotIn("--to", h.stdout)
+
+
+class TestPull(SyncCase):
+    def test_3_pull_into_empty_instance(self):
+        inst = make_instance(self.tmp)
+        before = sha(os.path.join(inst, "CLAUDE.md"))
+        r = run(inst, "--from", self.master)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("1.2.3", r.stdout)
+        for rel in manifest_entries(self.master):
+            with open(os.path.join(self.master, rel), "rb") as a, \
+                    open(os.path.join(inst, rel), "rb") as b:
+                self.assertEqual(a.read(), b.read(), rel)
+        self.assertEqual(sha(os.path.join(inst, "tools/core/MANIFEST")),
+                         sha(os.path.join(self.master, "tools/core/MANIFEST")))
+        self.assertEqual(run(inst, "--check").returncode, 0)
+        self.assertEqual(sha(os.path.join(inst, "CLAUDE.md")), before)
+        for rel in EXCLUDED:
+            self.assertFalse(os.path.exists(os.path.join(inst, rel)))
+
+    def test_4_second_pull_is_noop(self):
+        inst = self.pulled()
+        marks = snapshot_mtimes(inst)
+        gh = os.path.join(self.tmp, "gh.txt")
+        rep = os.path.join(self.tmp, "report.md")
+        r = run(inst, "--from", self.master, "--github-output", gh, "--report", rep)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("nessun cambiamento", r.stdout)
+        self.assertEqual(snapshot_mtimes(inst), marks)
+        self.assertIn("changed=false", rd(gh))
+        self.assertFalse(os.path.exists(rep))
+
+    def test_5_old_instance_realigned(self):
+        inst = self.pulled()
+        with open(os.path.join(inst, "os/protocols/p.md"), "a") as f:
+            f.write("riga a mano\n")
+        os.remove(os.path.join(inst, "tools/rag/cli.py"))
+        with open(os.path.join(inst, "tools/core/MANIFEST"), "a") as f:
+            f.write("# alterato\n")
+        gh = os.path.join(self.tmp, "gh.txt")
+        rep = os.path.join(self.tmp, "report.md")
+        r = run(inst, "--from", self.master, "--github-output", gh, "--report", rep)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("os/protocols/p.md", r.stdout)
+        self.assertIn("tools/rag/cli.py", r.stdout)
+        out = rd(gh)
+        self.assertIn("changed=true", out)
+        self.assertIn("version=1.2.3", out)
+        body = rd(rep)
+        self.assertIn("core v1.2.3", body)
+        self.assertIn("os/protocols/p.md", body)
+        self.assertEqual(run(inst, "--check").returncode, 0)
+
+    def test_7_local_variants_and_config_untouched(self):
+        inst = make_instance(self.tmp, "inst7")
+        write(inst, "os/local/kernel/core.md", "variante locale\n")
+        write(inst, "os/local/agents/alfa/AGENT.md", "variante agente\n")
+        write(inst, "config/rag-profile.json", '{"master": false, "restricted_patterns": ["p"]}\n')
+        write(inst, "config/company.yaml", "name: Finta\n")
+        guarded = ["os/local/kernel/core.md", "os/local/agents/alfa/AGENT.md",
+                   "config/rag-profile.json", "config/company.yaml", "CLAUDE.md"]
+        before = {g: sha(os.path.join(inst, g)) for g in guarded}
+        files_before = sorted(os.listdir(os.path.join(inst, "config")))
+        r = run(inst, "--from", self.master)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual({g: sha(os.path.join(inst, g)) for g in guarded}, before)
+        self.assertEqual(sorted(os.listdir(os.path.join(inst, "config"))), files_before)
+        self.assertEqual(run(inst, "--check").returncode, 0)
+        write(inst, "os/local/kernel/core.md", "variante modificata\n")
+        self.assertEqual(run(inst, "--check").returncode, 0)
+        write(inst, "os/agents/propria/AGENT.md", "agente d'istanza\n")
+        r = run(inst, "--check")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("os/agents/propria/AGENT.md", r.stdout + r.stderr)
+
+    def test_8_prune(self):
+        inst = self.pulled("inst8")
+        os.remove(os.path.join(self.master, "os/protocols/p.md"))
+        git(self.master, "rm", "-q", "--cached", "os/protocols/p.md")
+        write(self.master, "os/skills/gamma/SKILL.md", "# Gamma\n")
+        git(self.master, "add", "-A")
+        self.assertEqual(run(self.master, "--update-manifest").returncode, 0)
+        r = run(inst, "--from", self.master)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(os.path.exists(os.path.join(inst, "os/protocols/p.md")))
+        self.assertTrue(os.path.exists(os.path.join(inst, "os/skills/gamma/SKILL.md")))
+        # modificato in locale: resta, con avviso
+        inst2 = self.pulled("inst8b")
+        with open(os.path.join(inst2, "os/skills/beta/SKILL.md"), "a") as f:
+            f.write("mia nota\n")
+        os.remove(os.path.join(self.master, "os/skills/beta/SKILL.md"))
+        git(self.master, "rm", "-q", "--cached", "os/skills/beta/SKILL.md")
+        self.assertEqual(run(self.master, "--update-manifest").returncode, 0)
+        r = run(inst2, "--from", self.master)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(os.path.exists(os.path.join(inst2, "os/skills/beta/SKILL.md")))
+        self.assertIn("os/skills/beta/SKILL.md", r.stdout + r.stderr)
+
+    def test_conflict_reported(self):
+        inst = make_instance(self.tmp, "inst-c")
+        write(inst, "os/skills/beta/SKILL.md", "# Beta d'istanza\n")
+        r = run(inst, "--from", self.master)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("conflitt", r.stdout)
+        self.assertIn("os/skills/beta/SKILL.md", r.stdout)
+        self.assertEqual(sha(os.path.join(inst, "os/skills/beta/SKILL.md")),
+                         sha(os.path.join(self.master, "os/skills/beta/SKILL.md")))
+
+    def test_9_dry_run_writes_nothing(self):
+        inst = make_instance(self.tmp, "inst9")
+        r = run(inst, "--from", self.master, "--dry-run")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("tools/rag/cli.py", r.stdout)
+        self.assertFalse(os.path.exists(os.path.join(inst, "tools")))
+        self.assertFalse(os.path.exists(os.path.join(inst, "os")))
+
+    def test_12_downgrade(self):
+        inst = self.pulled("inst12")
+        old = os.path.join(self.tmp, "master-old")
+        shutil.copytree(self.master, old)
+        write(old, "system/CHANGELOG.md", "# Changelog\n\n## [1.0.0] — feat: vecchia\n")
+        self.assertEqual(run(old, "--update-manifest").returncode, 0)
+        before = sha(os.path.join(inst, "tools/core/MANIFEST"))
+        r = run(inst, "--from", old)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(sha(os.path.join(inst, "tools/core/MANIFEST")), before)
+        r = run(inst, "--from", old, "--force")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("# version 1.0.0",
+                      rd(os.path.join(inst, "tools/core/MANIFEST")))
+
+    def test_15_exec_bit(self):
+        inst = self.pulled("inst15")
+        for rel in EXEC:
+            self.assertTrue(os.stat(os.path.join(inst, rel)).st_mode & stat.S_IXUSR, rel)
+
+
+class TestCheck(SyncCase):
+    def test_6_check_detects_alterations(self):
+        for rel, action in (("os/protocols/p.md", "append"), ("tools/rag/cli.py", "append"),
+                            ("os/kernel/core.md", "append"), ("os/skills/beta/SKILL.md", "delete")):
+            inst = self.pulled("i-" + rel.replace("/", "_"))
+            p = os.path.join(inst, rel)
+            if action == "append":
+                with open(p, "a") as f:
+                    f.write("riga in piu\n")
+            else:
+                os.remove(p)
+            r = run(inst, "--check")
+            self.assertEqual(r.returncode, 1, rel)
+            self.assertIn(rel, r.stdout + r.stderr)
+            self.assertEqual(run(inst, "--from", self.master).returncode, 0)
+            self.assertEqual(run(inst, "--check").returncode, 0, rel)
+
+    def test_6_old_file_new_manifest(self):
+        inst = self.pulled("inst6b")
+        write(inst, "os/protocols/p.md", "# Protocollo vecchio\n")
+        r = run(inst, "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("os/protocols/p.md", r.stdout + r.stderr)
+
+    def test_check_without_manifest_fails(self):
+        inst = make_instance(self.tmp, "vuota")
+        self.assertEqual(run(inst, "--check").returncode, 1)
+
+    def test_check_warns_when_claude_md_misses_kernel(self):
+        inst = self.pulled("inst-w")
+        r = run(inst, "--check")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("os/kernel/core.md", r.stdout + r.stderr)
+        write(inst, "CLAUDE.md", "# Istanza\nVedi os/kernel/core.md\n")
+        r = run(inst, "--check")
+        self.assertNotIn("CLAUDE.md", r.stdout + r.stderr)
+
+
+class TestRejectedSources(SyncCase):
+    def forge(self, extra_lines):
+        src = os.path.join(self.tmp, "forged")
+        shutil.copytree(self.master, src, ignore=shutil.ignore_patterns(".git"))
+        p = os.path.join(src, "tools/core/MANIFEST")
+        with open(p, "a", encoding="utf-8") as f:
+            for line in extra_lines:
+                f.write(line + "\n")
+        return src
+
+    def test_10_bad_entries_rejected(self):
+        digest = "0" * 64
+        for bad in ("/abs/x", "../x", "config/x", "os/local/x", ".github/workflows/x.yml",
+                    "os/agents/Alfa/AGENT.md"):
+            shutil.rmtree(os.path.join(self.tmp, "forged"), True)
+            src = self.forge([f"{digest}  {bad}"])
+            inst = make_instance(self.tmp, "ibad")
+            r = run(inst, "--from", src)
+            self.assertEqual(r.returncode, 2, bad + r.stderr)
+            self.assertIn(bad, r.stdout + r.stderr)
+            self.assertFalse(os.path.exists(os.path.join(inst, "tools")), bad)
+            self.assertFalse(os.path.exists(os.path.join(inst, "os")), bad)
+            shutil.rmtree(inst)
+
+    def test_16_hash_sentinel(self):
+        src = os.path.join(self.tmp, "tampered")
+        shutil.copytree(self.master, src, ignore=shutil.ignore_patterns(".git"))
+        with open(os.path.join(src, "os/protocols/p.md"), "a") as f:
+            f.write("alterato dopo il manifest\n")
+        inst = make_instance(self.tmp, "itamp")
+        r = run(inst, "--from", src)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("os/protocols/p.md", r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(os.path.join(inst, "tools")))
+        self.assertFalse(os.path.exists(os.path.join(inst, "os")))
+
+
+def make_archive(master, dest, prefix="company-os-main", extra=None):
+    with tarfile.open(dest, "w:gz") as tf:
+        for rel in list(manifest_entries(master)) + ["tools/core/MANIFEST"]:
+            tf.add(os.path.join(master, rel), arcname=f"{prefix}/{rel}")
+        for info, data in (extra or []):
+            tf.addfile(info, io.BytesIO(data) if data is not None else None)
+
+
+class TestUrl(SyncCase):
+    def test_14_pull_from_url_and_file_url(self):
+        arch_dir = os.path.join(self.tmp, "www")
+        os.makedirs(arch_dir)
+        arch = os.path.join(arch_dir, "core.tar.gz")
+        make_archive(self.master, arch)
+        class Quiet(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a, **k):
+                pass
+
+        handler = partial(Quiet, directory=arch_dir)
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        urls = [f"http://127.0.0.1:{srv.server_address[1]}/core.tar.gz", "file://" + arch]
+        for n, url in enumerate(urls):
+            inst = make_instance(self.tmp, f"iurl{n}")
+            r = run(inst, "--from", url)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            for rel in manifest_entries(self.master):
+                self.assertEqual(sha(os.path.join(inst, rel)), sha(os.path.join(self.master, rel)))
+            self.assertEqual(run(inst, "--check").returncode, 0)
+            for rel in EXEC:
+                self.assertTrue(os.stat(os.path.join(inst, rel)).st_mode & stat.S_IXUSR, rel)
+
+    def test_14_hostile_archives(self):
+        evil = tarfile.TarInfo("company-os-main/../evil.txt")
+        evil.size = 4
+        link = tarfile.TarInfo("company-os-main/os/link")
+        link.type = tarfile.SYMTYPE
+        link.linkname = "/etc/passwd"
+        for n, (info, data) in enumerate(((evil, b"evil"), (link, None))):
+            arch = os.path.join(self.tmp, f"bad{n}.tar.gz")
+            make_archive(self.master, arch, extra=[(info, data)])
+            inst = os.path.join(self.tmp, f"ievil{n}", "inst")
+            os.makedirs(inst)
+            git(inst, "init", "-q")
+            r = run(inst, "--from", "file://" + arch)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertFalse(os.path.exists(os.path.join(inst, "tools")))
+            self.assertFalse(os.path.exists(os.path.join(inst, "os")))
+            self.assertFalse(os.path.exists(os.path.join(os.path.dirname(inst), "evil.txt")))
+            self.assertFalse(os.path.exists(os.path.join(self.tmp, "evil.txt")))
+
+
+if __name__ == "__main__":
+    unittest.main()
