@@ -1,3 +1,9 @@
+---
+name: account-based-outreach
+description: "IT: Esegue campagne di account-based marketing e sequenze outbound personalizzate: ricerca l'azienda e i trigger event, sceglie il canale (email, LinkedIn), scrive messaggi a tocchi successivi con valore prima della proposta, gestisce nurture e follow-up e pianifica il mese. Usala quando devi contattare un prospect o un gruppo di account in modo mirato e non generico. EN: Runs account-based marketing campaigns and personalised outbound sequences: it researches the company and its trigger events, picks the channel (email, LinkedIn), writes multi-touch messages that give value before the pitch, handles nurture and follow-up and plans the month. Use it when you need to reach a prospect or a group of accounts in a targeted rather than generic way."
+ambito: vendite
+---
+
 # Outbound & ABM Execution Skill
 
 Execution of Account-Based Marketing campaigns and personalized outbound sequences. Used by Sales, Marketing, CEO.
@@ -5,7 +11,7 @@ Execution of Account-Based Marketing campaigns and personalized outbound sequenc
 ## Principles
 
 1. **Extreme personalization**: every message must look hand-written for that specific prospect. Zero generic templates. Research the company, the role, the trigger events before writing
-2. **Trigger events first**: don't reach out cold — wait for (or look for) a trigger: NIS2 deadline, breach in the sector, CEO change, headcount growth, new funding round, industry event
+2. **Trigger events first**: don't reach out cold — wait for (or look for) a trigger: regulatory deadline, incident in the client's sector, CEO change, headcount growth, new funding round, industry event
 3. **CEO brand on LinkedIn = channel #1**: the founder sharing genuine insights generates more pipeline than any traditional outbound campaign. Every sequence includes a LinkedIn layer
 4. **Value-first, pitch-last**: the first 3 touchpoints deliver value (insights, data, content). The proposal comes only after credibility has been established
 5. **Coordinated multi-channel**: LinkedIn + email + events + referrals. Never a single channel
@@ -119,7 +125,7 @@ Commit: `[sales] outbound: sequence for {company}`
 | 6 | `follow-up` | After a touchpoint with no reply | Short, adds value, not pushy |
 | 7 | `post-event` | After meeting at an event | Personal, specific reference, fast |
 | 8 | `referral-ask` | Asking for an introduction | Contextual, easy to say yes |
-| 9 | `trigger-event` | Reacting to an event (breach, NIS2, funding) | Timely, empathetic, useful |
+| 9 | `trigger-event` | Reacting to an event (incident, regulatory deadline, funding) | Timely, empathetic, useful |
 
 ### Rules for every template
 - **Max 150 words** in the body
@@ -265,7 +271,7 @@ Commit: `[marketing] outbound: LinkedIn sequence for {name}`
 ### Month 1
 | Prospect | Channel | Content | Triggers to monitor |
 |----------|---------|---------|---------------------|
-| {name} | Email | Q1 cybersecurity report | NIS2 deadline, sector breach |
+| {name} | Email | Q1 {client sector} report | regulatory deadline, sector incident |
 
 ### Month 2
 [...]
@@ -305,4 +311,4 @@ Commit: `[marketing] nurture: updated nurture plan`
 | Content index (for `reuse`) | `company/marketing/content-index.md` |
 | Partners (for personalization) | `20-Clienti/*/overview.md` |
 | Segments (for targeting) | `company/commerciale/segments.md` |
-| **PoC kickoff deck** (standard asset to activate a new prospect after a qualification meeting) | `90-Condivisi/template-deliverable/company-poc-kickoff.pptx` (source: `gen_poc_kickoff_deck.py`) |
+| **PoC kickoff deck** (standard asset to activate a new prospect after a qualification meeting) | `90-Condivisi/template-deliverable/{poc-kickoff-deck}.pptx` (instance path) |
