@@ -4,52 +4,62 @@
     {
       "id": "2026-12-04-compliance-zone-claude-md-does-not-list",
       "title": "Compliance zone CLAUDE.md does not list the legal/ folder and still says the CEO writes there in the legal role",
-      "status": "open",
+      "status": "dropped",
       "cost": "small",
       "found_at": "2026-12-04T16:50:19.357Z",
       "why": "The legal agent writes to compliance/legal/ but the zone output table has no legal/ row and its header predates the legal agent",
       "phase": "4",
-      "file": "zones/compliance/CLAUDE.md"
+      "file": "zones/compliance/CLAUDE.md",
+      "dropped_at": "2026-12-04T17:06:41.221Z",
+      "drop_reason": "paid in ef9ab24 (0.14.1): legal/ row and header fixed"
     },
     {
       "id": "2026-12-04-export-leak-scan-treats-example-config",
       "title": "export leak-scan treats example-config placeholders as deny terms",
-      "status": "open",
+      "status": "dropped",
       "cost": "small",
       "found_at": "2026-12-04T10:37:54.527Z",
       "why": "Without config/company.yaml the loader falls back to company.example.yaml, so <Company>, <Ragione sociale S.r.l.> and <dominio> become deny terms and export-template --apply exits 1 on config/company.example.yaml (observed during C9)",
       "phase": "1",
-      "file": "tools/osctl/lib/export_template.py"
+      "file": "tools/osctl/lib/export_template.py",
+      "dropped_at": "2026-12-04T17:06:42.015Z",
+      "drop_reason": "paid in ffdea3c (0.14.1): example placeholders not used as deny terms"
     },
     {
       "id": "2026-12-04-hook-fallback-parser-also-reads-a",
       "title": "Hook fallback parser also reads a nested supervisor key under assistant",
-      "status": "open",
+      "status": "dropped",
       "cost": "small",
       "found_at": "2026-12-04T11:20:33.364Z",
       "why": "Without PyYAML, assistant:{supervisor: coo, models:{supervisor: cfo}} prints cfo while PyYAML prints coo; no schema key is nested like that",
       "phase": "2",
-      "file": "tools/hooks/supervisor.sh"
+      "file": "tools/hooks/supervisor.sh",
+      "dropped_at": "2026-12-04T17:06:41.520Z",
+      "drop_reason": "paid in ffdea3c (0.14.1): fallback reads direct children of assistant only, tested"
     },
     {
       "id": "2026-12-04-legal-guardrail-classifies-personal",
       "title": "legal guardrail classifies personal data as red tier, unlike the kernel",
-      "status": "open",
+      "status": "dropped",
       "cost": "small",
       "found_at": "2026-12-04T16:50:19.461Z",
       "why": "Read literally it forbids contacts and people data in ordinary zones; stricter than kernel rule 2, not a leak",
       "phase": "4",
-      "file": "os/agents/legal/AGENT.md"
+      "file": "os/agents/legal/AGENT.md",
+      "dropped_at": "2026-12-04T17:06:41.321Z",
+      "drop_reason": "paid in ef9ab24 (0.14.1): red tier = kernel list, personal data under normal privacy rules"
     },
     {
       "id": "2026-12-04-link-skills-links-a-skill-whose-name",
       "title": "link-skills links a skill whose name differs from its folder with only a warning",
-      "status": "open",
+      "status": "dropped",
       "cost": "small",
       "found_at": "2026-12-04T13:29:49.082Z",
       "why": "A local skill folder foo with name bar is linked with exit 0; Claude Code may not load it; only --check exits 1",
       "phase": "3",
-      "file": "tools/hooks/link-skills.py"
+      "file": "tools/hooks/link-skills.py",
+      "dropped_at": "2026-12-04T17:06:41.915Z",
+      "drop_reason": "paid in ffdea3c (0.14.1): mismatched skill not linked, --check exits 1"
     },
     {
       "id": "2026-12-04-public-git-history-still-contains-a",
@@ -64,12 +74,14 @@
     {
       "id": "2026-12-04-pull-does-not-restore-the-hook-exec-bit",
       "title": "Pull does not restore the hook exec bit after a local chmod -x, though the changelog says it does",
-      "status": "open",
+      "status": "dropped",
       "cost": "small",
       "found_at": "2026-12-04T11:20:33.468Z",
       "why": "After chmod -x and pull the hook stays 644 and --check exits 0; CHANGELOG 0.12.0 claims the exec bit is restored",
       "phase": "2",
-      "file": "tools/core/sync.py"
+      "file": "tools/core/sync.py",
+      "dropped_at": "2026-12-04T17:06:41.620Z",
+      "drop_reason": "paid in ffdea3c (0.14.1): exec bit restored even when content unchanged, tested"
     },
     {
       "id": "2026-12-04-sector-specific-wording-pre-existing-in",
@@ -84,32 +96,38 @@
     {
       "id": "2026-12-04-skills-en-md-links-skill-md-instead-of",
       "title": "SKILLS.en.md links SKILL.md instead of SKILL.en.md",
-      "status": "open",
+      "status": "dropped",
       "cost": "small",
       "found_at": "2026-12-04T13:29:48.972Z",
       "why": "The English index points each skill to its Italian file, so an English instance opens the Italian version",
       "phase": "3",
-      "file": "tools/core/skills-index.py"
+      "file": "tools/core/skills-index.py",
+      "dropped_at": "2026-12-04T17:06:41.817Z",
+      "drop_reason": "paid in ffdea3c (0.14.1): EN index links SKILL.en.md"
     },
     {
       "id": "2026-12-04-the-0-14-0-changelog-entry-contradicts",
       "title": "The 0.14.0 changelog entry contradicts itself on where red-tier data lives",
-      "status": "open",
+      "status": "dropped",
       "cost": "small",
       "found_at": "2026-12-04T16:50:19.562Z",
       "why": "One fix bullet lists vault/ and 40-Finance/ only, a later bullet adds 70-Contratti-Riservati/",
       "phase": "4",
-      "file": "system/CHANGELOG.md"
+      "file": "system/CHANGELOG.md",
+      "dropped_at": "2026-12-04T17:06:41.421Z",
+      "drop_reason": "paid in ef9ab24 (0.14.1): final model stated once"
     },
     {
       "id": "2026-12-04-the-pull-prints-the-renamed-agents",
       "title": "The pull prints the renamed-agents header with no moves",
-      "status": "open",
+      "status": "dropped",
       "cost": "small",
       "found_at": "2026-12-04T16:50:19.665Z",
       "why": "An idempotent second pull prints an empty 'Agenti rinominati' header, which reads as if something moved",
       "phase": "4",
-      "file": "tools/core/sync.py"
+      "file": "tools/core/sync.py",
+      "dropped_at": "2026-12-04T17:06:41.719Z",
+      "drop_reason": "paid in ffdea3c (0.14.1): header printed only with moves"
     }
   ]
 }
