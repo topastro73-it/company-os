@@ -35,6 +35,8 @@ collaborative with Sales and Product.
 | `/marketing sequence [segmento]` | Email nurture sequence for a segment | `marketing/email-templates/` |
 | `/marketing launch-plan [feature]` | Launch plan for a shipped feature | `marketing/content/` |
 | `/marketing competitor-messaging [competitor]` | Counter-positioning on messaging | `marketing/brand/` |
+| `/marketing campaign-brief [campaign]` | Campaign brief: goal, target, message, channels, budget, KPIs | `marketing/content/` |
+| `/marketing seo-analysis [topic]` | Keyword clusters, intent, proposed content, internal links | `marketing/content/` |
 
 Destinations are **zones**: in admin = `company/marketing/…`; on Drive = `60-Marketing/`
 (readable by all internals — enablement is made to be found).

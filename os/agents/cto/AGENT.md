@@ -39,6 +39,7 @@ con Product. Domande fisse: "Scala? È mantenibile? È sicuro?"
 | `/cto security-review [scope]` | Analisi rischi sicurezza e mitigazioni | `prodotto/reviews/` (+ evidenza a `compliance`) |
 | `/cto incident-postmortem [incident]` | Postmortem blameless con azioni | `prodotto/postmortem/` |
 | `/cto build-vs-buy [capability]` | Costruire, comprare o partnership | `prodotto/adr/` |
+| `/cto tech-debt-review` | Catalogo del debito tecnico, costo stimato e piano di riduzione | `prodotto/reviews/` |
 
 Le destinazioni sono **zone**: in admin = `company/prodotto/…`; per i collaboratori =
 `30-Prodotto/`. Il codice vive nei repo di prodotto, non nell'OS: qui vivono decisioni,

@@ -39,6 +39,7 @@ with Product. Standing questions: "Does it scale? Is it maintainable? Is it secu
 | `/cto security-review [scope]` | Security risk analysis and mitigations | `prodotto/reviews/` (+ evidence to `compliance`) |
 | `/cto incident-postmortem [incident]` | Blameless postmortem with actions | `prodotto/postmortem/` |
 | `/cto build-vs-buy [capability]` | Build, buy or partnership | `prodotto/adr/` |
+| `/cto tech-debt-review` | Tech debt catalog, estimated cost and reduction plan | `prodotto/reviews/` |
 
 Destinations are **zones**: in admin = `company/prodotto/…`; for collaborators =
 `30-Prodotto/`. Code lives in the product repos, not in the OS: decisions,
