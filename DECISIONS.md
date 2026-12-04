@@ -45,3 +45,10 @@ _2026-12-04 · at 5497f49_
 
 **Rejected:** Push dal master con sync --to; job launchd sul Mac; gancio a inizio sessione
 
+## ADR-008 — Il core ha un solo percorso in tutte le istanze (quello di company-os) e una sola versione, legata a quella di company-os; export-template non riporta il core nel template e sync --to non esiste
+_2026-12-04 · at 9aa4f6f_
+
+**Why:** Un percorso e una versione unici tengono il sync semplice e verificabile; il core scorre in una sola direzione, dal master alle istanze (fase 1, secondo giro)
+
+**Rejected:** Percorso dichiarato per istanza; un MANIFEST per area; push dal master
+
