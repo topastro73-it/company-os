@@ -77,6 +77,19 @@ def read(path):
         return None
 
 
+ABBREVIATIONS = ("es.", "e.g.", "i.e.", "ecc.", "etc.")
+
+
+def first_sentence(text):
+    """Prima frase: si ferma a . ! ? seguito da spazio, ma non dopo un'abbreviazione."""
+    for m in re.finditer(r"(?<=[.!?])\s", text):
+        words = text[:m.start()].split()
+        last = words[-1].lstrip("(\"'[").lower() if words else ""
+        if last not in ABBREVIATIONS:
+            return text[:m.start()]
+    return text
+
+
 def parse_agent(text, lang):
     """{name, mission, base} da un AGENT.md; chiavi None se mancano (None = illeggibile)."""
     out = {"name": None, "mission": None, "base": None}
@@ -105,7 +118,7 @@ def parse_agent(text, lang):
                 break
             para.append(ln.strip())
         if para:
-            first = re.split(r"(?<=[.!?])\s", " ".join(para), maxsplit=1)[0]
+            first = first_sentence(" ".join(para))
             if len(first) > MISSION_MAX:
                 first = first[:MISSION_MAX - 1].rstrip() + "…"
             out["mission"] = first

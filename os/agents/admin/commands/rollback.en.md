@@ -15,11 +15,14 @@ command does not repeat it and does not add to it.
 2. **Check** that the tag exists and the repo is clean; otherwise stop and say so.
 3. **PREPARE**: show the diff between HEAD and the tag **limited to the protocol's system paths**
    (`git diff --stat <tag> HEAD -- <system paths>`): files that go back, files added after the tag
-   that would be removed, files removed after the tag that would come back. State that `company/`,
+   that would be removed, files removed after the tag that would come back. List the files added after
+   the tag (`git diff --name-status --diff-filter=A <tag> HEAD -- <system paths>`): the checkout does
+   not delete them, so EXECUTE removes them only with approval. State that `company/`,
    `vault/`, `system/wiki/`, the real config (gitignored) and the historical changelog stay as they are.
 4. **APPROVE**: ask the founder for explicit confirmation, with the tag in the confirmation text. No
    other answer counts.
-5. **EXECUTE**: `git checkout <tag> -- <system paths>`, then **a new commit**
+5. **EXECUTE**: `git checkout <tag> -- <system paths>`, then `git rm` the files added after the tag that
+   PREPARE listed and the founder approved (the checkout does not remove them), then **a new commit**
    (`[admin] system: rollback to vX.Y.Z`). Never `git reset --hard`, never `--force`, never rewrite
    history: the previous point stays reachable from the earlier commit.
 6. **Changelog**: in the same commit, a `change` entry at the top of `system/CHANGELOG.md` and

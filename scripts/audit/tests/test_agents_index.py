@@ -81,6 +81,20 @@ class TestAgentsIndex(unittest.TestCase):
         self.assertIn("context-search, sales-skill", it)
         self.assertIn("context-search, sales-skill", en)
 
+    def test_mission_does_not_stop_at_abbreviations(self):
+        write(self.tmp, "os/agents/delta/AGENT.md",
+              "# Agente Delta\n\n## Identità e missione\n\nGestisci cose (es. una, ecc. altre). "
+              "Seconda frase.\n")
+        write(self.tmp, "os/agents/delta/AGENT.en.md",
+              "# Delta Agent\n\n## Identity and mission\n\nYou handle things (e.g. one, i.e. "
+              "two, etc. more). Second sentence.\n")
+        self.gen()
+        it, en = rd(self.tmp, "os/agents/AGENTS.md"), rd(self.tmp, "os/agents/AGENTS.en.md")
+        self.assertIn("Gestisci cose (es. una, ecc. altre).", it)
+        self.assertNotIn("Seconda frase", it)
+        self.assertIn("You handle things (e.g. one, i.e. two, etc. more).", en)
+        self.assertNotIn("Second sentence", en)
+
     def test_local_agents_marked_and_missing_base_line_dash(self):
         self.gen()
         it, en = rd(self.tmp, "os/agents/AGENTS.md"), rd(self.tmp, "os/agents/AGENTS.en.md")

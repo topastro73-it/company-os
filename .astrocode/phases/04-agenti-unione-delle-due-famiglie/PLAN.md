@@ -455,8 +455,6 @@ Né `system-admin` né `onboarding` diventano cartelle in `os/agents/` o `os/ski
 
 > Risposte (Andrea, 2026-12-04): tutte confermate come raccomandato, tabella A compresa, tranne il giudice: oltre a `/judge check`, il kernel chiede all'utente di usare il judge ogni volta che un messaggio parla di numeri o fatti di stato (task t7b). Andrea ha scritto "6" ma il contenuto ("ogni volta che parlo di numeri mi chiedi di usare il judge") riguarda la domanda 5; la 6 resta come consigliata.
 
-> Risposte: da registrare qui prima dell'esecuzione, insieme all'approvazione delle sezioni A, B e C.
-
 1. **`process-signals` di ceo-routine.** Trasforma le esportazioni di uno strumento di ricerca esterno
    in segnali: è legato a uno strumento d'istanza. Consiglio: scartarlo; se serve, un comando generico
    di `cos` in una fase successiva.
