@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "run": 1,
+  "mode": "full",
+  "reason": "no saved verdict",
+  "broad": false,
+  "commit": "d7b2c9b55d48d4c5d179b810109d043c745a6a04",
+  "criteria_sha": "sha256:926a895b30deebca9bbf5251d9e350a52e4ac6fcdd1065621ece53c2b3f98578",
+  "at": "2026-12-04T10:29:53.402Z",
+  "base": null,
+  "fast": {
+    "mode": "milestone",
+    "tests": [],
+    "command": null,
+    "reason": "no linked tests"
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C2",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C3",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C4",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C5",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C6",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C7",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C8",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C9",
+      "status": "failed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C10",
+      "status": "failed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C11",
+      "status": "carried",
+      "evidence": "carried",
+      "last": "unobserved",
+      "full_check": "milestone",
+      "suite": true
+    },
+    {
+      "id": "C12",
+      "status": "failed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C13",
+      "status": "passed",
+      "evidence": "observed"
+    }
+  ]
+}

@@ -31,6 +31,7 @@ __pycache__/
 !company/.snapshot-manifest.json
 # astro-code: stato di pianificazione versionato (roadmap, stato, config)
 !.astrocode/*.json
+!.astrocode/phases/*/*.json
 
 # macOS
 .DS_Store
