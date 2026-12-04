@@ -1,3 +1,9 @@
+---
+name: presentations-and-reports
+description: "IT: Fornisce il framework per creare presentazioni e report: pitch deck per investitori, deck di demo prodotto, proposte commerciali e altri tipi, con struttura slide, responsabili e il tema di brand pronto in brand/ per pptxgenjs, più il modello di report HTML in report/ con i suoi asset. Usala quando serve un deck o un report con l'identità visuale dell'azienda e non lo stile di default. EN: Provides the framework for building presentations and reports: investor pitch decks, product demo decks, sales proposals and other types, with slide structure, owners and the brand theme ready in brand/ for pptxgenjs, plus the HTML report template in report/ with its assets. Use it when you need a deck or report with the company's visual identity rather than the default style."
+ambito: scrittura
+---
+
 # Presentations Skill
 
 Framework per la creazione di presentazioni. Usato da CEO, Marketing, Sales, PM.

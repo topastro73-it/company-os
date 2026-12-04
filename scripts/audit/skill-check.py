@@ -173,7 +173,9 @@ def check_completeness(skill_dir, errs):
                 if not m or re.search(r"[<>{}*$|]", c):
                     continue
                 target = m.group(1)
-                if not (skill_dir / target.rstrip("/")).exists():
+                # relativo alla radice della skill o alla cartella del file che cita
+                here = (skill_dir / rel).parent
+                if not ((skill_dir / target.rstrip("/")).exists() or (here / target.rstrip("/")).exists()):
                     errs.append(f"{who}/{rel}:{n}: riferimento a `{target}` che non esiste")
     # file che nessuno cita
     for p in files:

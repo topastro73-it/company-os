@@ -1,3 +1,9 @@
+---
+name: business-writing
+description: "IT: Definisce lo stile di scrittura per tutti i contenuti aziendali: tono di voce chiaro, diretto e umano, regole di formattazione e il sistema stop-slop per togliere dai testi i tic da scrittura automatica, con frasi da tagliare, strutture da evitare ed esempi prima e dopo in italiano e in inglese. Usala quando scrivi o riscrivi un'email, un post, una proposta o qualsiasi testo da pubblicare. EN: Sets the writing style for all company content: a clear, direct and human tone of voice, formatting rules and the stop-slop system that removes machine-writing tics from texts, with phrases to cut, structures to avoid and before and after examples in Italian and English. Use it when you write or rewrite an email, a post, a proposal or any text meant to be published."
+ambito: scrittura
+---
+
 # Writing Skill
 
 Writing style for all company content.
@@ -72,9 +78,9 @@ Writing style for all company content.
 **Below 35/50 → mandatory revision.**
 
 ### Full references (EN, with examples)
-- [references/stop-slop.md](references/stop-slop.md) — entry point: 8 Core Rules + Quick Checks + Scoring
-- [references/phrases.md](references/phrases.md) — phrases to cut (throat-clearing, jargon, adverbs, vague declaratives)
-- [references/structures.md](references/structures.md) — formulaic structures (binary contrasts, false agency, narrator-from-distance, passive voice)
-- [references/examples.md](references/examples.md) — 5 before/after examples
+- [references/stop-slop.en.md](references/stop-slop.en.md) — entry point: 8 Core Rules + Quick Checks + Scoring
+- [references/phrases.en.md](references/phrases.en.md) — phrases to cut (throat-clearing, jargon, adverbs, vague declaratives)
+- [references/structures.en.md](references/structures.en.md) — formulaic structures (binary contrasts, false agency, narrator-from-distance, passive voice)
+- [references/examples.en.md](references/examples.en.md) — 5 before/after examples
 
 Original author of the rules: **Hardik Pandya** ([hvpandya.com](https://hvpandya.com)).

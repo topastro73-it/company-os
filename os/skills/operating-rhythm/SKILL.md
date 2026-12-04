@@ -1,6 +1,7 @@
 ---
-status: attivo
-area: sistema
+name: operating-rhythm
+description: "IT: Gestisce il ritmo di lavoro quotidiano di una persona sul repository: la sua giornata, la preparazione dei meeting e la minuta con i follow-up, le decisioni, la coda delle approvazioni, lo stato di un account o progetto e cosa fa il resto del team. Tutto si legge e si scrive nei file delle zone e nei sistemi censiti. Usala per iniziare la giornata, preparare una call o chiudere un meeting. EN: Manages a person's daily working rhythm on the repository: their day, meeting preparation and minutes with follow-ups, decisions, the approvals queue, the status of an account or project and what the rest of the team is doing. Everything is read from and written to the zone files and the listed systems. Use it to start the day, prepare a call or close a meeting."
+ambito: organizzazione
 ---
 
 # Skill: Operating Rhythm

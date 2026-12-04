@@ -1,128 +1,125 @@
-# Phrases to Remove
+# Frasi da eliminare
 
-## Throat-Clearing Openers
+Versione scritta per l'italiano, non tradotta dall'inglese: le formule sono quelle che in italiano
+suonano da comunicato o da presentazione. Il gemello inglese è `phrases.en.md`.
 
-Remove these announcement phrases. State the content directly.
+## Aperture che annunciano
 
-- "Here's the thing:"
-- "Here's what [X]"
-- "Here's this [X]"
-- "Here's that [X]"
-- "Here's why [X]"
-- "The uncomfortable truth is"
-- "It turns out"
-- "The real [X] is"
-- "Let me be clear"
-- "The truth is,"
-- "I'll say it again:"
-- "I'm going to be honest"
-- "Can we talk about"
-- "Here's what I find interesting"
-- "Here's the problem though"
+Togli le frasi che annunciano il contenuto. Di' direttamente la cosa.
 
-Any "here's what/this/that" construction is throat-clearing before the point. Cut it and state the point.
+- «Ecco il punto:»
+- «Ecco perché [X]»
+- «La verità è che»
+- «Diciamoci la verità»
+- «Mettiamo le cose in chiaro»
+- «Siamo onesti»
+- «Vale la pena sottolineare che»
+- «Va detto che»
+- «Parliamoci chiaro»
+- «Succede che»
+- «Quello che trovo interessante è»
+- «Il problema, però, è questo:»
 
-## Emphasis Crutches
+Ogni costruzione tipo «ecco cosa/perché» è una schiarita di gola prima del punto. Taglia e scrivi il punto.
 
-These add no meaning. Delete them.
+## Stampelle di enfasi
 
-- "Full stop." / "Period."
-- "Let that sink in."
-- "This matters because"
-- "Make no mistake"
-- "Here's why that matters"
+Non aggiungono significato. Cancellale.
 
-## Business Jargon
+- «Punto.» / «Punto e basta.»
+- «Lascia che ti entri in testa.»
+- «Questo conta perché»
+- «Non fraintendermi»
+- «Ed è qui che sta il bello»
 
-Replace with plain language.
+## Gergo aziendale
 
-| Avoid | Use instead |
-|-------|-------------|
-| Navigate (challenges) | Handle, address |
-| Unpack (analysis) | Explain, examine |
-| Lean into | Accept, embrace |
-| Landscape (context) | Situation, field |
-| Game-changer | Significant, important |
-| Double down | Commit, increase |
-| Deep dive | Analysis, examination |
-| Take a step back | Reconsider |
-| Moving forward | Next, from now |
-| Circle back | Return to, revisit |
-| On the same page | Aligned, agreed |
+Sostituiscilo con parole semplici.
 
-## Adverbs
+| Evita | Usa invece |
+|-------|------------|
+| Attenzionare | Controllare, seguire |
+| Approccio olistico / a 360 gradi | Approccio completo, o dì cosa copre |
+| Sinergia | Collaborazione, lavoro comune |
+| Key player | Attore principale, azienda chiave |
+| Step | Passo, fase |
+| Scenario (come contesto) | Situazione, caso |
+| Game changer | Cambiamento importante |
+| Fare il punto | Riassumere, verificare |
+| Rimanere allineati | Tenersi aggiornati, essere d'accordo |
+| Andare a regime | Funzionare normalmente |
+| Mettere a fattor comune | Condividere |
+| Prendere in carico | Occuparsi di |
 
-Kill all adverbs. No -ly words. No softeners, no intensifiers, no hedges.
+## Avverbi
 
-Specific offenders:
+Elimina gli avverbi. Niente parole in -mente, niente attenuatori, niente intensificatori, niente cautele.
 
-- "really"
-- "just"
-- "literally"
-- "genuinely"
-- "honestly"
-- "simply"
-- "actually"
-- "deeply"
-- "truly"
-- "fundamentally"
-- "inherently"
-- "inevitably"
-- "interestingly"
-- "importantly"
-- "crucially"
+Colpevoli ricorrenti:
 
-Also cut these filler phrases:
+- «davvero»
+- «semplicemente»
+- «letteralmente»
+- «sinceramente»
+- «onestamente»
+- «effettivamente»
+- «assolutamente»
+- «fondamentalmente»
+- «sostanzialmente»
+- «inevitabilmente»
+- «chiaramente»
+- «in realtà»
+- «praticamente»
+- «veramente»
+- «decisamente»
 
-- "At its core"
-- "In today's [X]"
-- "It's worth noting"
-- "At the end of the day"
-- "When it comes to"
-- "In a world where"
-- "The reality is"
+Taglia anche questi riempitivi:
 
-## Meta-Commentary
+- «Alla fine della giornata»
+- «Nel mondo di oggi» / «Nell'era digitale»
+- «Quando si tratta di»
+- «In un contesto in cui»
+- «La realtà è che»
+- «Per quanto riguarda»
+- «Al giorno d'oggi»
 
-Remove self-referential asides. The essay should move, not announce its own structure.
+## Commento sul testo
 
-- "Hint:"
-- "Plot twist:" / "Spoiler:"
-- "You already know this, but"
-- "But that's another post"
-- "X is a feature, not a bug"
-- "Dressed up as"
-- "The rest of this essay explains..."
-- "Let me walk you through..."
-- "In this section, we'll..."
-- "As we'll see..."
-- "I want to explore..."
+Togli le note che parlano del testo invece del contenuto. Il testo deve avanzare, non annunciare la propria struttura.
 
-## Performative Emphasis
+- «Spoiler:» / «Colpo di scena:»
+- «Lo sai già, ma»
+- «Ma questa è un'altra storia»
+- «Nel resto di questo articolo vedremo...»
+- «Ti accompagno passo passo...»
+- «In questa sezione...»
+- «Come vedremo...»
+- «Voglio esplorare...»
 
-False intimacy or manufactured sincerity:
+## Enfasi di facciata
 
-- "creeps in"
-- "I promise"
-- "They exist, I promise"
+Intimità finta o sincerità costruita:
 
-## Telling Instead of Showing
+- «te lo prometto»
+- «credimi»
+- «parlo per esperienza» (senza dire quale)
 
-Announcing difficulty or significance rather than demonstrating it:
+## Dire invece di mostrare
 
-- "This is genuinely hard"
-- "This is what leadership actually looks like"
-- "This is what X actually looks like"
-- "actually matters"
+Annunciare che una cosa è difficile o importante invece di dimostrarlo:
 
-## Vague Declaratives
+- «È davvero difficile»
+- «Questo è ciò che significa essere leader»
+- «Questo è quello che conta davvero»
 
-Sentences that announce importance without naming the specific thing. Kill these.
+## Affermazioni vaghe
 
-- "The reasons are structural"
-- "The implications are significant"
-- "This is the deepest problem"
-- "The stakes are high"
-- "The consequences are real"
+Frasi che dichiarano l'importanza senza nominare la cosa. Eliminale.
 
-If a sentence says something is important/deep/structural without showing the specific thing, cut it or replace it with the specific thing.
+- «Le ragioni sono strutturali»
+- «Le implicazioni sono significative»
+- «È il problema più profondo»
+- «La posta in gioco è alta»
+- «Le conseguenze sono reali»
+
+Se una frase dice che qualcosa è importante, profondo o strutturale senza mostrare la cosa specifica, taglia la frase o sostituiscila con la cosa specifica.

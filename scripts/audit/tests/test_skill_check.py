@@ -151,6 +151,16 @@ class TestCompleteness(Base):
         os.remove(os.path.join(self.tmp, "os/skills/demo/references/guida.md"))
         self.expect_fail("references/guida.md", "--frontmatter")
 
+    def test_reference_relative_to_citing_file(self):
+        # una cartella interna con i propri assets: la citazione e' relativa al file che cita
+        write(self.tmp, "os/skills/demo/report/README.md", "# r\n\nIl logo e' in `assets/logo.png`.\n")
+        write(self.tmp, "os/skills/demo/report/README.en.md", "# r\n\nThe logo is in `assets/logo.png`.\n")
+        write(self.tmp, "os/skills/demo/report/assets/logo.png", "x")
+        r = run(self.tmp, "--frontmatter")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        os.remove(os.path.join(self.tmp, "os/skills/demo/report/assets/logo.png"))
+        self.expect_fail("assets/logo.png", "--frontmatter")
+
     def test_orphan_file(self):
         write(self.tmp, "os/skills/demo/commands/orfano.md", "# o\n")
         write(self.tmp, "os/skills/demo/commands/orfano.en.md", "# o\n")

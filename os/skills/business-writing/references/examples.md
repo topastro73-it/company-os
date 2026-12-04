@@ -1,59 +1,61 @@
-# Before/After Examples
+# Esempi prima e dopo
 
-## Example 1: Throat-Clearing + Binary Contrast
+Cinque riscritture su testi italiani. Il gemello inglese è `examples.en.md`.
 
-**Before:**
-> "Here's the thing: building products is hard. Not because the technology is complex. Because people are complex. Let that sink in."
+## Esempio 1: apertura che annuncia più contrasto binario
 
-**After:**
-> "Building products is hard. Technology is manageable. People aren't."
+**Prima:**
+> «Ecco il punto: lanciare un prodotto è difficile. Non perché la tecnologia sia complessa, ma perché le persone sono complesse. Lascia che ti entri in testa.»
 
-**Changes:** Removed opener, binary contrast structure, and emphasis crutch. Direct statements.
+**Dopo:**
+> «Lanciare un prodotto è difficile. La tecnologia si gestisce. Le persone no.»
 
----
-
-## Example 2: Filler + Unnecessary Reassurance
-
-**Before:**
-> "It turns out that most teams struggle with alignment. The uncomfortable truth is that nobody wants to admit they're confused. And that's okay."
-
-**After:**
-> "Teams struggle with alignment. Nobody admits confusion."
-
-**Changes:** Cut hedging ("most"), removed throat-clearing phrases, deleted permission-granting ending.
+**Cosa è cambiato:** tolti l'apertura, il contrasto binario e la stampella di enfasi. Affermazioni dirette.
 
 ---
 
-## Example 3: Business Jargon Stack
+## Esempio 2: riempitivo più rassicurazione inutile
 
-**Before:**
-> "In today's fast-paced landscape, we need to lean into discomfort and navigate uncertainty with clarity. This matters because your competition isn't waiting."
+**Prima:**
+> «Va detto che la maggior parte dei team fatica a restare allineata. La verità è che nessuno vuole ammettere di essere confuso. E va bene così.»
 
-**After:**
-> "Move faster. Your competition is."
+**Dopo:**
+> «I team faticano ad allinearsi. Nessuno ammette di essere confuso.»
 
-**Changes:** Eliminated jargon entirely. Core message in six words.
-
----
-
-## Example 4: Dramatic Fragmentation
-
-**Before:**
-> "Speed. Quality. Cost. You can only pick two. That's it. That's the tradeoff."
-
-**After:**
-> "Speed, quality, cost—pick two."
-
-**Changes:** Single sentence. No performative emphasis.
+**Cosa è cambiato:** tolta la cautela («la maggior parte»), le frasi che annunciano e il finale che concede il permesso.
 
 ---
 
-## Example 5: Rhetorical Setup
+## Esempio 3: pila di gergo aziendale
 
-**Before:**
-> "What if I told you that the best teams don't optimize for productivity? Here's what I mean: they optimize for learning. Think about it."
+**Prima:**
+> «Nel mondo di oggi, con un approccio olistico, dobbiamo attenzionare gli step critici e fare sinergia per governare l'incertezza. Questo conta perché la concorrenza non aspetta.»
 
-**After:**
-> "The best teams optimize for learning, not productivity."
+**Dopo:**
+> «Muoviamoci più in fretta. La concorrenza lo fa.»
 
-**Changes:** Direct claim. No rhetorical scaffolding.
+**Cosa è cambiato:** eliminato il gergo. Il messaggio in sette parole.
+
+---
+
+## Esempio 4: frammentazione drammatica
+
+**Prima:**
+> «Velocità. Qualità. Costo. Puoi sceglierne solo due. Tutto qui. Questo è il compromesso.»
+
+**Dopo:**
+> «Velocità, qualità, costo: ne scegli due.»
+
+**Cosa è cambiato:** una sola frase. Nessuna enfasi recitata.
+
+---
+
+## Esempio 5: premessa retorica più falsa agentività
+
+**Prima:**
+> «E se ti dicessi che i team migliori non puntano alla produttività? Mi spiego meglio: la decisione emerge dall'apprendimento. Pensaci.»
+
+**Dopo:**
+> «I team migliori puntano ad apprendere, non a produrre di più. Poi decidono.»
+
+**Cosa è cambiato:** affermazione diretta, nessuna impalcatura retorica, e la decisione ha di nuovo un soggetto che decide.

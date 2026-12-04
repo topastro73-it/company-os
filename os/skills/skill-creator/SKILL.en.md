@@ -1,3 +1,9 @@
+---
+name: skill-creator
+description: "IT: Guida con un'intervista, una domanda alla volta, la creazione di una nuova skill: scopo, chi la usa, comandi, dati esterni, dove salvare i risultati e regole, poi sceglie il tipo e l'ambito, mostra un riepilogo e dopo la conferma genera i file con il frontmatter richiesto, nelle skill locali dell'istanza. Usala quando qualcuno vuole aggiungere una skill o automatizzare un compito ricorrente. EN: Guides the creation of a new skill through an interview, one question at a time: purpose, who uses it, commands, external data, where to save results and rules, then picks the type and scope, shows a summary and, after confirmation, generates the files with the required frontmatter in the instance's local skills. Use it when someone wants to add a skill or automate a recurring task."
+ambito: sistema
+---
+
 # Skill: Skill Creator
 
 ## Identity
@@ -93,6 +99,7 @@ Claude shows a structured summary of everything before creating the files:
 
 Purpose: ...
 Type: operational / context
+Scope (ambito): {one of the 8 values}
 Owner: ...
 Used by: ...
 
@@ -111,12 +118,24 @@ If the user wants to correct something: Claude updates the specific point and sh
 
 ---
 
+### Required frontmatter
+
+Every `SKILL.md` and its `SKILL.en.md` start with the same frontmatter, with **only** these three keys:
+
+| Key | Rule |
+|-----|------|
+| `name` | Same as the folder name: English, kebab-case (`^[a-z0-9]+(-[a-z0-9]+)*$`), descriptive, at most 64 characters, without `claude` or `anthropic` |
+| `description` | A single line in double quotes that starts with `IT: ` and contains ` EN: ` exactly once. Two complete texts (what the skill does and when to use it), 300-480 characters each, 1024 in total at most. No `"`, `\`, `<`, `>` inside: use « » or single quotes |
+| `ambito` | Exactly one of `scrittura`, `organizzazione`, `sistema`, `vendite`, `finanza`, `prodotto-dati`, `compliance`, `strumenti`, lowercase |
+
+Claude picks the scope from the purpose that came out of the interview and shows it in the summary.
+
 ### Step 4 — Automatic generation
 
 After confirmation, Claude creates:
 
-1. **`os/skills/{slug}/SKILL.md`** — using the template below
-2. **Updates `os/skills/SKILLS.md`** — adds the row to the correct table (operational or context)
+1. **`os/local/skills/{slug}/SKILL.md` and `SKILL.en.md`** — in an instance new skills live in `os/local/skills/`, not in `os/skills/` (which belongs to the core); start from the template below, with the required frontmatter
+2. **Links and indexes** — runs `python3 tools/hooks/link-skills.py` (so Claude Code loads the skill from `.claude/skills/`) and `python3 tools/core/skills-index.py` (regenerates `os/skills/SKILLS.md`, which is never edited by hand)
 3. **Updates `system/CHANGELOG.md`** — entry `feat: nuova skill {nome}` with date and MINOR category
 4. **Commit** — `[system] feat: nuova skill {slug}`
 
@@ -127,6 +146,12 @@ It tells the user what it created, where to find the files, and how to invoke th
 ## Generated template: operational skill
 
 ```markdown
+---
+name: {english-kebab-case-slug}
+description: "IT: {cosa fa e quando usarla, 300-480 caratteri} EN: {what it does and when to use it, 300-480 characters}"
+ambito: {one of the 8 allowed values}
+---
+
 # Skill: {Name}
 
 ## Identity
@@ -171,6 +196,12 @@ Used by: {agents}.
 ## Generated template: context skill
 
 ```markdown
+---
+name: {english-kebab-case-slug}
+description: "IT: {cosa fa e quando usarla, 300-480 caratteri} EN: {what it does and when to use it, 300-480 characters}"
+ambito: {one of the 8 allowed values}
+---
+
 # Skill: {Name}
 
 {Purpose in 2-3 sentences. When to use it and why.}

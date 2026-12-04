@@ -1,3 +1,9 @@
+---
+name: business-writing
+description: "IT: Definisce lo stile di scrittura per tutti i contenuti aziendali: tono di voce chiaro, diretto e umano, regole di formattazione e il sistema stop-slop per togliere dai testi i tic da scrittura automatica, con frasi da tagliare, strutture da evitare ed esempi prima e dopo in italiano e in inglese. Usala quando scrivi o riscrivi un'email, un post, una proposta o qualsiasi testo da pubblicare. EN: Sets the writing style for all company content: a clear, direct and human tone of voice, formatting rules and the stop-slop system that removes machine-writing tics from texts, with phrases to cut, structures to avoid and before and after examples in Italian and English. Use it when you write or rewrite an email, a post, a proposal or any text meant to be published."
+ambito: scrittura
+---
+
 # Writing Skill
 
 Stile di scrittura per tutti i contenuti aziendali.
@@ -71,10 +77,10 @@ Stile di scrittura per tutti i contenuti aziendali.
 
 **Sotto 35/50 → revisione obbligatoria.**
 
-### Reference completi (EN, con esempi)
+### Reference completi (con esempi)
 - [references/stop-slop.md](references/stop-slop.md) — entry point: 8 Core Rules + Quick Checks + Scoring
-- [references/phrases.md](references/phrases.md) — frasi da tagliare (throat-clearing, jargon, adverbs, vague declaratives)
-- [references/structures.md](references/structures.md) — strutture formulaiche (binary contrasts, false agency, narrator-from-distance, passive voice)
-- [references/examples.md](references/examples.md) — 5 esempi before/after
+- [references/phrases.md](references/phrases.md) — frasi da tagliare (aperture che annunciano, gergo, avverbi, affermazioni vaghe), scritte per l'italiano; gemello inglese `references/phrases.en.md`
+- [references/structures.md](references/structures.md) — strutture formulaiche (contrasti binari, falsa agentività, narratore da lontano, passivo), scritte per l'italiano; gemello inglese `references/structures.en.md`
+- [references/examples.md](references/examples.md) — 5 esempi prima/dopo in italiano; gemello inglese `references/examples.en.md`
 
 Autore originale delle regole: **Hardik Pandya** ([hvpandya.com](https://hvpandya.com)).

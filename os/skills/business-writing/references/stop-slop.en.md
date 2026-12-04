@@ -15,9 +15,9 @@ Eliminate predictable AI writing patterns from prose.
 
 ## Core Rules
 
-1. **Cut filler phrases.** Remove throat-clearing openers, emphasis crutches, and all adverbs. See [phrases.md](phrases.md).
+1. **Cut filler phrases.** Remove throat-clearing openers, emphasis crutches, and all adverbs. See [phrases.en.md](phrases.en.md).
 
-2. **Break formulaic structures.** Avoid binary contrasts, negative listings, dramatic fragmentation, rhetorical setups, false agency. See [structures.md](structures.md).
+2. **Break formulaic structures.** Avoid binary contrasts, negative listings, dramatic fragmentation, rhetorical setups, false agency. See [structures.en.md](structures.en.md).
 
 3. **Use active voice.** Every sentence needs a human subject doing something. No passive constructions. No inanimate objects performing human actions ("the complaint becomes a fix").
 
@@ -64,6 +64,6 @@ Below 35/50: revise.
 
 ## Companion references
 
-- [phrases.md](phrases.md) — exhaustive list of phrases to cut (throat-clearing, jargon, adverbs, meta-commentary, vague declaratives)
-- [structures.md](structures.md) — formulaic structures to avoid (binary contrasts, false agency, narrator-from-a-distance, passive voice, Wh- openers, rhythm patterns)
-- [examples.md](examples.md) — 5 before/after rewrites
+- [phrases.en.md](phrases.en.md) — exhaustive list of phrases to cut (throat-clearing, jargon, adverbs, meta-commentary, vague declaratives)
+- [structures.en.md](structures.en.md) — formulaic structures to avoid (binary contrasts, false agency, narrator-from-a-distance, passive voice, Wh- openers, rhythm patterns)
+- [examples.en.md](examples.en.md) — 5 before/after rewrites

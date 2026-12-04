@@ -1,134 +1,137 @@
-# Structures to Avoid
+# Strutture da evitare
 
-## Binary Contrasts
+Versione scritta per l'italiano, non tradotta dall'inglese: i modelli sono quelli che in italiano
+risultano formulaici. Il gemello inglese è `structures.en.md`.
 
-These create false drama. State the point directly.
+## Contrasti binari
 
-| Pattern | Problem |
-|---------|---------|
-| "Not because X. Because Y." / "Not because X, but because Y." | Telegraphed reversal |
-| "[X] isn't the problem. [Y] is." | Formulaic reframe |
-| "The answer isn't X. It's Y." | Predictable pivot |
-| "It feels like X. It's actually Y." | Setup/reveal cliche |
-| "The question isn't X. It's Y." | Rhetorical misdirection |
-| "Not X. But Y." / "not X, it's Y" / "isn't X, it's Y" | Mechanical contrast |
-| "It's not this. It's that." | Same formula, different words |
-| "stops being X and starts being Y" | False transformation arc |
-| "doesn't mean X, but actually Y" | Negation-then-assertion crutch |
-| "is about X but not Y" | False distinction |
-| "not just X but also Y" | Additive hedge |
+Creano un dramma falso. Di' direttamente il punto.
 
-**Instead:** State Y directly. "The problem is Y." "Y matters here." Drop the negation entirely.
+| Modello | Problema |
+|---------|----------|
+| «Non perché X, ma perché Y.» | Ribaltamento annunciato |
+| «Il problema non è X, è Y.» | Riformulazione a formula |
+| «La risposta non è X. È Y.» | Svolta prevedibile |
+| «Sembra X, ma in realtà è Y.» | Cliché di preparazione e rivelazione |
+| «La domanda non è X, ma Y.» | Depistaggio retorico |
+| «Non X. Ma Y.» / «non X, bensì Y» | Contrasto meccanico |
+| «Non si tratta di X, ma di Y.» | Stessa formula, parole diverse |
+| «Smette di essere X e inizia a essere Y.» | Falso arco di trasformazione |
+| «Non vuol dire X, anzi Y.» | Stampella negazione e poi affermazione |
+| «Non solo X, ma anche Y.» | Cautela additiva |
 
-## Negative Listing
+**Invece:** scrivi Y. «Il problema è Y.» «Y conta qui.» Lascia perdere la negazione.
 
-Listing what something is *not* before revealing what it *is*. A rhetorical striptease.
+## Elenchi in negativo
 
-| Pattern | Problem |
-|---------|---------|
-| "Not a X... Not a Y... A Z." | Dramatic buildup through negation |
-| "It wasn't X. It wasn't Y. It was Z." | Same structure, past tense |
+Elencare ciò che una cosa *non* è prima di dire cos'è. Uno spogliarello retorico.
 
-**Instead:** State Z. The reader doesn't need the runway.
+| Modello | Problema |
+|---------|----------|
+| «Non un X... Non un Y... Un Z.» | Tensione costruita con le negazioni |
+| «Non era X. Non era Y. Era Z.» | Stessa struttura, al passato |
 
-## Dramatic Fragmentation
+**Invece:** scrivi Z. Il lettore non ha bisogno della rincorsa.
 
-Sentence fragments for emphasis read as manufactured profundity.
+## Frammentazione drammatica
 
-| Pattern | Problem |
-|---------|---------|
-| "[Noun]. That's it. That's the [thing]." | Performative simplicity |
-| "X. And Y. And Z." | Staccato drama |
-| "This unlocks something. [Word]." | Artificial revelation |
+I frammenti usati per enfasi sembrano profondità fabbricata.
 
-**Instead:** Complete sentences. Trust content over presentation.
+| Modello | Problema |
+|---------|----------|
+| «[Sostantivo]. Tutto qui. Questo è il punto.» | Semplicità recitata |
+| «X. E Y. E Z.» | Dramma a colpi secchi |
+| «Questo cambia tutto. [Parola].» | Rivelazione artificiale |
 
-## Rhetorical Setups
+**Invece:** frasi complete. Fidati del contenuto più che della messa in scena.
 
-These announce insight rather than deliver it.
+## Premesse retoriche
 
-| Pattern | Problem |
-|---------|---------|
-| "What if [reframe]?" | Socratic posturing |
-| "Here's what I mean:" | Redundant preview |
-| "Think about it:" | Condescending prompt |
-| "And that's okay." | Unnecessary permission |
+Annunciano un'intuizione invece di darla.
 
-**Instead:** Make the point. Let readers draw conclusions.
+| Modello | Problema |
+|---------|----------|
+| «E se ti dicessi che [riformulazione]?» | Posa socratica |
+| «Mi spiego meglio:» | Anteprima ridondante |
+| «Pensaci.» | Invito paternalistico |
+| «E va bene così.» | Permesso superfluo |
 
-## Formulaic Constructions
+**Invece:** fai l'affermazione. Lascia che il lettore tragga le conclusioni.
 
-| Pattern | Problem |
-|---------|---------|
-| "By the time X, I was Y." | Narrative template |
-| "X that isn't Y" | Indirect. Say "X is broken" |
+## Costruzioni a stampo
 
-## False Agency
+| Modello | Problema |
+|---------|----------|
+| «Quando me ne sono accorto, ero ormai Y.» | Modello narrativo |
+| «X che non è Y» | Indiretto. Scrivi «X è rotto» |
+| «Ciò che conta è...» / «Quello che serve è...» | Frase scissa: l'italiano la usa per ritardare il soggetto |
 
-Giving inanimate things human verbs. Complaints don't "become" fixes. Bets don't "live or die." Decisions don't "emerge." A person does something to make those things happen. AI loves this because it avoids naming the actor.
+## Falsa agentività
 
-| Pattern | Problem |
-|---------|---------|
-| "a complaint becomes a fix" | The complaint did nothing. Someone fixed it. |
-| "a bet lives or dies in days" | Bets don't have lifespans. Someone kills the project or ships it. |
-| "the decision emerges" | Decisions don't emerge. Someone decides. |
-| "the culture shifts" | Cultures don't shift on their own. People change behavior. |
-| "the conversation moves toward" | Conversations don't move. Someone steers. |
-| "the data tells us" | Data sits there. Someone reads it and draws a conclusion. |
-| "the market rewards" | Markets don't reward. Buyers pay for things. |
+Dare a cose inanimate verbi umani. Un reclamo non «diventa» una correzione. Una scommessa non «vive o muore». Una decisione non «emerge». Una persona fa qualcosa perché accada. Queste frasi evitano di nominare chi agisce, e in italiano l'impersonale e il passivo con «si» lo nascondono ancora meglio.
 
-**Instead:** Name the human. "The team fixed it that week" beats "the complaint becomes a fix." If no specific person fits, use "you" to put the reader in the seat.
+| Modello | Problema |
+|---------|----------|
+| «un reclamo si trasforma in una correzione» | Il reclamo non ha fatto nulla. Qualcuno ha corretto. |
+| «un progetto si decide in pochi giorni» | I progetti non si decidono da soli. Qualcuno li chiude o li lancia. |
+| «la decisione emerge» | Le decisioni non emergono. Qualcuno decide. |
+| «la cultura cambia» | Le culture non cambiano da sole. Le persone cambiano comportamento. |
+| «la conversazione si sposta verso» | Le conversazioni non si spostano. Qualcuno le orienta. |
+| «i dati ci dicono» | I dati stanno lì. Qualcuno li legge e conclude. |
+| «il mercato premia» | I mercati non premiano. Gli acquirenti pagano. |
 
-## Narrator-from-a-Distance
+**Invece:** nomina la persona. «Il team l'ha corretto quella settimana» batte «il reclamo si trasforma in una correzione». Se nessuna persona specifica va bene, usa «tu» per mettere il lettore al suo posto.
 
-Floating above the scene instead of putting the reader in it.
+## Narratore da lontano
 
-| Pattern | Problem |
-|---------|---------|
-| "Nobody designed this." | Disembodied observation |
-| "This happens because..." | Lecturer voice |
-| "This is why..." | Same |
-| "People tend to..." | Armchair sociologist |
+Guardare la scena dall'alto invece di mettere il lettore dentro.
 
-**Instead:** Put the reader in the room. "You don't sit down one day and decide to..." beats "Nobody designed this."
+| Modello | Problema |
+|---------|----------|
+| «Nessuno l'ha progettato.» | Osservazione senza corpo |
+| «Questo accade perché...» | Voce da cattedra |
+| «Ecco perché...» | Uguale |
+| «La gente tende a...» | Sociologo da salotto |
 
-## Passive Voice
+**Invece:** metti il lettore nella stanza. «Non ti siedi un giorno a decidere di...» batte «Nessuno l'ha progettato.»
 
-Every sentence needs a subject doing something. Passive voice hides the actor and drains energy.
+## Forma passiva e impersonale
 
-| Pattern | Fix |
-|---------|-----|
-| "X was created" | Name who created it |
-| "It is believed that" | Name who believes it |
-| "Mistakes were made" | Name who made them |
-| "The decision was reached" | Name who decided |
+Ogni frase ha un soggetto che fa qualcosa. Il passivo e il «si» impersonale nascondono chi agisce e tolgono energia.
 
-**Instead:** Find the actor. Put them at the front of the sentence.
+| Modello | Correzione |
+|---------|------------|
+| «È stato creato X» / «Si è creato X» | Dì chi l'ha creato |
+| «Si ritiene che» | Dì chi lo ritiene |
+| «Sono stati commessi degli errori» | Dì chi li ha commessi |
+| «Si è giunti alla decisione» | Dì chi ha deciso |
 
-## Sentence Starters to Avoid
+**Invece:** trova chi agisce e mettilo all'inizio della frase.
 
-| Pattern | Fix |
-|---------|-----|
-| Sentences starting with What, When, Where, Which, Who, Why, How | Restructure. Lead with the subject or the verb. |
-| Paragraphs starting with "So" | Start with content |
-| Sentences starting with "Look," | Remove |
+## Attacchi di frase da evitare
 
-Wh- openers become a crutch. "What makes this hard is..." becomes "The constraint is..." or better, name the specific constraint.
+| Modello | Correzione |
+|---------|------------|
+| Frasi che cominciano con «Quello che», «Ciò che», «Il fatto che» | Riscrivi. Parti dal soggetto o dal verbo. |
+| Paragrafi che cominciano con «Allora» o «Insomma» | Parti dal contenuto |
+| Frasi che cominciano con «Guarda,» o «Senti,» | Toglile |
 
-## Rhythm Patterns
+Gli attacchi con frase scissa diventano una stampella. «Ciò che rende difficile la cosa è...» diventa «Il vincolo è...» o meglio, nomina il vincolo specifico.
 
-| Pattern | Fix |
-|---------|-----|
-| Three-item lists | Use two items or one |
-| Questions answered immediately | Let questions breathe or cut them |
-| Every paragraph ends punchily | Vary endings |
-| Em-dashes | Remove. Use commas or periods. No em dashes at all. |
-| Staccato fragmentation | Don't stack short punchy sentences |
-| "Not always. Not perfectly." | Hedging disguised as reassurance |
+## Ritmo
 
-## Word Patterns
+| Modello | Correzione |
+|---------|------------|
+| Elenchi di tre elementi | Usa due elementi o uno |
+| Domande con risposta immediata | Lascia respirare la domanda o toglila |
+| Ogni paragrafo chiude con una battuta | Varia le chiusure |
+| Trattini lunghi | Toglili. Usa virgole o punti. Nessun trattino lungo. |
+| Frammentazione a colpi secchi | Non impilare frasi brevi e taglienti |
+| «Non sempre. Non alla perfezione.» | Cautela travestita da rassicurazione |
 
-| Pattern | Problem |
-|---------|---------|
-| Lazy extremes (every, always, never, everyone, everybody, nobody) | False authority. Use specifics instead of sweeping claims. |
-| All adverbs (-ly words, "really," "just," "literally," "genuinely," "honestly," "simply," "actually") | Empty emphasis. See phrases.md for full list. |
+## Parole
+
+| Modello | Problema |
+|---------|----------|
+| Estremi pigri (ogni, sempre, mai, tutti, nessuno) | Falsa autorevolezza. Usa dati specifici invece di affermazioni generali. |
+| Tutti gli avverbi (in -mente, «davvero», «semplicemente», «letteralmente», «onestamente», «effettivamente») | Enfasi vuota. Elenco completo in `phrases.md`. |
