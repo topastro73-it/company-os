@@ -72,3 +72,10 @@ _2026-12-04 · at 1b5afb0_
 **Why:** Skill caricabili da sole e ordinate per ambito come campo, non come cartelle (fase 3, DEC-040 punti 1 e 9)
 
 **Rejected:** ambito libero; skill spostate in .claude/skills; description in una sola lingua
+
+## ADR-012 — Le skill del template hanno nomi di cartella in inglese, esplicativi; name nel frontmatter coincide; ogni rinomina aggiorna tutti i riferimenti nello stesso commit
+_2026-12-04 · at 29dee73_
+
+**Why:** Nomi leggibili e coerenti in un template bilingue (fase 3, scelta di Andrea)
+
+**Rejected:** Tenere i nomi attuali, anche italiani

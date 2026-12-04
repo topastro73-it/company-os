@@ -42,13 +42,30 @@ Claude Code la carica da sola. L'ordinamento per ambito è un campo, non una str
    `/admin setup` e il pull notturno; i link sono dell'istanza, fuori dal MANIFEST; su Windows senza
    link, copia.
 
-## Da decidere (giro 2)
+6. **Indice `SKILLS.md` generato** dal frontmatter da uno script, aggiornamento controllato in CI;
+   resta fuori dal MANIFEST (nelle istanze elenca anche le skill locali).
+7. **Skill in ingresso complete e pulite:** ricevono `.en.md` e vengono ripulite da nomi d'azienda e
+   dati d'istanza prima di entrare.
+8. **Cartelle interne** (`references/`, `commands/`, `assets/`) seguono la versione scelta; le parti
+   fuse dall'altra versione vanno in `references/`.
+9. **Confine con la fase 4:** solo skill. `AGENT.md` e la riga "Skill di base" restano alla fase 4;
+   qui si aggiornano negli altri file soltanto i riferimenti ai nomi rinominati (decisione 10).
+10. **Tutte le skill rinominate in inglese, con nomi esplicativi (correzione di Andrea).** Ogni
+    cartella prende un nome inglese che dica cosa fa la skill (es. `admin-controllo` → un nome
+    inglese descrittivo); `name` nel frontmatter coincide. Ogni riferimento per percorso (agenti,
+    comandi, protocolli, kernel, gancio, test, indici, export, MANIFEST) si aggiorna nello stesso
+    commit della rinomina. La tabella dei nuovi nomi sta nel piano, insieme alle 22 scelte, e
+    Andrea la approva prima dell'esecuzione.
+11. **Description entro 1024 caratteri:** due testi completi ma brevi (circa 500 caratteri
+    ciascuno, italiano e inglese); controllo in CI che fa fallire una skill del core sopra 1024.
+    I dettagli vanno nel corpo.
 
-6. Indice `SKILLS.md` generato dal frontmatter e controllato in CI, fuori dal MANIFEST.
-7. Le skill che entrano ricevono `.en.md` e vengono ripulite da nomi d'azienda e dati d'istanza.
-8. Le cartelle interne (`references/`, `commands/`, `assets/`) seguono la versione scelta; le parti
-   fuse vanno in `references/`.
-9. Confine con la fase 4: solo skill; `AGENT.md` e riga "Skill di base" restano alla fase 4.
+## Domande aperte
+
+- `ricerca-contesto`: la decisione 10 dice "tutto in inglese", la fase 2 aveva fissato il nome
+  `ricerca-contesto` (kernel, gancio, istanze e un assistente esterno lo citano). Raccomandazione:
+  rinominarla come le altre (es. `context-search`) e aggiornare kernel e gancio nello stesso commit;
+  nelle istanze il cambio arriva con il pull. Da confermare con Andrea.
 
 ## Vincoli
 
