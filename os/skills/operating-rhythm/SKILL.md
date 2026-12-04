@@ -44,7 +44,7 @@ questa skill è la vista **della persona** e il ciclo meeting → minuta → imp
 | Decisioni | `company/direzione/decisions/YYYY-MM-DD-slug.md` (immutabili, si superano con una nuova) · tabella "Decisioni" delle minute |
 | Impegni e task | tabella "Impegni / action item" delle minute · `next-step`/`blockers` delle opportunità · ClickUp (`config/integrations.yaml → clickup`) |
 | Approvazioni | file in `company/*/*-pending/` con `status: pending` · decisioni `**Stato**: Proposta` · file `status: in-attesa` con `waiting_on` |
-| Email | skill `os/skills/gmail/` (sola lettura; bozze solo via `mail-pending/`) |
+| Email | skill `os/skills/gmail-reading/` (sola lettura; bozze solo via `mail-pending/`) |
 | Cronologia | `git log` (solo admin; i collaboratori lavorano su Drive) |
 
 ## Transcript dei meeting

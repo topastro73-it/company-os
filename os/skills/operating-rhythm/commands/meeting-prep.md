@@ -29,7 +29,7 @@ e possibili outcome c'è `/cos prepare-meeting`. Fonti e regole in `../SKILL.md`
    (opportunità, minute più nuove, `git log`), task ClickUp collegati. ✓ fatto / ✗ aperto / ? non verificabile.
 6. **Decisioni e regole che valgono** — decisioni in `company/direzione/decisions/` e regole di
    canale/pricing che toccano l'account (es. cosa si può mostrare, cosa non promettere).
-7. **Ultime email** (skill gmail) — ultimi thread coi partecipanti e cosa aspetta risposta.
+7. **Ultime email** (skill gmail-reading) — ultimi thread coi partecipanti e cosa aspetta risposta.
 
 ## Output
 **Chi** (una riga a testa) · **Di cosa si parla** (account, stage, cosa serve) · **L'ultima volta**

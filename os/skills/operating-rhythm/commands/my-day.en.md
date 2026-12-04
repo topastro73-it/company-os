@@ -28,7 +28,7 @@ Common sources and rules in `../SKILL.md`.
    `**Stato**: Proposta` that concern me or my role; files `status: in-attesa` with `waiting_on` = me.
 6. **News on my accounts** — in admin `git log --since=<yesterday>` on files I own;
    new decisions in `company/direzione/decisions/`.
-7. **Emails to answer** (optional, gmail skill) — up to 5 threads from people in my accounts.
+7. **Emails to answer** (optional, gmail-reading skill) — up to 5 threads from people in my accounts.
 
 ## Output
 First the thing that needs an action. Then, only if not empty:

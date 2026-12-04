@@ -125,12 +125,12 @@ l'integrazione non c'è ma il posto dove aggiungerla è quello. Se "non ancora",
 
 | Categoria | Domanda | Se sì, cosa attivi | Cosa portiamo già |
 |---|---|---|---|
-| **Conto aziendale** | Usate Qonto, un'altra banca, o niente da collegare? | `integrations.yaml → banca` | `scripts/integrations/bank-qonto.sh` + `bank_qonto_sync.py` (sola lettura, saldi e movimenti) · skill `qonto` |
-| **Fatturazione / ERP** | Come emettete fattura? Fatture in Cloud, altro gestionale, commercialista? | `integrations.yaml → fatturazione` | skill `fatture-in-cloud`, `erp`, `financial-import` |
-| **Pagamenti ricorrenti** | Incassate con Stripe o simili? | `integrations.yaml → stripe` | skill `stripe` (MRR, churn, riconciliazione payout) |
+| **Conto aziendale** | Usate Qonto, un'altra banca, o niente da collegare? | `integrations.yaml → banca` | `scripts/integrations/bank-qonto.sh` + `bank_qonto_sync.py` (sola lettura, saldi e movimenti) · skill `qonto-banking` |
+| **Fatturazione / ERP** | Come emettete fattura? Fatture in Cloud, altro gestionale, commercialista? | `integrations.yaml → fatturazione` | skill `invoicing-sync`, `erp-sync`, `financial-export-analysis` |
+| **Pagamenti ricorrenti** | Incassate con Stripe o simili? | `integrations.yaml → stripe` | skill `stripe-payments` (MRR, churn, riconciliazione payout) |
 | **CRM** | Dove tenete le trattative oggi? HubSpot, un foglio, la testa? | `integrations.yaml → hubspot` | skill `opportunity-management`: **la pipeline vive nel repo**, il CRM esterno è opzionale e fa da specchio |
-| **Task / progetti** | Usate ClickUp, Jira, Asana, Trello, altro? | `integrations.yaml → clickup` | skill `clickup` (epic, task, doc) |
-| **Email** | Su cosa gira la posta di lavoro? Google Workspace, Microsoft, altro? | `integrations.yaml → gmail` | skill `gmail` (contesto in lettura; bozze solo dopo approvazione) |
+| **Task / progetti** | Usate ClickUp, Jira, Asana, Trello, altro? | `integrations.yaml → clickup` | skill `clickup-task-sync` (epic, task, doc) |
+| **Email** | Su cosa gira la posta di lavoro? Google Workspace, Microsoft, altro? | `integrations.yaml → gmail` | skill `gmail-reading` (contesto in lettura; bozze solo dopo approvazione) |
 | **Documenti condivisi** | Dove vivono oggi i file dell'azienda? | `config/acl.yaml` | è il piano operativo del sistema: vedi Fase 4 |
 | **Compliance** | Avete certificazioni in corso o richieste dai clienti? (ISO 27001, SOC 2, GDPR, NIS2, nessuna) | `zones/_root/context/COMPANY.md` | agente `compliance`, skill `audit-compliance` |
 

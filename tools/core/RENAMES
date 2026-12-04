@@ -6,3 +6,16 @@
 # Regole: la mappa è cumulativa (le righe non si tolgono mai); nessuna catena né ciclo: se una skill
 # già rinominata cambia ancora nome, la riga esistente passa al nome finale e se ne aggiunge una per
 # il nome intermedio; un vecchio nome compare una sola volta, un nuovo nome una sola volta.
+admin-controllo admin-management-control
+clickup clickup-task-sync
+erp erp-sync
+fatture-in-cloud invoicing-sync
+financial-import financial-export-analysis
+gmail gmail-reading
+outbound-abm account-based-outreach
+presentations presentations-and-reports
+pricing pricing-strategy
+qonto qonto-banking
+spreadsheets spreadsheet-generation
+stripe stripe-payments
+writing business-writing

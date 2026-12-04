@@ -127,12 +127,12 @@ just skip it.
 
 | Category | Question | If yes, what you turn on | What we already bring |
 |---|---|---|---|
-| **Business bank account** | Do you use Qonto, another bank, or nothing to connect? | `integrations.yaml → banca` | `scripts/integrations/bank-qonto.sh` + `bank_qonto_sync.py` (read-only, balances and transactions) · skill `qonto` |
-| **Invoicing / ERP** | How do you issue invoices? Fatture in Cloud, another accounting tool, your accountant? | `integrations.yaml → fatturazione` | skills `fatture-in-cloud`, `erp`, `financial-import` |
-| **Recurring payments** | Do you take payments through Stripe or something similar? | `integrations.yaml → stripe` | skill `stripe` (MRR, churn, payout reconciliation) |
+| **Business bank account** | Do you use Qonto, another bank, or nothing to connect? | `integrations.yaml → banca` | `scripts/integrations/bank-qonto.sh` + `bank_qonto_sync.py` (read-only, balances and transactions) · skill `qonto-banking` |
+| **Invoicing / ERP** | How do you issue invoices? Fatture in Cloud, another accounting tool, your accountant? | `integrations.yaml → fatturazione` | skills `invoicing-sync`, `erp-sync`, `financial-export-analysis` |
+| **Recurring payments** | Do you take payments through Stripe or something similar? | `integrations.yaml → stripe` | skill `stripe-payments` (MRR, churn, payout reconciliation) |
 | **CRM** | Where do you keep your deals today? HubSpot, a spreadsheet, your head? | `integrations.yaml → hubspot` | skill `opportunity-management`: **the pipeline lives in the repo**, the external CRM is optional and acts as a mirror |
-| **Tasks / projects** | Do you use ClickUp, Jira, Asana, Trello, something else? | `integrations.yaml → clickup` | skill `clickup` (epics, tasks, docs) |
-| **Email** | What does your work email run on? Google Workspace, Microsoft, something else? | `integrations.yaml → gmail` | skill `gmail` (context, read-only; drafts only after approval) |
+| **Tasks / projects** | Do you use ClickUp, Jira, Asana, Trello, something else? | `integrations.yaml → clickup` | skill `clickup-task-sync` (epics, tasks, docs) |
+| **Email** | What does your work email run on? Google Workspace, Microsoft, something else? | `integrations.yaml → gmail` | skill `gmail-reading` (context, read-only; drafts only after approval) |
 | **Shared documents** | Where do the company's files live today? | `config/acl.yaml` | it is the system's operational plane: see Phase 4 |
 | **Compliance** | Do you have certifications underway, or asked for by customers? (ISO 27001, SOC 2, GDPR, NIS2, none) | `zones/_root/context/COMPANY.md` | agent `compliance`, skill `audit-compliance` |
 

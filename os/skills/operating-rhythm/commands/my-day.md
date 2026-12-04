@@ -28,7 +28,7 @@ Fonti e regole comuni in `../SKILL.md`.
    `**Stato**: Proposta` che toccano me o il mio ruolo; file `status: in-attesa` con `waiting_on` = io.
 6. **Novità sui miei account** — in admin `git log --since=<ieri>` sui file dove sono owner;
    nuove decisioni in `company/direzione/decisions/`.
-7. **Email da rispondere** (facoltativo, skill gmail) — fino a 5 thread da persone dei miei account.
+7. **Email da rispondere** (facoltativo, skill gmail-reading) — fino a 5 thread da persone dei miei account.
 
 ## Output
 Prima la cosa che richiede un'azione. Poi, solo se non vuote:

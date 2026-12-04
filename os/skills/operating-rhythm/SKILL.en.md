@@ -44,7 +44,7 @@ this skill is the **person's** view and the meeting → minutes → commitments 
 | Decisions | `company/direzione/decisions/YYYY-MM-DD-slug.md` (immutable, superseded by a new one) · "Decisioni" (decisions) table in the minutes |
 | Commitments and tasks | "Impegni / action item" (commitments / action items) table in the minutes · `next-step`/`blockers` of opportunities · ClickUp (`config/integrations.yaml → clickup`) |
 | Approvals | files in `company/*/*-pending/` with `status: pending` · decisions `**Stato**: Proposta` · files `status: in-attesa` with `waiting_on` |
-| Email | skill `os/skills/gmail/` (read-only; drafts only via `mail-pending/`) |
+| Email | skill `os/skills/gmail-reading/` (read-only; drafts only via `mail-pending/`) |
 | History | `git log` (admin only; collaborators work on Drive) |
 
 ## Meeting transcripts
