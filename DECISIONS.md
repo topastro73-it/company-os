@@ -59,3 +59,10 @@ _2026-12-04 · at b12525c_
 
 **Rejected:** Un file per regola in os/protocols
 
+## ADR-010 — Ogni messaggio lo prende il supervisore dell'istanza, senza eccezioni per le domande semplici; un gancio del core (tools/hooks/supervisor.sh) lo ricorda a ogni messaggio
+_2026-12-04 · at b12525c_
+
+**Why:** Un agente e almeno una skill a ogni interazione; il gancio rende la regola visibile senza bloccare (fase 2)
+
+**Rejected:** Eccezione per le domande pure; regola senza gancio
+
