@@ -43,9 +43,9 @@ Dentro:
 - import del modulo RAG in company-os come master (codice, test, README IT/EN, profilo del
   template con `"master": true`);
 - generalizzazione di `MANIFEST`/`sync.py` dal solo RAG all'intero core: modulo RAG, `os/agents/`,
-  `os/skills/`, `os/protocols/`, file del kernel comune; versione unica del core;
+  `os/skills/`, `os/protocols/`, file del kernel comune; versione unica del core (decisione 8);
 - `sync.py --from <percorso o URL di company-os>` (pull) accanto a `--check` e
-  `--update-manifest`; `--to` resta solo come aiuto manuale o va tolto (vedi domande);
+  `--update-manifest`; `--to` si toglie (decisione 7);
 - workflow notturno con PR e auto-merge, e step `--check` nella CI d'istanza, entrambi nel template;
 - file del kernel comune estratto da `CLAUDE.md` e richiamo dal `CLAUDE.md` del template;
 - test del sync (selftest in `scripts/audit/tests/`), voce di changelog, documentazione IT/EN.
@@ -65,18 +65,18 @@ Fuori (fasi successive di questa milestone):
 - L'auto-merge nelle istanze richiede che la CI dell'istanza abbia almeno `--check` e i suoi
   test: se manca la CI, la PR resta aperta invece di unirsi.
 
-## Domande aperte (raccomandazione mia, da confermare con Andrea)
+5. **Stesso percorso del core in tutte le istanze** (quello di company-os). La prima PR
+   automatica in ogni istanza sposta i file dove oggi stanno altrove (es. il RAG da `tools/rag/`
+   o `scripts/rag/` al percorso del template). Il sync non traduce percorsi.
+6. **`osctl export-template` non riporta più il core.** I percorsi del core entrano in
+   `template_owned` (in `config/export.example.yaml` e nel codice che lo applica); l'export
+   resta solo per ciò che non è core.
+7. **`sync.py --to` si toglie.** Il master non spinge e non conosce le istanze; restano
+   `--from`, `--check`, `--update-manifest`.
+8. **Una sola versione del core**: un solo `MANIFEST` con `# version`, legata alla versione di
+   company-os (`system/CHANGELOG.md`).
 
-1. **Cartelle del core nelle istanze.** Oggi il RAG sta in `scripts/rag/` in alcune istanze e in
-   `tools/rag/` in un'altra. Raccomando che il core abbia lo stesso percorso ovunque, quello di
-   company-os: la prima PR automatica sposta i file. In alternativa, ogni istanza dichiara nel
-   suo profilo dove tiene il core (più flessibile, ma il sync deve tradurre i percorsi).
-2. **Rapporto con `osctl export-template`.** Con company-os master, il core non deve più
-   risalire dalle istanze al template. Raccomando di aggiungere i percorsi del core a
-   `template_owned`, così l'export non li sovrascrive, e di lasciare l'export solo per quello
-   che non è core. In alternativa si ritira l'export.
-3. **`sync.py --to`.** Raccomando di toglierlo: con il pull automatico spingere dal master
-   non serve, e il master non deve conoscere le istanze.
-4. **Granularità della versione.** Raccomando una sola versione del core (un solo MANIFEST con
-   `# version`), legata alla versione di company-os. In alternativa, un MANIFEST per area
-   (RAG, agenti, skill, protocolli, kernel) con versioni separate.
+## Domande aperte
+
+- Nessuna. Le scelte 5–8 sono le raccomandazioni del secondo giro, confermate da Andrea il
+  2026-12-04 ("come consigli").
