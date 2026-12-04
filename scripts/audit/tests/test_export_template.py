@@ -163,7 +163,7 @@ class ExportSkipsCore(unittest.TestCase):
         for f in CORE_FILES + ("tools/core/sync.py", "os/protocols/p.en.md"):
             self.assertNotIn(f, r.stdout)
         self.assertIn("os/noncore.md", r.stdout)
-        self.assertIn("os/agents/extra/AGENT.md", r.stdout)
+        self.assertNotIn("os/agents/extra/AGENT.md", r.stdout)  # radice core: mai esportata
         self.assertNotIn("os/local", r.stdout)
 
     def test_apply_leaves_core_bytes(self):
@@ -173,6 +173,24 @@ class ExportSkipsCore(unittest.TestCase):
             self.assertEqual(open(os.path.join(self.tpl, f)).read(), "template\n", f)
         self.assertTrue(os.path.exists(os.path.join(self.tpl, "os", "noncore.md")))
         self.assertFalse(os.path.exists(os.path.join(self.tpl, "os", "local")))
+
+    def test_instance_without_manifest_exports_no_core(self):
+        os.remove(os.path.join(self.src, "tools", "core", "MANIFEST"))
+        _write(os.path.join(self.src, "os", "agents", "admin", "AGENT.md"), "agente core\n")
+        _write(os.path.join(self.src, "os", "protocols", "memory.md"), "protocollo core\n")
+        _write(os.path.join(self.src, "os", "skills", "s", "SKILL.md"), "skill core\n")
+        _write(os.path.join(self.src, "os", "workflows", "w.md"), "non core\n")
+        r = self._run()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for f in CORE_FILES + ("os/agents/admin/AGENT.md", "os/protocols/memory.md",
+                               "os/skills/s/SKILL.md"):
+            self.assertNotIn(f, r.stdout)
+        self.assertIn("os/workflows/w.md", r.stdout)
+        self.assertNotIn("porting a mano", r.stdout)
+        r = self._run("--apply")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(os.path.join(self.tpl, "os", "agents", "admin", "AGENT.md")))
+        self.assertTrue(os.path.exists(os.path.join(self.tpl, "os", "workflows", "w.md")))
 
 
 if __name__ == "__main__":

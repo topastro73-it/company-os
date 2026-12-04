@@ -40,6 +40,7 @@ Semver. After merging a system change → `osctl publish` to distribute it to Dr
      does not delete what it does not know.
   7. The instance that is RAG master today sets `"master": false` in `config/rag-profile.json`: the
      master is company-os and the workflow stops if it finds `"master": true`.
+- fix(core): `.gitattributes` marks binaries as `binary` (the sync no longer normalizes them, so the sha matches the MANIFEST); the export never carries core files, even when the instance has no MANIFEST yet; instance names removed from the alignment lines.
 
 ## [0.10.0] — feat: planning with astro-code and the shared-core roadmap
 
@@ -93,7 +94,7 @@ Semver. After merging a system change → `osctl publish` to distribute it to Dr
   check". New `--only PATH` (alias `--path`, repeatable) to publish chosen files or folders only.
   Tests in `scripts/audit/tests/test_publish.py`.
 - docs(protocols): `language.md` §2 — the `.en.md` variant rule applies to system files only.
-- Alignment: CyberangelsOS kernel 2.11.0 ↔ company-os 0.8.0.
+- Alignment: upstream instance kernel 2.11.0 ↔ company-os 0.8.0.
 
 ## [0.7.0] — feat: PDF report template (A4 landscape)
 
@@ -105,7 +106,7 @@ Semver. After merging a system change → `osctl publish` to distribute it to Dr
   `assets/logo-ink.png` / `logo-white.png` ("YOUR LOGO" placeholders). The README's "Brand" section
   explains how to adapt it.
 - `os/skills/SKILLS.md` index and the presentations skill updated.
-- Alignment: CyberangelsOS kernel 2.10.2 ↔ company-os 0.7.0.
+- Alignment: upstream instance kernel 2.10.2 ↔ company-os 0.7.0.
 
 ## [0.6.0] — feat: Org-OS, mechanical export, aligned with kernel 2.10.0
 
@@ -142,7 +143,7 @@ everything generic the source instance built from August to today.
   learning counters after a migration.
 - change(i18n): selftest fixtures in `i18n-parity-allow.txt` (test data, not documentation).
 - fix(privacy): removed the source instance's vertical from the 0.4.0 changelog.
-- Alignment: CyberangelsOS kernel 2.10.0 ↔ company-os 0.6.0.
+- Alignment: upstream instance kernel 2.10.0 ↔ company-os 0.6.0.
 
 ## [0.5.0] — feat: MIT license, setup interview, reusable example scripts
 

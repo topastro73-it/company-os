@@ -27,7 +27,8 @@ TEXT_EXT = {".md", ".py", ".sh", ".js", ".yml", ".yaml", ".txt", ".html", ".css"
 
 
 # Radici interamente del core: arrivano alle istanze col sync (ADR-008), mai dall'export.
-CORE_OWNED = ["tools/core/**", "tools/rag/**", "os/kernel/**"]
+CORE_OWNED = ["tools/core/**", "tools/rag/**", "os/kernel/**",
+              "os/agents/**", "os/skills/**", "os/protocols/**"]
 # Mai nel template: le varianti d'istanza non escono.
 DEFAULT_EXCLUDE = ["os/local/**"]
 CORE_MANIFEST = "tools/core/MANIFEST"
@@ -194,8 +195,8 @@ def plan_export(repo, ecfg, target):
             continue
         plan["delete"].append(rel)
 
-    for rel in owned:
-        if "*" in rel:
+    for rel in ecfg.get("template_owned") or []:
+        if "*" in rel or _match(rel, CORE_OWNED) or rel in core:
             continue
         a, b = os.path.join(repo, rel), os.path.join(target, rel)
         if os.path.isfile(a) and os.path.isfile(b):

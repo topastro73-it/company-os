@@ -38,6 +38,7 @@ Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distrib
      modulo. Il sync non cancella ciò che non conosce.
   7. L'istanza che oggi è master del RAG imposta `"master": false` in `config/rag-profile.json`: il
      master è company-os e il workflow si ferma se trova `"master": true`.
+- fix(core): `.gitattributes` marca i binari come `binary` (il sync non li normalizza più, l'sha torna col MANIFEST); l'export non porta mai file del core, anche se l'istanza non ha ancora il MANIFEST; tolti i nomi d'istanza dalle righe di allineamento.
 
 ## [0.10.0] — feat: pianificazione con astro-code e roadmap del core comune
 
@@ -91,7 +92,7 @@ Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distrib
   verificare". Nuovo `--only PATH` (alias `--path`, ripetibile) per pubblicare solo file o cartelle
   scelti. Test in `scripts/audit/tests/test_publish.py`.
 - docs(protocols): `language.md` §2 — la regola delle varianti `.en.md` vale solo per i file di sistema.
-- Allineamento: CyberangelsOS kernel 2.11.0 ↔ company-os 0.8.0.
+- Allineamento: kernel dell'istanza upstream 2.11.0 ↔ company-os 0.8.0.
 
 ## [0.7.0] — feat: template report PDF (A4 orizzontale)
 
@@ -103,7 +104,7 @@ Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distrib
   `assets/logo-ink.png` / `logo-white.png` (segnaposto "YOUR LOGO"). La sezione "Brand" del README
   spiega come adattarlo.
 - Indice `os/skills/SKILLS.md` e skill presentations aggiornati.
-- Allineamento: CyberangelsOS kernel 2.10.2 ↔ company-os 0.7.0.
+- Allineamento: kernel dell'istanza upstream 2.10.2 ↔ company-os 0.7.0.
 
 ## [0.6.0] — feat: Org-OS, export meccanico, allineamento al kernel 2.10.0
 
@@ -140,7 +141,7 @@ quello che l'istanza sorgente ha costruito da agosto a oggi ed è generico.
   contatori dei learning dopo una migrazione.
 - change(i18n): fixture dei selftest in `i18n-parity-allow.txt` (dati di prova, non documentazione).
 - fix(privacy): tolta dal changelog 0.4.0 la descrizione del verticale dell'istanza sorgente.
-- Allineamento: CyberangelsOS kernel 2.10.0 ↔ company-os 0.6.0.
+- Allineamento: kernel dell'istanza upstream 2.10.0 ↔ company-os 0.6.0.
 
 ## [0.5.0] — feat: licenza MIT, intervista di setup, script d'esempio riutilizzabili
 

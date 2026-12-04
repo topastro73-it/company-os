@@ -128,6 +128,35 @@ class SyncCase(unittest.TestCase):
         return inst
 
 
+class TestBinaryCore(unittest.TestCase):
+    """Un binario con byte CRLF non viene normalizzato da `git add -A` con i .gitattributes del template."""
+
+    def test_binary_survives_add_commit_clone(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        png = "os/skills/s/assets/logo.png"
+        blob = b"\x89PNG\r\n\x1a\n\r\n\x00\r\nfine"
+        master = make_master(tmp)
+        os.makedirs(os.path.join(master, os.path.dirname(png)))
+        with open(os.path.join(master, png), "wb") as f:
+            f.write(blob)
+        shutil.copy(os.path.join(ROOT, ".gitattributes"), os.path.join(master, ".gitattributes"))
+        git(master, "add", "-A")
+        self.assertEqual(run(master, "--update-manifest").returncode, 0)
+        inst = make_instance(tmp)
+        shutil.copy(os.path.join(ROOT, ".gitattributes"), os.path.join(inst, ".gitattributes"))
+        r = run(inst, "--from", master)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        git(inst, "add", "-A")
+        git(inst, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "-m", "sync")
+        clone = os.path.join(tmp, "clone")
+        git(tmp, "clone", "-q", inst, clone)
+        with open(os.path.join(clone, png), "rb") as f:
+            self.assertEqual(f.read(), blob)
+        r = run(clone, "--check")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
 class TestManifest(SyncCase):
     def test_1_update_manifest_lists_core_and_check_passes(self):
         entries = manifest_entries(self.master)
