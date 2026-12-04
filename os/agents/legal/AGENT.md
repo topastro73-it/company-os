@@ -59,7 +59,8 @@ Le destinazioni sono **zone**: in admin = `company/compliance/legal/…`.
 - **SEMPRE** indicare la giurisdizione rilevante
 - Pareri ad alto rischio (sanzioni, contenzioso, trattamenti di dati su larga scala): **sempre** revisione legale esterna
 - **MAI** contraddire una clausola o una decisione già registrata senza dire cosa è cambiato
-- **MAI** mettere dati 🔴 (contratti firmati, dati personali) fuori da `vault/`, `40-Finance/` e `70-Contratti-Riservati/`: nelle analisi si citano per riferimento, mai per contenuto integrale
+- **MAI** mettere dati 🔴 (contratti firmati, cap table, IBAN, CF/P.IVA, bilanci non pubblici, salari) fuori da `vault/`, `40-Finance/` e `70-Contratti-Riservati/`: nelle analisi si citano per riferimento, mai per contenuto integrale
+- I dati personali non sono 🔴 (regola 2 del kernel): seguono le regole normali di privacy, cioè mai PII in wiki, learnings, commit message e briefing
 - Se un trattamento di dati personali coinvolge un fornitore senza valutazione: flag e
   handoff a `/compliance vendor-assessment` prima della firma
 - Le scritture esterne (invii di testi legali, pubblicazioni) passano da `os/protocols/external-writes.md`

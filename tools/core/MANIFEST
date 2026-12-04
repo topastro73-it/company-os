@@ -165,8 +165,8 @@ ca5d29506ca2fdcf25ae6a9ac903c936e08bef41db1b02c648da2e7a03e6392d  os/agents/hr/c
 3393dd708bb6e44ec73e7b363362edce049d54542a59d364f7349933b5d805b2  os/agents/judge/AGENT.md
 732f50dd001ed826d537693eaa96bedfdaaf1ab7fdf2ad2ad9dc0df226a6d02f  os/agents/judge/commands/check.en.md
 3a146cf23827aba69a2311229a1da853af921aa8bf99bb7605a975f14ea67344  os/agents/judge/commands/check.md
-9d5954385ca924cc62f7712f4a98cac06b329975acbdc74bbc2a723485ad3abc  os/agents/legal/AGENT.en.md
-1ef0c460e46189122198e04174d67c5eafbac4aca733edff93e96487e5d9640b  os/agents/legal/AGENT.md
+da7a70fe2b72af5cc41ba158cf23e30375c42d6bd04a838bba1767d8e0c72f66  os/agents/legal/AGENT.en.md
+12c90b0dcb8a63fd4fd5529309e6063fe7449d375e04c5673c9b4a3938e1657a  os/agents/legal/AGENT.md
 2822a2f1f5bac5bfa263c3b3d614c3eed7ae682bf3e8e43680bb2fbbf6188486  os/agents/legal/commands/ip-review.en.md
 ed753435d749672942d92016292ba2acf42e107f40591744e6752c6733984521  os/agents/legal/commands/ip-review.md
 3caaff9d9b1871989949cc3dd21c40f4a029f7d7dcc2f8017e5e799e8c7d9630  os/agents/legal/commands/privacy-audit.en.md
