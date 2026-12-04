@@ -31,3 +31,10 @@ _2026-12-04 · at 5497f49_
 
 **Rejected:** Blocco tra marcatori dentro CLAUDE.md riscritto dal sync
 
+## ADR-006 — I file del core sono bloccati nelle istanze; le varianti vivono in file locali fuori dal MANIFEST
+_2026-12-04 · at 5497f49_
+
+**Why:** Una copia modificata a mano diverge in silenzio; --check la rende visibile e le varianti restano esplicite (fase 1, scelta 3A)
+
+**Rejected:** Override: un file del core modificato nell'istanza viene saltato dal sync
+
