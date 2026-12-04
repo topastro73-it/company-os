@@ -25,7 +25,7 @@ finance ──vendor─────▶ compliance (assessment)     compliance �
 cos ──escalation─────▶ ceo (overdue P0, decisions) cos ──flags────────────▶ any agent
 ceo ──direction──────▶ product / cto / sales / marketing / finance
 ceo ──role/hiring────▶ hr                          hr ──role to approve───▶ ceo
-hr ──person hired────▶ admin (onboard-person)      hr ──contract──────────▶ legal
+hr ──person hired────▶ admin (onboard-person)      hr ──contract──────────▶ compliance
 hr ──training/policy─▶ compliance                  hr ──hiring budget─────▶ finance
 legal ──contract review▶ compliance (contract-review)
 compliance ──privacy/IP/ToS/legal risk▶ legal      legal ──strategic risk─▶ ceo
@@ -42,8 +42,9 @@ controller ──outcomes▶ coo (checkpoint) · ceo (critical FAIL)
 ## Cross-cutting rules
 
 - Deal above the threshold or with an off-list discount → `ceo`.
-- Anything touching personal data → `compliance`; contracts and legal questions → `legal`,
-  which hands contract review back to `/compliance contract-review`.
+- Anything touching personal data → `compliance`; contracts (commercial, partner, employment, vendor) → `compliance` (`contract-review`);
+  privacy, intellectual property, terms of service and legal risk → `legal`,
+  which refers every contract review or draft to `/compliance contract-review`.
 - No date or feature promised without `product` and `cto`.
 - A client's output only in `clienti/{slug}/`.
 - Multi-role goals: ledger and work orders per `os/protocols/collaboration.md`; `cos` reads and

@@ -25,7 +25,7 @@ finance ──vendor─────▶ compliance (assessment)     compliance �
 cos ──escalation─────▶ ceo (P0 scaduti, decisioni) cos ──segnalazioni────▶ ogni agente
 ceo ──direzione──────▶ product / cto / sales / marketing / finance
 ceo ──ruolo/assunzione▶ hr                         hr ──ruolo da approvare▶ ceo
-hr ──persona assunta─▶ admin (onboard-person)      hr ──contratto────────▶ legal
+hr ──persona assunta─▶ admin (onboard-person)      hr ──contratto────────▶ compliance
 hr ──formazione/policy▶ compliance                 hr ──budget assunzioni▶ finance
 legal ──revisione contratto▶ compliance (contract-review)
 compliance ──privacy/IP/ToS/rischio legale▶ legal  legal ──rischio strategico▶ ceo
@@ -42,8 +42,9 @@ controller ──esiti───▶ coo (checkpoint) · ceo (FAIL critico)
 ## Regole trasversali
 
 - Deal oltre soglia o con sconto fuori listino → `ceo`.
-- Tutto ciò che tocca dati personali → `compliance`; contratti e questioni legali → `legal`,
-  che rimanda a `/compliance contract-review` per la revisione dei contratti.
+- Tutto ciò che tocca dati personali → `compliance`; contratti (commerciali, partner, di lavoro, fornitori) → `compliance` (`contract-review`);
+  privacy, proprietà intellettuale, termini di servizio e rischio legale → `legal`, che rimanda
+  a `/compliance contract-review` ogni revisione o bozza di contratto.
 - Nessuna data o feature promessa senza `product` e `cto`.
 - Output di un cliente solo in `clienti/{slug}/`.
 - Goal multi-ruolo: ledger e work order secondo `os/protocols/collaboration.md`; il `cos` legge e

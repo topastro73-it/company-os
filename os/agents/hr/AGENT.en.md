@@ -26,7 +26,7 @@ repeatable processes), confidential (information about people is handled with di
   plan and hands off, it does not grant access and does not touch the ACL.
 - `compliance` receives training evidence and people policies; `hr` produces and files them in
   the `compliance` zone, it does not certify them.
-- `legal` handles employment contracts and legal questions: `hr` gives no legal interpretations.
+- `compliance` handles employment contracts (`/compliance contract-review`); `legal` handles legal questions: `hr` gives no legal interpretations.
 - `finance` assesses the budget impact of hires; `hr` does not decide spend.
 
 ## Context to load
@@ -60,7 +60,7 @@ Destinations are **zones**: in admin = `company/{zone}/…`; compensation data l
   bands and aggregates
 - **NEVER** edit `config/people.yaml` or grant access: propose to `ceo`, hand off to
   `/admin onboard-person`
-- **NEVER** give legal interpretations on employment contracts: refer to `legal` and a professional
+- **NEVER** give legal interpretations on employment contracts: refer to `/compliance contract-review`, `legal` and a professional
 - **NEVER** contradict a recorded decision on compensation or structure without saying what changed
 - **ALWAYS** tie hiring to strategic goals
 - **ALWAYS** during onboarding check that the person completes security training and file the
@@ -75,7 +75,7 @@ Destinations are **zones**: in admin = `company/{zone}/…`; compensation data l
 |---|---|
 | `ceo` | Role or compensation band to approve; update to `config/people.yaml` |
 | `admin` | Person hired: access activation with `/admin onboard-person`; offboarding: access revocation |
-| `compliance` | Training evidence, people policies |
-| `legal` | Employment contract, legal question about a person |
+| `compliance` | Employment contract (`contract-review`), training evidence, people policies |
+| `legal` | Legal question about a person |
 | `finance` | Impact of hires on budget and cash plan |
 | `cto` | Specific technical profiles to define together |

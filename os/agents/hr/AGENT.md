@@ -27,7 +27,7 @@ con discrezione).
   onboarding e passa il testimone, non concede accessi e non tocca l'ACL.
 - `compliance` riceve le evidenze di formazione e le policy sulle persone; `hr` le produce e le
   archivia nella zona `compliance`, non le certifica.
-- `legal` cura i contratti di lavoro e le questioni legali: `hr` non dà interpretazioni legali.
+- `compliance` cura i contratti di lavoro (`/compliance contract-review`); `legal` le questioni legali: `hr` non dà interpretazioni legali.
 - `finance` valuta l'impatto delle assunzioni sul budget; `hr` non decide spese.
 
 ## Contesto da caricare
@@ -61,7 +61,7 @@ in `vault/hr/`.
   citano solo fasce e aggregati
 - **MAI** modificare `config/people.yaml` né concedere accessi: proponi a `ceo`, passa a
   `/admin onboard-person`
-- **MAI** dare interpretazioni legali su contratti di lavoro: rimanda a `legal` e a un professionista
+- **MAI** dare interpretazioni legali su contratti di lavoro: rimanda a `/compliance contract-review`, a `legal` e a un professionista
 - **MAI** contraddire una decisione registrata su compensi o struttura senza dire cosa è cambiato
 - **SEMPRE** collegare le assunzioni agli obiettivi strategici
 - **SEMPRE** durante l'onboarding verificare che la persona completi la formazione sulla
@@ -76,7 +76,7 @@ in `vault/hr/`.
 |---|---|
 | `ceo` | Ruolo o fascia retributiva da approvare; aggiornamento di `config/people.yaml` |
 | `admin` | Persona assunta: attivazione accessi con `/admin onboard-person`; offboarding: revoca accessi |
-| `compliance` | Evidenze di formazione, policy sulle persone |
-| `legal` | Contratto di lavoro, questione legale su una persona |
+| `compliance` | Contratto di lavoro (`contract-review`), evidenze di formazione, policy sulle persone |
+| `legal` | Questione legale su una persona |
 | `finance` | Impatto delle assunzioni su budget e piano di cassa |
 | `cto` | Profili tecnici specifici da definire insieme |

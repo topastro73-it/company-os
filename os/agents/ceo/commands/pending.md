@@ -11,7 +11,6 @@ Nessuno.
 1. **Scansiona i backlog del CEO** (sola lettura):
    - `direzione/ceo-commitments.md` — promesse aperte e dati richiesti e non forniti
    - `direzione/ceo-cadence.md` — follow-up con scadenza passata
-   - `direzione/decisions/` — decisioni in stato `Proposta` che aspettano il CEO
    - `clienti` — partner con alert attivi (dallo snapshot)
 2. **Raggruppa per tipo e urgenza**: promesse non mantenute, dati richiesti, follow-up scaduti,
    risposte dovute a persone o agenti, partner in alert.
@@ -20,7 +19,7 @@ Nessuno.
 4. Chiudi con: "cosa vuoi chiudere adesso?".
 
 ## Cosa non fa
-- Non rifà le approvazioni: quelle sono `operating-rhythm` `approvals`.
+- Non rifà le approvazioni: le decisioni proposte (stato `Proposta`) sono in `operating-rhythm` `approvals`, non qui.
 - Non è lo scadenzario cross-zona di `/cos follow-up-tracker` e non è il briefing di `/ceo start`.
 - Non scrive file e non cambia lo stato delle voci: per saltarne una c'è `/ceo skip`.
 

@@ -56,6 +56,7 @@ Semver. After merging a system change → `osctl publish` to distribute it to Dr
   `moderator`, go in `os/local/agents/` (or stay where they are: the index lists them as local);
   6) add `assistant.judge` in `config/company.yaml` if you want `always` or `off`; without the key it
   is `ask`.
+- fix(agents): the `compliance` and `legal` boundary is no longer circular: `compliance` owns contracts (commercial, partner, employment, vendor) via `contract-review`, `legal` owns privacy, intellectual property, terms of service and legal risk; `legal` keeps 🔴 data in `vault/` and `40-Finance/`. `/ceo pending` no longer lists proposed decisions: they are in `operating-rhythm` `approvals`.
 
 ## [0.13.0] — feat: one version per skill, bilingual frontmatter and English names
 
