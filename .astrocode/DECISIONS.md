@@ -66,3 +66,10 @@ _2026-12-04 · at b12525c_
 
 **Rejected:** Eccezione per le domande pure; regola senza gancio
 
+## ADR-011 — Ogni skill del core ha frontmatter name (uguale alla cartella), description completa in italiano e inglese, e ambito da una lista chiusa di 8 valori controllata in CI; Claude Code le carica tramite link in .claude/skills creati da un helper del core
+_2026-12-04 · at 1b5afb0_
+
+**Why:** Skill caricabili da sole e ordinate per ambito come campo, non come cartelle (fase 3, DEC-040 punti 1 e 9)
+
+**Rejected:** ambito libero; skill spostate in .claude/skills; description in una sola lingua
+
