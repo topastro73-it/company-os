@@ -160,6 +160,23 @@ Qui si alza il livello tecnico, e va detto prima:
 In entrambi i casi **non serve** aver finito questa fase per usare il sistema sul repo: dillo, e
 proponi la Fase 5.
 
+## Fase 4b — Collega il gancio del supervisore
+
+Il core porta un gancio che a ogni messaggio ricorda supervisore, skill e riga finale
+(`tools/hooks/supervisor.sh`, regole in `os/kernel/core.md`). Registralo in
+`.claude/settings.json` dell'istanza:
+
+```bash
+python3 tools/hooks/link-hook.py
+```
+
+Il passo registra il gancio come `UserPromptSubmit` conservando le chiavi e i ganci già presenti e
+senza duplicarlo: si può rilanciare. Se il file esistente non è JSON valido, lo script si ferma
+senza scrivere: dillo e fai correggere il file. `.claude/settings.json` resta dell'istanza: non è
+nel MANIFEST e il pull non lo tocca.
+
+Su Windows senza bash il gancio non gira: avvisa la persona e salta il passo.
+
 ## Fase 5 — Verifica
 
 Esegui e commenta in una riga ciascuno, tradotti in linguaggio comprensibile:
@@ -168,7 +185,10 @@ Esegui e commenta in una riga ciascuno, tradotti in linguaggio comprensibile:
 python3 tools/osctl/osctl.py status
 python3 scripts/audit/link-lint.py
 python3 scripts/audit/system-health.py
+echo '{}' | bash tools/hooks/supervisor.sh
 ```
+
+L'ultimo comando deve stampare il promemoria del supervisore ed uscire con 0.
 
 Se `status` segnala persone senza email, riportalo qui, non prima.
 
@@ -189,7 +209,7 @@ Chiudi sempre con questo blocco, anche se l'intervista è stata interrotta a met
 
 ```
 ✅ Configurato
-   Azienda: {nome} · lingua: {it|en} · LLM: {local|cloud|hybrid} · {N} persone · {N} integrazioni collegate
+   Azienda: {nome} · lingua: {it|en} · LLM: {local|cloud|hybrid} · {N} persone · {N} integrazioni collegate · gancio supervisore: {collegato|saltato}
 
 ⏳ Da completare (non blocca l'uso del sistema)
    • {cosa} — {chi/come}

@@ -37,6 +37,7 @@ template_owned:
   - "company/**"
   - "vault/**"
   - "system/**"
+  - "tools/hooks/**"
   - "zones/*/context/**"
   # Core: arriva alle istanze da company-os con il sync (ADR-008), non dall'export.
   # Il resto del core (agenti, skill, protocolli del MANIFEST) è escluso in automatico

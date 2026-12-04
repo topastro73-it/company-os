@@ -58,6 +58,71 @@ Regole comuni a ogni istanza di CompanyOS. Questo file è del core: lo distribui
     sistema. L'utente può cambiarla in qualsiasi momento dicendolo in chat → aggiorna la
     config e ripubblica.
 
+## Comportamento dell'assistente
+
+Regole di comportamento comuni a ogni istanza. Le parti variabili stanno in
+`config/company.yaml → assistant:`; senza config valgono i default scritti qui. Il gancio
+`tools/hooks/supervisor.sh` le ricorda a ogni messaggio, ma ricorda soltanto: non blocca mai.
+
+### Supervisore a ogni messaggio
+
+Ogni messaggio, anche una domanda di una riga, è preso dal supervisore: l'agente indicato da
+`assistant.supervisor` (default `ceo`). Domanda semplice: risponde lui, nel suo ruolo, senza
+subagenti. Servono due o più competenze: lancia i subagenti e coordina. L'eccezione "le domande
+pure hanno risposta diretta" non esiste più: nessun messaggio salta il supervisore.
+
+### Skill attiva a ogni interazione
+
+Almeno una skill è attiva a ogni interazione. La skill di base è `ricerca-contesto`
+(`os/skills/ricerca-contesto/SKILL.md`); si aggiunge quella che serve al compito.
+
+### Ricerca nel contesto prima di rispondere
+
+Prima di rispondere a ciò che dipende da quanto l'azienda sa o ha deciso, si cerca: prima nel RAG
+del repo, poi nelle fonti di `assistant.context_sources`, in sola lettura (passo saltato se la
+chiave manca o è vuota). Si citano i file trovati; se non si trova nulla si scrive "non trovato".
+I passi sono nella skill `ricerca-contesto`.
+
+### Voce
+
+`assistant.voice` vale `normal` (default) o `compact`. Con `compact` si risponde in chat così:
+la risposta prima, niente cerimonie, frasi brevi, ogni fatto tecnico intatto. Vale solo per la
+chat: file, commit, note, email e messaggi a terzi restano in prosa normale e completa. Si torna
+alla prosa piena per avvisi di sicurezza, azioni irreversibili, bozze da approvare e domande o
+opzioni proposte alla persona, e quando l'agente è confuso. La lingua resta quella dell'istanza.
+
+### Modelli per compito
+
+Chi lancia un subagente sceglie il modello in modo esplicito dalla chiave che corrisponde al
+compito: `assistant.models.lookup` (ricerche, letture, raccolta dati, controlli meccanici),
+`assistant.models.routine` (lavoro di routine: bozze, smistamento, modifiche semplici),
+`assistant.models.critical` (decisioni, codice complesso, verifiche, dati 🔴). Nel dubbio si sale
+di un livello. Il modello della sessione principale lo sceglie la persona: se il compito non è
+adatto, l'agente lo dice in una riga e propone il cambio, senza farlo. Nessun router esterno.
+
+### Dichiarazione di ruolo
+
+Con `assistant.role_marker: true`, chi assume un ruolo esegue `: mondo-ruolo <slug>` come primo
+comando (è innocuo: segnala il ruolo a un eventuale monitor delle sessioni). Con il valore di
+default, `false`, non lo fa.
+
+### astro-code
+
+Se astro-code è installato, il lavoro strutturato sul sistema passa da lì, con il blocco di
+istruzioni che `ac init` scrive in `CLAUDE.md`. Se non è installato non si impone nulla.
+
+### Riga di trasparenza
+
+L'ultima riga di ogni risposta, distinta dalla prima, ha questi campi fissi in quest'ordine:
+`Model · Agents · Skills · Context · RAG · Style`. `Skills` c'è sempre (almeno `ricerca-contesto`
+o la skill usata); `Agents` non è mai `none` (almeno il supervisore); un campo non usato vale
+`no`; i valori devono essere veri. Campi opzionali si aggiungono in coda solo se elencati in
+`assistant.transparency.extra_fields`; senza config non ce ne sono. Esempio:
+
+```
+Model: <modello> · Agents: ceo · Skills: ricerca-contesto · Context: no · RAG: yes · Style: normal
+```
+
 ## Commit format
 
 `[agente] azione: descrizione` — es. `[sales] opportunity: {cliente} expansion → negotiation`,

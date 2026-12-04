@@ -27,7 +27,7 @@ TEXT_EXT = {".md", ".py", ".sh", ".js", ".yml", ".yaml", ".txt", ".html", ".css"
 
 
 # Radici interamente del core: arrivano alle istanze col sync (ADR-008), mai dall'export.
-CORE_OWNED = ["tools/core/**", "tools/rag/**", "os/kernel/**",
+CORE_OWNED = ["tools/core/**", "tools/rag/**", "tools/hooks/**", "os/kernel/**",
               "os/agents/**", "os/skills/**", "os/protocols/**"]
 # Mai nel template: le varianti d'istanza non escono.
 DEFAULT_EXCLUDE = ["os/local/**"]

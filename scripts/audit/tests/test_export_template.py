@@ -166,6 +166,16 @@ class ExportSkipsCore(unittest.TestCase):
         self.assertNotIn("os/agents/extra/AGENT.md", r.stdout)  # radice core: mai esportata
         self.assertNotIn("os/local", r.stdout)
 
+    def test_hooks_root_is_core_owned(self):
+        _write(os.path.join(self.src, "tools", "hooks", "fake-hook.sh"), "istanza\n")
+        r = self._run()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("tools/hooks", r.stdout)
+        self.assertIn("os/noncore.md", r.stdout)
+        r = self._run("--apply")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(os.path.join(self.tpl, "tools", "hooks")))
+
     def test_apply_leaves_core_bytes(self):
         r = self._run("--apply")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

@@ -4,6 +4,33 @@ Every change to system files (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tools/`)
 an entry here in the same commit. Categories: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. After merging a system change → `osctl publish` to distribute it to Drive.
 
+## [0.12.0] — feat: six portfolio rules in the kernel
+
+- feat(kernel): `os/kernel/core.md` (and `core.en.md`) gets the new "Assistant behaviour" section:
+  supervisor on every message (`assistant.supervisor`, default `ceo`) with no exceptions, the
+  exception "pure questions get a direct answer" no longer exists; at least one active skill
+  (`ricerca-contesto` as the base); context search before answering; `normal` or `compact` voice
+  (`assistant.voice`); models per task (`assistant.models`); role declaration
+  `: mondo-ruolo <slug>` with `assistant.role_marker`; astro-code when installed; transparency line
+  `Model · Agents · Skills · Context · RAG · Style` plus `assistant.transparency.extra_fields`.
+  Rules 1–11 keep their numbering.
+- feat(hooks): `tools/hooks/supervisor.sh` reminds supervisor, skill and closing line on every
+  message by reading `config/company.yaml`; without a config it uses the defaults, always exits 0,
+  never blocks and uses no network. `tools/hooks/link-hook.py` registers it as `UserPromptSubmit`
+  in `.claude/settings.json` without duplicating it or touching anything else.
+- feat(skills): new base skill `ricerca-contesto` (repo RAG, then `assistant.context_sources`
+  read-only, citing the files found, declaring the search in the closing line).
+- feat(config): `config/company.example.yaml` documents the `assistant:` section.
+- feat(admin): `/admin setup` links the hook (new Phase 4b) and checks it in Phase 5.
+- feat(core): `tools/hooks/` is a core root: the pull distributes the hook and the helper,
+  `--check` verifies them and the hook's exec bit is restored.
+- Migration for instances: 1) update `tools/core/sync.py` first (an old `sync.py` rejects entries
+  under `tools/hooks/`; the nightly workflow already uses the downloaded one); 2) pull the core;
+  3) run `python3 tools/hooks/link-hook.py`; 4) add the `assistant:` section to
+  `config/company.yaml` (for example `voice: compact` for those who want the compact voice);
+  5) remove from the instance `CLAUDE.md` the rules now in the kernel and the pure-question exception.
+- fix(hooks): `supervisor.sh` reads `config/company.yaml` with PyYAML when installed (user site too) and otherwise with a fallback parser that understands comments, quoted values and `>-`/`|` blocks.
+
 ## [0.11.0] — feat: core distribution from company-os
 
 - feat(core): company-os is the single master of the core: agents, skills, protocols, common kernel

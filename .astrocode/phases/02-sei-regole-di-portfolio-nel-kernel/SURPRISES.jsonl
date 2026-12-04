@@ -1,0 +1,1 @@
+{"at":"2026-12-04T11:20:33.569Z","phase":"02-sei-regole-di-portfolio-nel-kernel","signals":["remediation"],"note":"python3 -I hid user-site PyYAML so the hook always used a YAML-unaware fallback"}
