@@ -19,3 +19,8 @@ _2026-12-04 · at ad96dd0_
 
 **Why:** Il template serve istanze in italiano e in inglese; la lingua operativa si sceglie in config/company.yaml
 
+## ADR-004 — company-os e' il master del core comune del template (agenti, skill, protocolli, regole del kernel)
+_2026-12-04 · at ad96dd0_
+
+**Why:** DEC-040: le istanze derivano e aggiornano il core da qui invece di mantenerne copie divergenti
+
