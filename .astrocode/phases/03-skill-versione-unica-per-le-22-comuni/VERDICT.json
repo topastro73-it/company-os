@@ -1,13 +1,17 @@
 {
   "version": 1,
-  "run": 1,
+  "run": 2,
   "mode": "full",
-  "reason": "no saved verdict",
+  "reason": "verifier ran full (plan: narrowed: 2 of 17 unmet)",
   "broad": false,
-  "commit": "d180a3e5b9c1860b98c915c4ac75da73fd139c25",
+  "commit": "06576e15b36ab732900190cce37ef7e282c6733a",
   "criteria_sha": "sha256:1755db12580630839946656850ebef6e6226528b442b5211f0c14c87d63e20cc",
-  "at": "2026-12-04T13:19:33.803Z",
-  "base": null,
+  "at": "2026-12-04T13:29:48.680Z",
+  "base": {
+    "run": 2,
+    "commit": "06576e15b36ab732900190cce37ef7e282c6733a",
+    "fast": true
+  },
   "fast": {
     "mode": "milestone",
     "tests": [],
@@ -27,7 +31,7 @@
     },
     {
       "id": "C3",
-      "status": "failed",
+      "status": "passed",
       "evidence": "observed"
     },
     {
@@ -67,7 +71,7 @@
     },
     {
       "id": "C11",
-      "status": "failed",
+      "status": "passed",
       "evidence": "observed"
     },
     {
