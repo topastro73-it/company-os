@@ -39,8 +39,12 @@
       "number": 4,
       "name": "Agenti: unione delle due famiglie (entrano hr, legal, giudice; onboarding in admin/setup; esce moderator), ogni AGENT.md con riga Skill di base",
       "slug": "04-agenti-unione-delle-due-famiglie",
-      "status": "verified",
-      "milestone": 2
+      "status": "complete",
+      "milestone": 2,
+      "accepted_by": "claude (remote session)",
+      "accepted_kind": "agent",
+      "accepted_at": "2026-12-04T16:53:20.832Z",
+      "cited_evidence": "Andrea in the project chat, message cmsg_01J9kaA4JWKpnMibFoCJ7bEERjMt5dx9chDxT9BBBNPRED: 'accetta la fase 4 e unisci la PR 6'"
     }
   ]
 }
