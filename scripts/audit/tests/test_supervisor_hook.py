@@ -108,6 +108,42 @@ class SupervisorHookTest(unittest.TestCase):
         self.assertDefaults(out)
         self.assertNotIn("rm", out.replace("remind", ""))
 
+    def _no_yaml_env(self):
+        shadow = os.path.join(self.tmp, "shadow")
+        os.makedirs(shadow, exist_ok=True)
+        with open(os.path.join(shadow, "yaml.py"), "w") as f:
+            f.write("raise ImportError('yaml forzato assente')\n")
+        e = dict(os.environ)
+        e["PYTHONPATH"] = shadow
+        return e
+
+    def test_yaml_syntax_both_parsers(self):
+        cases = [
+            ("comment line in section", "assistant:\n# scelto dal board\n  supervisor: coo\n", "coo"),
+            ("commented key first", "assistant:\n  # supervisor: cfo\n  supervisor: coo\n", "coo"),
+            ("trailing comment", "assistant:\n  supervisor: coo # nota\n", "coo"),
+            ("blank line in section", "assistant:\n  voice: x\n\n  supervisor: coo\n", "coo"),
+            ("double quoted", 'assistant:\n  supervisor: "coo"\n', "coo"),
+            ("single quoted", "assistant:\n  supervisor: 'coo'  # x\n", "coo"),
+            ("block scalar folded", "assistant:\n  supervisor: >-\n    coo\n", "coo"),
+            ("block scalar literal", "assistant:\n  supervisor: |\n    coo\n", "coo"),
+            ("key outside section", "other:\n  supervisor: cfo\nassistant:\n  voice: x\n", "ceo"),
+        ]
+        for mode, env in (("yaml", None), ("fallback", self._no_yaml_env())):
+            for name, content, want in cases:
+                with self.subTest(mode=mode, case=name):
+                    self.cfg(content)
+                    out = self.run_hook(env=env)
+                    self.assertIn('"%s"' % want, out)
+
+    def test_language_syntax_both_parsers(self):
+        cases = ["# c\nlanguage: en # nota\n", 'language: "en"\n', "language: >-\n  en\n"]
+        for mode, env in (("yaml", None), ("fallback", self._no_yaml_env())):
+            for content in cases:
+                with self.subTest(mode=mode, content=content):
+                    self.cfg(content)
+                    self.assertIn("Reminder", self.run_hook(env=env))
+
     def test_empty_and_non_json_stdin(self):
         self.assertDefaults(self.run_hook(stdin=""))
         self.assertDefaults(self.run_hook(stdin="not json {"))

@@ -29,6 +29,7 @@ Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distrib
   3) lancia `python3 tools/hooks/link-hook.py`; 4) aggiungi la sezione `assistant:` a
   `config/company.yaml` (per esempio `voice: compact` per chi vuole la voce compatta); 5) togli dal
   `CLAUDE.md` d'istanza le regole ora nel kernel e l'eccezione delle domande pure.
+- fix(hooks): `supervisor.sh` legge `config/company.yaml` con PyYAML quando è installato (anche nel user-site) e, senza, con un parser di ripiego che capisce commenti, valori tra apici e blocchi `>-`/`|`.
 
 ## [0.11.0] — feat: distribuzione del core da company-os
 

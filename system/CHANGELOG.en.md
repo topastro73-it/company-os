@@ -29,6 +29,7 @@ Semver. After merging a system change → `osctl publish` to distribute it to Dr
   3) run `python3 tools/hooks/link-hook.py`; 4) add the `assistant:` section to
   `config/company.yaml` (for example `voice: compact` for those who want the compact voice);
   5) remove from the instance `CLAUDE.md` the rules now in the kernel and the pure-question exception.
+- fix(hooks): `supervisor.sh` reads `config/company.yaml` with PyYAML when installed (user site too) and otherwise with a fallback parser that understands comments, quoted values and `>-`/`|` blocks.
 
 ## [0.11.0] — feat: core distribution from company-os
 

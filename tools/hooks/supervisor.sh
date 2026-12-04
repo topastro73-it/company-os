@@ -12,12 +12,63 @@ SUP=ceo
 LANG_CODE=it
 
 if [ -r "$F" ] && command -v python3 >/dev/null 2>&1; then
-  OUT="$(python3 -I -c '
+  OUT="$(python3 -c '
 import re, sys
+# niente cwd in sys.path (una yaml.py nel progetto non deve essere caricata); il user-site resta
+sys.path[:] = [p for p in sys.path if p not in ("", ".")]
 try:
     text = open(sys.argv[1], encoding="utf-8").read()
 except Exception:
     sys.exit(0)
+
+def strip_comment(v):
+    q = ""
+    for i, c in enumerate(v):
+        if q:
+            if c == q:
+                q = ""
+        elif c in "\"\x27":
+            q = c
+        elif c == "#" and (i == 0 or v[i - 1] in " \t"):
+            return v[:i]
+    return v
+
+def value(lines, i, rest):
+    v = strip_comment(rest).strip()
+    if re.match(r"^[>|][-+0-9]*$", v):
+        for nxt in lines[i + 1:]:
+            t = strip_comment(nxt).strip()
+            if t:
+                return t if nxt[:1] in " \t" else ""
+        return ""
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"\x27":
+        v = v[1:-1]
+    return v
+
+def fallback(text):
+    lines = text.splitlines()
+    sup = lang = ""
+    in_sec = False
+    for i, ln in enumerate(lines):
+        if not ln.strip() or ln.lstrip().startswith("#"):
+            continue
+        if ln[0] not in " \t":
+            in_sec = False
+            m = re.match(r"^language:(.*)$", ln)
+            if m:
+                lang = value(lines, i, m.group(1))
+            m = re.match(r"^assistant:(.*)$", ln)
+            if m:
+                in_sec = True
+                inl = re.search(r"supervisor:[ \t]*[\"\x27]?([A-Za-z0-9-]+)", strip_comment(m.group(1)))
+                if inl:
+                    sup = inl.group(1)
+        elif in_sec:
+            m = re.match(r"^[ \t]+supervisor:(.*)$", ln)
+            if m:
+                sup = value(lines, i, m.group(1))
+    return sup, lang
+
 sup = lang = ""
 try:
     import yaml
@@ -25,18 +76,13 @@ try:
     if isinstance(d, dict):
         a = d.get("assistant")
         if isinstance(a, dict):
-            sup = str(a.get("supervisor") or "")
-        lang = str(d.get("language") or "")
+            sup = str(a.get("supervisor") or "").strip()
+        lang = str(d.get("language") or "").strip()
 except Exception:
-    sup = lang = ""
-    m = re.search(r"^language:[ \t]*[\"\x27]?([A-Za-z-]+)", text, re.M)
-    if m:
-        lang = m.group(1)
-    sec = re.search(r"^assistant:[ \t]*(.*(?:\n(?:[ \t].*|))*)", text, re.M)
-    if sec:
-        m = re.search(r"supervisor:[ \t]*[\"\x27]?([A-Za-z0-9-]+)", sec.group(1))
-        if m:
-            sup = m.group(1)
+    try:
+        sup, lang = fallback(text)
+    except Exception:
+        sup = lang = ""
 print(sup)
 print(lang)
 ' "$F" 2>/dev/null || true)"

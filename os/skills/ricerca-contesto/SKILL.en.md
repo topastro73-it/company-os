@@ -17,7 +17,7 @@ loads it on every message.
 1. **Search the repo RAG.** From the repo root:
 
    ```bash
-   python3 tools/rag/rag-search.py "<domanda>"
+   python3 tools/rag/rag-search.py "<question>"
    ```
 
    The wrapper refreshes the incremental index by itself before searching. Add `--semantic` only
