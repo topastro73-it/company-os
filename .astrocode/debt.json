@@ -12,6 +12,16 @@
       "file": "tools/osctl/lib/export_template.py"
     },
     {
+      "id": "2026-12-04-hook-fallback-parser-also-reads-a",
+      "title": "Hook fallback parser also reads a nested supervisor key under assistant",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-04T11:20:33.364Z",
+      "why": "Without PyYAML, assistant:{supervisor: coo, models:{supervisor: cfo}} prints cfo while PyYAML prints coo; no schema key is nested like that",
+      "phase": "2",
+      "file": "tools/hooks/supervisor.sh"
+    },
+    {
       "id": "2026-12-04-public-git-history-still-contains-a",
       "title": "public git history still contains a private instance name",
       "status": "open",
@@ -20,6 +30,16 @@
       "why": "git log -S finds the private instance name in commits of 0.6.0-0.8.0, before this phase, already on origin; current files are clean, C12 covers files not history",
       "phase": "1",
       "file": "system/CHANGELOG.md"
+    },
+    {
+      "id": "2026-12-04-pull-does-not-restore-the-hook-exec-bit",
+      "title": "Pull does not restore the hook exec bit after a local chmod -x, though the changelog says it does",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-04T11:20:33.468Z",
+      "why": "After chmod -x and pull the hook stays 644 and --check exits 0; CHANGELOG 0.12.0 claims the exec bit is restored",
+      "phase": "2",
+      "file": "tools/core/sync.py"
     }
   ]
 }
