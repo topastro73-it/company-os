@@ -1,0 +1,8 @@
+{
+  "repo": "company-os",
+  "master": true,
+  "restricted_prefixes": [],
+  "restricted_patterns": [],
+  "config_file": "config/company.yaml",
+  "env_include_restricted": false
+}

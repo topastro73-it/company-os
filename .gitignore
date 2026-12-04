@@ -1,6 +1,9 @@
 # Ambiente e scratch personale
 .env
-local/
+/local/
+
+# Indice del RAG (tools/rag/): locale, mai nel repo
+system/rag/
 
 # Config d'istanza: nel template pubblico si versionano SOLO gli esempi.
 # Copia config/*.example.yaml → config/*.yaml e compila (i reali restano locali).
