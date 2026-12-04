@@ -47,6 +47,11 @@ sempre presente, usando i nomi della fase 3.
 9. **La cartella `_shared/` dell'altro template** (azienda, glossario, principi) corrisponde a
    `zones/_root/context/`: fuori da questa fase, si sistema nella migrazione delle istanze.
 
+10. **Judge su richiesta a ogni numero (correzione di Andrea):** oltre a `/judge check`, il kernel
+    chiede alla persona di usare il judge ogni volta che si parla di numeri o fatti di stato; il
+    gancio del supervisore lo ricorda. La domanda non blocca. Configurabile in
+    `assistant.judge: ask | always | off`, default `ask`.
+
 ## Scope
 
 Dentro: unione degli agenti con lo stesso ruolo (tabella approvata); hr, legal, judge nuovi IT/EN;

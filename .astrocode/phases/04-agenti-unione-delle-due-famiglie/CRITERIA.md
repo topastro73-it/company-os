@@ -1,8 +1,11 @@
 # Criteri di successo — Fase 4: agenti, unione delle due famiglie
 
 Criteri pre-registrati prima di qualsiasi piano, derivati dall'obiettivo della fase, da
-`CONTEXT.md` (decisioni 1–9, vincolanti) e dal canone (`PROJECT.md`, `CONVENTIONS.md`, ADR-011,
-ADR-012, ADR-013, ADR-014).
+`CONTEXT.md` (decisioni 1–10, vincolanti) e dal canone (`PROJECT.md`, `CONVENTIONS.md`, ADR-011,
+ADR-012, ADR-013, ADR-014, ADR-015).
+
+Ri-registrazione del 2026-12-04: aggiunto C17 per la decisione 10 (judge su richiesta a ogni numero,
+ADR-015). C1–C16 restano invariati: la decisione 10 non li contraddice.
 
 Convenzioni usate sotto (tutti i comandi partono dalla radice del repo, percorsi relativi):
 - `MASTER` è la radice di company-os. `BASE` è lo stato prima della fase: il commit `3b60f00`
@@ -250,3 +253,45 @@ Convenzioni usate sotto (tutti i comandi partono dalla radice del repo, percorsi
 - **Files:** `.github/workflows/audit.yml` `scripts/audit/` `tools/core/sync.py` `tools/core/`
 - **Fails if:** un passo bloccante esce ≠ 0; un guardrail nuovo non ha selftest; i test passano con un
   pull che ignora la mappa degli agenti o con un controllo della riga di base rotto.
+
+### C17 [core] — Quando si parla di numeri o fatti di stato il supervisore chiede se passarli da /judge check, secondo assistant.judge (ask di default, always, off); il gancio lo ricorda in IT e in EN senza mai bloccare
+- **Observe:** (A) Gancio, comportamento. Per ogni caso creare una cartella temporanea `P` con
+  `P/config/company.yaml` e lanciare
+  `printf '{}' | CLAUDE_PROJECT_DIR="$P" bash tools/hooks/supervisor.sh >out 2>err; echo $?`, con
+  `language: it` e poi `language: en` per ciascuno di questi valori di `assistant` (le altre chiavi come
+  in `config/company.example.yaml`): (1) `judge: ask`; (2) `judge: always`; (3) `judge: off` senza
+  virgolette (in YAML 1.1 `off` si legge come booleano `false`) e `judge: "off"`; (4) chiave `judge`
+  assente; (5) valore non valido `judge: maybe`; (6) `config/company.yaml` assente (`P` vuota) → in
+  ogni caso exit 0 e `err` vuoto. Per ognuna delle due lingue: l'output di (1), (4), (5) e (6) contiene
+  un promemoria che nomina `/judge check` e dice di chiedere alla persona se passare numeri e fatti di
+  stato dal judge (non di farlo d'ufficio), e (4), (5), (6) danno lo stesso testo sul judge di (1)
+  (default `ask`); l'output di (2) nomina `/judge check` come passo da fare sempre su numeri e fatti
+  di stato, senza domanda, ed è diverso da (1); l'output di (3), in entrambe le scritture, non contiene
+  alcun promemoria sul judge (né `judge` né `/judge`). Con `language: en` il promemoria è in inglese
+  (nessuna frase italiana), con `language: it` in italiano. Ripetere (1), (2), (3) con il parser
+  ripiegato: `PYTHONPATH` che punta a una cartella con `yaml.py` contenente `raise ImportError` →
+  stessi risultati. Il promemoria preesistente (supervisore, `context-search`, riga finale) resta in
+  tutti i casi.
+  (B) Regola del kernel. In `os/kernel/core.md` e `os/kernel/core.en.md`, nella parte sul comportamento
+  dell'assistente, c'è la regola equivalente nelle due lingue: quando un messaggio o una risposta tocca
+  numeri o fatti di stato (es. ricavi, incassi, costi, firmato, pagato, metriche) il supervisore chiede
+  alla persona se passarli da `/judge check` prima di darli per buoni; la domanda non blocca la
+  risposta; `assistant.judge` vale `ask` (default, anche senza config), `always` (si passa dal judge
+  senza chiedere) o `off` (nessuna domanda). Il comando esiste: `os/agents/judge/commands/check.md` e
+  `check.en.md`, e chi lo legge trova la verifica su due fonti di C11.
+  (C) Config d'esempio. `config/company.example.yaml` ha sotto `assistant:` la chiave `judge` con valore
+  `ask` e un commento che elenca `ask | always | off` e il default. `os/kernel/core.md`,
+  `os/kernel/core.en.md` e `tools/hooks/supervisor.sh` sono nel `tools/core/MANIFEST` con sha256 uguale
+  a `shasum -a 256`, e `python3 tools/core/sync.py --check` → exit 0. Un selftest in
+  `scripts/audit/tests/` (es. accanto a `scripts/audit/tests/test_supervisor_hook.py`) esercita almeno
+  `ask`, `always`, `off` e il default.
+- **Cheap:** `printf '{}' | CLAUDE_PROJECT_DIR="$(mktemp -d)" bash tools/hooks/supervisor.sh | grep -q '/judge check'`
+- **Files:** `tools/hooks/supervisor.sh` `os/kernel/core.md` `os/kernel/core.en.md` `config/company.example.yaml` `os/agents/judge/` `tools/core/MANIFEST` `tools/core/sync.py` `scripts/audit/tests/test_supervisor_hook.py`
+- **Fails if:** il gancio non nomina mai il judge, o lo nomina anche con `off`; `judge: off` senza
+  virgolette viene letto come booleano e ricade su `ask`; un valore non valido, una chiave assente o
+  una config assente spengono il promemoria invece di dare `ask`; `always` dà lo stesso testo di `ask`
+  (chiede invece di procedere) o `ask` impone il judge senza chiedere; il promemoria EN è in italiano o
+  manca in una lingua; il gancio esce ≠ 0, scrive su stderr o blocca il messaggio; con il parser
+  ripiegato la chiave è ignorata; la regola è solo nel kernel IT o solo nel gancio; la config d'esempio
+  non ha la chiave; `/judge check` non esiste come comando; kernel o gancio cambiati senza aggiornare
+  il MANIFEST.

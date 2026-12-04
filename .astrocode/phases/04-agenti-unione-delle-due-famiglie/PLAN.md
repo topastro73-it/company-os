@@ -300,6 +300,23 @@ Né `system-admin` né `onboarding` diventano cartelle in `os/agents/` o `os/ski
   `criteria` e `verify` invariati. Gate: `agent-check.py --base --agent judge --agent controller`,
   greps di C14, link-lint, i18n-parity. Chiudere con `--update-manifest` (0.13.0).
 
+### t7b — Il kernel chiede di usare il judge quando si parla di numeri
+- **id:** t7b
+- **files:** `os/kernel/core.md` `os/kernel/core.en.md` `tools/hooks/supervisor.sh` `config/company.example.yaml` `scripts/audit/tests/test_supervisor_hook.py` `scripts/audit/tests/test_kernel_rules.py` `scripts/audit/tests/test_assistant_config.py` `tools/core/MANIFEST`
+- **depends_on:** t7
+- **criteri:** C11, C17
+- **test-first.** Nuova sottosezione "Numeri e fatti di stato" nella sezione "Comportamento dell'assistente"
+  del kernel (IT/EN): quando un messaggio della persona o la risposta contiene numeri o fatti di stato
+  (fatturato, incassato, firmato, pagato, aperto, chiuso, saldi, scadenze), l'assistente chiede alla
+  persona se far verificare i numeri al `judge` (`/judge check`) prima di darli per buoni; la domanda è
+  breve, una volta per risposta, e non blocca. Comportamento in `config/company.yaml → assistant.judge`:
+  `ask` (default: chiede), `always` (passa sempre dal judge senza chiedere), `off` (non chiede);
+  documentato in `config/company.example.yaml`. Il gancio legge `assistant.judge` (default `ask`, valore
+  fuori lista → `ask`) e stampa la riga solo se non è `off`. Il promemoria del gancio (`supervisor.sh`, IT/EN) aggiunge una
+  riga generica con la stessa regola; il gancio resta exit 0, niente rete. Test: il kernel IT/EN contiene
+  la regola e i tre valori; il gancio la stampa in IT e in EN con `ask`/`always` e la omette con `off`;
+  la config d'esempio ha `judge: ask`. Chiudere con `--update-manifest` (0.13.0).
+
 ### t8 — ceo assorbe ceo-routine; file degli impegni rinominato
 - **id:** t8
 - **files:** `os/agents/ceo/AGENT.md` `os/agents/ceo/AGENT.en.md` `os/agents/ceo/commands/{priorities,pending,skip,reflect}.md` + `.en.md` `os/agents/ceo/commands/start.md` `os/agents/ceo/commands/start.en.md` `os/agents/ceo/commands/quarterly-review.md` `os/agents/ceo/commands/quarterly-review.en.md` `os/agents/cos/commands/follow-up-tracker.md` `os/agents/cos/commands/follow-up-tracker.en.md` `tools/core/MANIFEST`
@@ -427,7 +444,6 @@ Né `system-admin` né `onboarding` diventano cartelle in `os/agents/` o `os/ski
 
 - `/cos action-plan`, `/product sprint-planning`: opzionali nella ricerca, non richiesti da un criterio.
 - `/ceo process-signals` (Domanda 1).
-- Una regola del kernel che faccia passare dal `judge` ogni numero in uscita (Domanda 5).
 - Marcatore "istanza inizializzata" in `/admin setup` (Domanda 6).
 - Formulario settoriale già presente negli agenti di company-os (finance: SRL italiana, bandi, nomi
   italiani dei comandi, strumenti specifici; product/delivery/marketing: B2B2B, PMI; ceo: resto del
@@ -436,6 +452,8 @@ Né `system-admin` né `onboarding` diventano cartelle in `os/agents/` o `os/ski
 - `moderator`, la cartella `_shared/` e la migrazione effettiva delle istanze (fuori fase).
 
 ## Domande per Andrea
+
+> Risposte (Andrea, 2026-12-04): tutte confermate come raccomandato, tabella A compresa, tranne il giudice: oltre a `/judge check`, il kernel chiede all'utente di usare il judge ogni volta che un messaggio parla di numeri o fatti di stato (task t7b). Andrea ha scritto "6" ma il contenuto ("ogni volta che parlo di numeri mi chiedi di usare il judge") riguarda la domanda 5; la 6 resta come consigliata.
 
 > Risposte: da registrare qui prima dell'esecuzione, insieme all'approvazione delle sezioni A, B e C.
 
