@@ -18,6 +18,16 @@
       "branch": "claude/astro-adopt-dec040",
       "claimed_at": "2026-12-04T09:18:50.336Z",
       "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 1,
+      "milestone": 2,
+      "name": "Distribuzione del core: meccanismo del modulo RAG (master, MANIFEST, sync.py) esteso ad agenti, skill, protocolli e regole del kernel, con company-os come master",
+      "owner": "andrea.toponi@icloud.com",
+      "branch": "claude/astro-adopt-dec040",
+      "claimed_at": "2026-12-04T09:19:02.728Z",
+      "status": "active"
     }
   ]
 }
