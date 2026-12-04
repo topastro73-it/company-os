@@ -9,7 +9,7 @@ None; optional: filter by owner or area.
 ## Steps
 1. **Scan the follow-up sources**:
    - `direzione/decisions/*.md` — follow-up sections with checkboxes and deadlines
-   - `direzione/ceo-routine.md` — the CEO's open commitments
+   - `direzione/ceo-commitments.md` — the CEO's open commitments
    - recent zone reports (QBR, postmortem, review) — actions with owner and deadline
    - opportunities in `commerciale` — next steps with an expired `next-step-due`
 2. **Classify** each item: 🔴 overdue · 🟡 due within 7d · 🟢 planned · ⚫ no

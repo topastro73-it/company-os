@@ -8,7 +8,7 @@ Close the quarter: results vs plan, lessons, next quarter's priorities.
 
 ## Steps
 1. **Gather the results** from the zone snapshots:
-   - `commerciale`: deals won/lost, coverage vs target, ISP funnel
+   - `commerciale`: deals won/lost, coverage vs target, segment funnel
    - `clienti`: active partners, average health, churn, expansion
    - `prodotto`: features shipped vs planned, spec lifecycle
    - `vault/finance`: revenue, burn, runway, collected vs invoiced

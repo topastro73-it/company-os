@@ -8,7 +8,7 @@ Chiudere il quarter: risultati vs piano, lezioni, priorità del prossimo trimest
 
 ## Passi
 1. **Raccogli i risultati** dagli snapshot di zona:
-   - `commerciale`: deal won/lost, coverage vs target, funnel ISP
+   - `commerciale`: deal won/lost, coverage vs target, funnel di segmento
    - `clienti`: partner attivi, health medio, churn, expansion
    - `prodotto`: feature shipped vs pianificate, spec lifecycle
    - `vault/finance`: revenue, burn, runway, incassato vs fatturato
