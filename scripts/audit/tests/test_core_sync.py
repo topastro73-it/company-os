@@ -35,9 +35,11 @@ CORE_FILES = {
     "os/protocols/README.md": "# Indice protocolli\n",
     "os/kernel/core.md": "# Kernel comune\n",
     "os/kernel/core.en.md": "# Common kernel\n",
+    "tools/hooks/supervisor.sh": "#!/usr/bin/env bash\nexit 0\n",
+    "os/skills/ricerca-contesto/SKILL.md": "# Ricerca contesto\n",
 }
 EXCLUDED = ("os/agents/AGENTS.md", "os/skills/SKILLS.md", "os/protocols/README.md")
-EXEC = ("tools/rag/rag-index.py", "tools/core/sync.py")
+EXEC = ("tools/rag/rag-index.py", "tools/core/sync.py", "tools/hooks/supervisor.sh")
 
 
 def sha(path):
@@ -340,6 +342,29 @@ class TestPull(SyncCase):
             self.assertTrue(os.stat(os.path.join(inst, rel)).st_mode & stat.S_IXUSR, rel)
 
 
+class TestHooksRoot(SyncCase):
+    def test_hook_pulled_checked_and_settings_untouched(self):
+        inst = make_instance(self.tmp, "inst-hook")
+        write(inst, ".claude/settings.json", '{"mia": 1}\n')
+        before = sha(os.path.join(inst, ".claude/settings.json"))
+        r = run(inst, "--from", self.master)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        hook = os.path.join(inst, "tools/hooks/supervisor.sh")
+        self.assertEqual(sha(hook), sha(os.path.join(self.master, "tools/hooks/supervisor.sh")))
+        self.assertTrue(os.stat(hook).st_mode & stat.S_IXUSR)
+        self.assertTrue(os.path.exists(os.path.join(inst, "os/skills/ricerca-contesto/SKILL.md")))
+        self.assertEqual(run(inst, "--check").returncode, 0)
+        self.assertEqual(sha(os.path.join(inst, ".claude/settings.json")), before)
+        with open(hook, "a") as f:
+            f.write("echo extra\n")
+        r = run(inst, "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("tools/hooks/supervisor.sh", r.stdout + r.stderr)
+        self.assertEqual(run(inst, "--from", self.master).returncode, 0)
+        self.assertEqual(sha(os.path.join(inst, ".claude/settings.json")), before)
+        self.assertNotIn(".claude/", rd(os.path.join(inst, "tools/core/MANIFEST")))
+
+
 class TestCheck(SyncCase):
     def test_6_check_detects_alterations(self):
         for rel, action in (("os/protocols/p.md", "append"), ("tools/rag/cli.py", "append"),
@@ -521,7 +546,7 @@ class TestRealRepo(unittest.TestCase):
 
     def test_core_areas_present(self):
         for area in ("tools/rag/", "os/agents/", "os/skills/", "os/protocols/", "os/kernel/core.md",
-                     "tools/core/sync.py"):
+                     "tools/core/sync.py", "tools/hooks/", "os/skills/ricerca-contesto/"):
             self.assertTrue(any(r.startswith(area) for r in self.entries), area)
 
 

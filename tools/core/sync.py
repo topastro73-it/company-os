@@ -23,6 +23,10 @@ Uso:
         senza `--force`. Un file esistente non previsto dal vecchio MANIFEST e diverso dal nuovo
         è un conflitto: viene riportato e sovrascritto (il percorso del core è unico).
 
+Radici del core: `tools/core/`, `tools/rag/`, `tools/hooks/`, `os/agents/`, `os/skills/`,
+`os/protocols/`, `os/kernel/`. Il pull ripristina il bit di esecuzione di `tools/core/sync.py`,
+`tools/rag/rag-*.py` e `tools/hooks/supervisor.sh`.
+
 Altre opzioni: `--root <dir>` (default: radice git della cartella corrente, altrimenti la
 cartella corrente), `--report` scrive il corpo di PR in markdown (`core vX.Y.Z`),
 `--github-output` appende `changed=true|false` e `version=X.Y.Z`.
@@ -43,7 +47,7 @@ import urllib.request
 from pathlib import Path, PurePosixPath
 
 MANIFEST_REL = "tools/core/MANIFEST"
-CORE_ROOTS = ("tools/core/", "tools/rag/", "os/agents/", "os/skills/", "os/protocols/", "os/kernel/")
+CORE_ROOTS = ("tools/core/", "tools/rag/", "tools/hooks/", "os/agents/", "os/skills/", "os/protocols/", "os/kernel/")
 CORE_EXCLUDE = frozenset({
     "os/agents/AGENTS.md", "os/agents/AGENTS.en.md",
     "os/skills/SKILLS.md", "os/skills/SKILLS.en.md",
@@ -51,7 +55,7 @@ CORE_EXCLUDE = frozenset({
     MANIFEST_REL,
 })
 FORBIDDEN_PREFIXES = ("config/", "os/local/", ".github/workflows/")
-EXEC_FILES = ("tools/core/sync.py",)
+EXEC_FILES = ("tools/core/sync.py", "tools/hooks/supervisor.sh")
 EXEC_PATTERN = re.compile(r"^tools/rag/rag-[a-z]+\.py$")
 SKIP_PARTS = {"__pycache__"}
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
