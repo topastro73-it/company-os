@@ -2,7 +2,8 @@ name: system-audit
 
 # Audit continuo dei guardrail CompanyOS (ARCHITECTURE.md §8).
 # Gira su ogni push/PR: secret-scan, link-lint, ledger-check (+ selftest), convention-check,
-# skill-check (frontmatter, completezza, vecchi nomi), indice delle skill e i18n-parity (solo dove esistono le varianti .en.md) bloccano; frontmatter-check e
+# skill-check (frontmatter, completezza, vecchi nomi), indice delle skill, agent-check (riga "Skill di base",
+# mappa dei rinomini degli agenti, vecchi nomi), indice degli agenti e i18n-parity (solo dove esistono le varianti .en.md) bloccano; frontmatter-check e
 # system-health sono informativi (il piano operativo vive su Drive e arriva in git solo
 # via snapshot). i18n-parity usa la storia git per datare i file: richiede fetch-depth: 0.
 on:
@@ -53,6 +54,12 @@ jobs:
 
       - name: Indice delle skill (blocca se non rigenerato)
         run: python3 tools/core/skills-index.py --check
+
+      - name: Agent check (blocca su riga di base, skill inesistenti, mappa degli agenti e vecchi nomi)
+        run: python3 scripts/audit/agent-check.py
+
+      - name: Indice degli agenti (blocca se non rigenerato)
+        run: python3 tools/core/agents-index.py --check
 
       - name: Core check (blocca se il MANIFEST del core non coincide con i file)
         if: hashFiles('tools/core/sync.py') != ''

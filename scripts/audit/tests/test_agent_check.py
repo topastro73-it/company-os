@@ -157,8 +157,8 @@ class TestRenames(Base):
                 self.commit()
 
     def test_slash_command_reference(self):
-        write(self.tmp, "docs/nota.md", "usa /cfo qui\n")
-        write(self.tmp, "tools/core/RENAMES-AGENTS", "cfo ag\n")
+        write(self.tmp, "docs/nota.md", "usa /vecchio qui\n")
+        write(self.tmp, "tools/core/RENAMES-AGENTS", "vecchio ag\n")
         self.commit()
         self.expect_fail("docs/nota.md:1", "--renames")
 

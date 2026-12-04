@@ -6,7 +6,7 @@ Oggi controlla una cosa sola, ma è la più insidiosa: gli **slug degli agenti**
 formati di commit (`CLAUDE.md`: `[agente] azione: descrizione`).
 
 Perché serve. Questo repo nasce come derivazione di un'istanza privata, e i comandi
-di export ripuliscono i nomi propri ma non le convenzioni. Uno slug come `[cfo]` o
+di export ripuliscono i nomi propri ma non le convenzioni. Uno slug come `[foo]` o
 `[pm]` sopravvive a ogni leak-scan: non è un segreto, non è un nome, è solo un agente
 che **in questo roster non esiste**. Il danno è doppio: rivela il roster dell'istanza
 sorgente, e insegna all'adottante a scrivere commit che violano la convenzione del

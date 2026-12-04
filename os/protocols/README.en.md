@@ -17,6 +17,7 @@ non-negotiable rules; the operational detail lives here. Each protocol is self-c
 | [language.md](language.md) | Working language: choice at setup, md generation, `.en.md` variants, change via chat |
 | [collaboration.md](collaboration.md) | Org-OS: goal ledger, work orders, states, Team Topologies modes, escalation, anti-loop, plan-blind |
 | [autonomy.md](autonomy.md) | Agent autonomy levels L0–L3; AI goes at most as far as `verified`, closure only with a human sign-off |
+| [agent-handoffs.md](agent-handoffs.md) | Map of work handoffs between agents, cross-cutting rules, numbers and status facts (judge) |
 
 Cross-agent workflows in `os/workflows/` (index in `os/workflows/README.md`).
 In the `company-os` template, system files have English variants `.en.md` alongside (see language.md).

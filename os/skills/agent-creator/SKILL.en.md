@@ -137,10 +137,10 @@ If the user wants to correct something: Claude updates the specific point and sh
 
 After confirmation, Claude creates:
 
-1. **`os/agents/{slug}/AGENT.md`** — using the template below
+1. **`os/agents/{slug}/AGENT.md`** and its twin **`AGENT.en.md`** — using the template below (the base line is mandatory: CI checks it)
 2. **`os/agents/{slug}/COMMANDS.md`** — command index with slug, description, output path
 3. **`os/agents/{slug}/commands/`** — an empty subfolder (the individual command files get added the first time each command is executed)
-4. **Updates `os/agents/AGENTS.md`** — adds the row to the agents table
+4. **Regenerates the agents index** — `python3 tools/core/agents-index.py` (never edit `os/agents/AGENTS.md` by hand)
 5. **Updates `system/CHANGELOG.md`** — entry `feat: nuovo agente {slug}` with date and MINOR category
 6. **Commit** — `[system] feat: nuovo agente {slug}`
 
@@ -152,6 +152,8 @@ It tells the user what it created, where to find the files, and how to invoke th
 
 ```markdown
 # {Emoji} {Title} Agent
+
+**Base skills:** context-search, {the agent's skills, folder names under `os/skills/`}
 
 ## Identity
 
