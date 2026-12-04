@@ -85,6 +85,15 @@ repo RAG, then the sources in `assistant.context_sources`, read-only (step skipp
 missing or empty). Cite the files found; if nothing turns up, write "not found". The steps are in
 the `context-search` skill.
 
+### Numbers and status facts
+
+When a message from the person or the answer contains numbers or status facts (revenue, payments
+received, costs, balances, deadlines; signed, paid, open, closed, metrics), before taking them as
+good the assistant asks the person, in one line, whether to run them through `/judge check` (the
+`judge` agent: verification on two independent sources). The question is asked once per answer and
+does not block the answer. `assistant.judge` is `ask` (default, even without config: it asks),
+`always` (goes through the judge without asking) or `off` (does not ask).
+
 ### Voice
 
 `assistant.voice` is `normal` (default) or `compact`. With `compact`, chat replies work like

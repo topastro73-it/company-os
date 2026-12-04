@@ -83,6 +83,15 @@ del repo, poi nelle fonti di `assistant.context_sources`, in sola lettura (passo
 chiave manca o è vuota). Si citano i file trovati; se non si trova nulla si scrive "non trovato".
 I passi sono nella skill `context-search`.
 
+### Numeri e fatti di stato
+
+Quando un messaggio della persona o la risposta contiene numeri o fatti di stato (ricavi, incassi,
+costi, saldi, scadenze; firmato, pagato, aperto, chiuso, metriche), prima di darli per buoni
+l'assistente chiede alla persona, in una riga, se vuole passarli da `/judge check` (agente `judge`:
+verifica su due fonti indipendenti). La domanda si fa una volta per risposta e non blocca la
+risposta. `assistant.judge` vale `ask` (default, anche senza config: chiede), `always` (passa dal
+judge senza chiedere) o `off` (non chiede).
+
 ### Voce
 
 `assistant.voice` vale `normal` (default) o `compact`. Con `compact` si risponde in chat così:

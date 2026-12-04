@@ -106,7 +106,8 @@ class SupervisorHookTest(unittest.TestCase):
         self.cfg('assistant:\n  supervisor: "Ceo; rm"\n')
         out = self.run_hook()
         self.assertDefaults(out)
-        self.assertNotIn("rm", out.replace("remind", ""))
+        self.assertNotIn("; rm", out)
+        self.assertNotIn("Ceo", out)
 
     def _no_yaml_env(self):
         shadow = os.path.join(self.tmp, "shadow")
@@ -143,6 +144,78 @@ class SupervisorHookTest(unittest.TestCase):
                 with self.subTest(mode=mode, content=content):
                     self.cfg(content)
                     self.assertIn("Reminder", self.run_hook(env=env))
+
+    # --- assistant.judge (ADR-015): ask (default), always, off; mai bloccante
+    def judge_out(self, content, lang="it", env=None):
+        body = "language: %s\n" % lang
+        if content is not None:
+            body += "assistant:\n  supervisor: ceo\n%s" % content
+        self.cfg(body)
+        return self.run_hook(env=env)
+
+    def test_judge_ask_reminder_it_en(self):
+        for mode, env in (("yaml", None), ("fallback", self._no_yaml_env())):
+            for lang, marker, bad in (("it", "se passarli", "Reminder"), ("en", "whether to run", "Promemoria")):
+                with self.subTest(mode=mode, lang=lang):
+                    out = self.judge_out("  judge: ask\n", lang, env)
+                    self.assertIn("/judge check", out)
+                    self.assertIn(marker, out)
+                    self.assertNotIn(bad, out)
+                    self.assertIn("context-search", out)
+
+    def test_judge_default_is_ask(self):
+        for lang in ("it", "en"):
+            ask = self.judge_out("  judge: ask\n", lang)
+            cases = {
+                "key missing": self.judge_out("  voice: normal\n", lang),
+                "invalid value": self.judge_out("  judge: maybe\n", lang),
+                "no assistant section": self.judge_out(None, lang),
+            }
+            for name, out in cases.items():
+                with self.subTest(lang=lang, case=name):
+                    self.assertEqual(out, ask)
+            self.cfg("")
+            os.remove(os.path.join(self.tmp, "config", "company.yaml"))
+            if lang == "it":
+                self.assertEqual(self.run_hook(), self.judge_out("  judge: ask\n", "it"))
+                os.remove(os.path.join(self.tmp, "config", "company.yaml"))
+                self.assertIn("/judge check", self.run_hook())
+
+    def test_judge_always_differs_from_ask(self):
+        for mode, env in (("yaml", None), ("fallback", self._no_yaml_env())):
+            for lang in ("it", "en"):
+                with self.subTest(mode=mode, lang=lang):
+                    always = self.judge_out("  judge: always\n", lang, env)
+                    ask = self.judge_out("  judge: ask\n", lang, env)
+                    self.assertIn("/judge check", always)
+                    self.assertNotEqual(always, ask)
+                    self.assertIn("always" if lang == "en" else "sempre", always)
+                    self.assertIn("context-search", always)
+
+    def test_judge_off_has_no_judge_text(self):
+        # off senza virgolette e' un booleano false in YAML 1.1: deve valere comunque off
+        for mode, env in (("yaml", None), ("fallback", self._no_yaml_env())):
+            for lang in ("it", "en"):
+                for raw in ("off", '"off"', "'off'", "Off", "false"):
+                    with self.subTest(mode=mode, lang=lang, raw=raw):
+                        out = self.judge_out("  judge: %s\n" % raw, lang, env)
+                        self.assertNotIn("judge", out.lower())
+                        self.assertIn("context-search", out)
+                        self.assertIn("Skills", out)
+
+    def test_judge_inline_flow_form(self):
+        for mode, env in (("yaml", None), ("fallback", self._no_yaml_env())):
+            with self.subTest(mode=mode):
+                self.cfg("assistant: {supervisor: coo, judge: off}\n")
+                self.assertNotIn("judge", self.run_hook(env=env).lower())
+                self.cfg("assistant: {supervisor: coo, judge: always}\n")
+                self.assertIn("/judge check", self.run_hook(env=env))
+
+    def test_judge_trailing_comment(self):
+        for mode, env in (("yaml", None), ("fallback", self._no_yaml_env())):
+            with self.subTest(mode=mode):
+                out = self.judge_out("  judge: off  # nessuna domanda\n", "en", env)
+                self.assertNotIn("judge", out.lower())
 
     def test_empty_and_non_json_stdin(self):
         self.assertDefaults(self.run_hook(stdin=""))
