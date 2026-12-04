@@ -67,3 +67,5 @@ Below 35/50: revise.
 - [phrases.en.md](phrases.en.md) — exhaustive list of phrases to cut (throat-clearing, jargon, adverbs, meta-commentary, vague declaratives)
 - [structures.en.md](structures.en.md) — formulaic structures to avoid (binary contrasts, false agency, narrator-from-a-distance, passive voice, Wh- openers, rhythm patterns)
 - [examples.en.md](examples.en.md) — 5 before/after rewrites
+
+> The Italian version (`stop-slop.md`) adds two checks specific to Italian prose: chained gerunds and bureaucratic stock phrases.
