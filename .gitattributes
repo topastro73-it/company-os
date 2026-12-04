@@ -1,6 +1,7 @@
 # Hash stabili del core tra sistemi: LF fissi per i file elencati in tools/core/MANIFEST.
 tools/core/** text eol=lf
 tools/rag/** text eol=lf
+tools/hooks/** text eol=lf
 os/** text eol=lf
 CLAUDE.md text eol=lf
 CLAUDE.en.md text eol=lf

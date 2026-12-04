@@ -1,0 +1,152 @@
+"""Test del gancio tools/hooks/supervisor.sh: ricorda sempre, non blocca mai, non usa la rete."""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+HOOK = os.path.join(ROOT, "tools", "hooks", "supervisor.sh")
+EVENT = '{"hook_event_name":"UserPromptSubmit","prompt":"ok"}'
+
+
+@unittest.skipUnless(shutil.which("bash"), "bash non disponibile")
+class SupervisorHookTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.tmp, "config"))
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def cfg(self, content, mode="w"):
+        path = os.path.join(self.tmp, "config", "company.yaml")
+        with open(path, mode) as f:
+            f.write(content)
+        return path
+
+    def run_hook(self, stdin=EVENT, env=None, prefix=None):
+        e = dict(os.environ if env is None else env)
+        e["CLAUDE_PROJECT_DIR"] = self.tmp
+        cmd = (prefix or []) + ["bash", HOOK]
+        t = time.time()
+        p = subprocess.run(cmd, input=stdin.encode(), capture_output=True, env=e,
+                           cwd=self.tmp, timeout=20)
+        self.assertLess(time.time() - t, 2, "il gancio deve finire in meno di 2 secondi")
+        out, err = p.stdout.decode(), p.stderr.decode()
+        self.assertEqual(p.returncode, 0, err)
+        self.assertEqual(err, "")
+        self.assertNotIn('"block"', out)
+        self.assertNotIn('"continue": false', out)
+        return out
+
+    def assertDefaults(self, out):
+        self.assertIn("ceo", out)
+        self.assertIn("ricerca-contesto", out)
+        self.assertIn("Skills", out)
+
+    def test_executable_in_repo(self):
+        self.assertTrue(os.access(HOOK, os.X_OK))
+
+    def test_no_config(self):
+        self.assertDefaults(self.run_hook())
+
+    def test_config_without_section(self):
+        self.cfg("company:\n  name: Demo\n")
+        self.assertDefaults(self.run_hook())
+
+    def test_supervisor_flow_form(self):
+        self.cfg("assistant: {supervisor: coo}\n")
+        out = self.run_hook()
+        self.assertIn("coo", out)
+        self.assertNotIn("ceo", out)
+
+    def test_supervisor_block_form(self):
+        self.cfg("company:\n  name: Demo\nassistant:\n  voice: normal\n  supervisor: coo\n")
+        out = self.run_hook()
+        self.assertIn('"coo"', out)
+        self.assertNotIn("ceo", out)
+
+    def test_language_en(self):
+        self.cfg("language: en\n")
+        out = self.run_hook()
+        self.assertIn("Reminder", out)
+        self.assertIn("ricerca-contesto", out)
+        self.assertNotIn("Promemoria", out)
+
+    def test_language_it_default(self):
+        self.assertIn("Promemoria", self.run_hook())
+
+    def test_empty_config(self):
+        self.cfg("")
+        self.assertDefaults(self.run_hook())
+
+    def test_broken_yaml(self):
+        self.cfg("assistant: [unclosed\n  : : :\n\t- x")
+        self.assertDefaults(self.run_hook())
+
+    def test_broken_yaml_still_reads_supervisor(self):
+        self.cfg("language: en\nbroken: [\nassistant:\n  supervisor: coo\n")
+        out = self.run_hook()
+        self.assertIn("coo", out)
+        self.assertIn("Reminder", out)
+
+    def test_binary_config(self):
+        self.cfg(bytes(range(256)) * 4, mode="wb")
+        self.assertDefaults(self.run_hook())
+
+    @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0, "root legge tutto")
+    def test_unreadable_config(self):
+        path = self.cfg("assistant: {supervisor: coo}\n")
+        os.chmod(path, 0)
+        self.addCleanup(os.chmod, path, 0o600)
+        self.assertDefaults(self.run_hook())
+
+    def test_invalid_slug(self):
+        self.cfg('assistant:\n  supervisor: "Ceo; rm"\n')
+        out = self.run_hook()
+        self.assertDefaults(out)
+        self.assertNotIn("rm", out.replace("remind", ""))
+
+    def test_empty_and_non_json_stdin(self):
+        self.assertDefaults(self.run_hook(stdin=""))
+        self.assertDefaults(self.run_hook(stdin="not json {"))
+
+    def test_no_python3(self):
+        self.cfg("assistant: {supervisor: coo}\n")
+        bindir = os.path.join(self.tmp, "bin")
+        os.makedirs(bindir)
+        for name in ("bash", "cat", "sed", "dirname", "env", "printf"):
+            src = shutil.which(name)
+            if src:
+                os.symlink(src, os.path.join(bindir, name))
+        out = self.run_hook(env={"PATH": bindir})
+        self.assertDefaults(out)
+
+    def _sandbox_prefix(self):
+        if sys.platform == "darwin" and shutil.which("sandbox-exec"):
+            return ["sandbox-exec", "-p", "(version 1)(allow default)(deny network*)"]
+        if shutil.which("unshare"):
+            probe = subprocess.run(["unshare", "-rn", "true"], capture_output=True)
+            if probe.returncode == 0:
+                return ["unshare", "-rn"]
+        return None
+
+    def test_same_output_without_network(self):
+        prefix = self._sandbox_prefix()
+        if prefix is None:
+            self.skipTest("nessuna sandbox di rete disponibile")
+        probe = subprocess.run(prefix + ["true"], capture_output=True)
+        if probe.returncode != 0:
+            self.skipTest("sandbox di rete non utilizzabile")
+        for content in (None, "assistant: {supervisor: coo}\n", "assistant: [broken\n\t:"):
+            cfgfile = os.path.join(self.tmp, "config", "company.yaml")
+            if os.path.exists(cfgfile):
+                os.remove(cfgfile)
+            if content is not None:
+                self.cfg(content)
+            self.assertEqual(self.run_hook(), self.run_hook(prefix=prefix))
+
+
+if __name__ == "__main__":
+    unittest.main()
