@@ -105,6 +105,25 @@ class TestFrontmatter(Base):
         self.corrupt_both("demo", fm(description=desc("x" * 1010, EN)))
         self.expect_fail("caratteri", "--frontmatter")
 
+    def test_language_heuristic_c3(self):
+        en_with_per = ("This skill is used per seat and per project for a test job with which the "
+                       "guardrail is checked to accept a complete description, written with care and "
+                       "long enough to pass the minimum threshold of characters required for the text.")
+        it_in_en = ("Questa skill serve per fare un lavoro di prova con il quale si controlla che il "
+                    "guardrail accetti una description completa, scritta con cura e lunga abbastanza "
+                    "da superare la soglia minima di caratteri richiesta per la parte inglese.")
+        for label, front in (("IT half in English", fm(description=desc(en_with_per, EN))),
+                             ("EN half in Italian", fm(description=desc(IT, it_in_en)))):
+            with self.subTest(label):
+                self.corrupt_both("demo", front)
+                self.expect_fail("demo", "--frontmatter")
+                self.assertIn("non sembra scritta", run(self.tmp, "--frontmatter").stderr)
+
+    def test_real_repo_passes_c3(self):
+        r = subprocess.run([sys.executable, SCRIPT, "--root", ROOT, "--frontmatter"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
     def test_ambito_cases_c4(self):
         for label, ambito in (("lista", "marketing"), ("assente", None), ("maiuscolo", "Vendite"),
                               ("vuoto", "")):

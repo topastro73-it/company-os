@@ -9,7 +9,7 @@ mappa `tools/core/RENAMES` e i vecchi nomi; `--skill` limita il controllo delle 
 
 Frontmatter (ogni `os/skills/<n>/SKILL.md`): solo `name`, `description`, `ambito`; `name` = cartella e
 regole di nome; `description` su una riga tra doppi apici, `IT: … EN: …`, ogni parte ≥ 150 caratteri
-con almeno una parola funzione della lingua, totale ≤ 1024, senza `"`, `\\`, `<`, `>`; `ambito` dalla
+con almeno 3 parole funzione della lingua e più di quelle dell'altra, totale ≤ 1024, senza `"`, `\\`, `<`, `>`; `ambito` dalla
 lista chiusa; `SKILL.en.md` presente con lo stesso frontmatter; nessun `SKILL.md` oltre il primo livello.
 Completezza: ogni riferimento a `references/`, `commands/`, `assets/` apre un file esistente e ogni
 file di quelle cartelle è citato da un altro file della skill (per percorso o per nome senza estensione).
@@ -32,8 +32,11 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 BAD_NAME_PARTS = ("claude", "anthropic")
 BAD_NAME_TOKENS = {"controllo", "ricerca", "contesto", "fatture"}
 MAX_DESC, MIN_PART = 1024, 150
-FUNC_IT = re.compile(r"\b(il|la|per|che|di|con)\b", re.I)
-FUNC_EN = re.compile(r"\b(the|and|for|to|with|of)\b", re.I)
+# parole funzione non ambigue (niente `per`, `a`, `in`, `e`: valgono in entrambe le lingue)
+FUNC_IT = re.compile(r"\b(il|lo|la|le|gli|un|una|che|di|del|della|dei|delle|nel|nella|con|non|sono|"
+                     r"come|quando|alla|al|da|si|più)\b", re.I)
+FUNC_EN = re.compile(r"\b(the|and|for|to|with|of|is|are|when|that|this|from|your|you|it|as|or|by)\b", re.I)
+MIN_FUNC = 3
 SUBDIRS = ("references", "commands", "assets")
 REF_RE = re.compile(r"^(?:\.{1,2}/)*((?:references|commands|assets)/\S+)$")
 RENAMES_REL = "tools/core/RENAMES"
@@ -95,10 +98,10 @@ def check_description(raw_fm, desc, errs, who):
         errs.append(f"{who}: description senza parte IT (deve cominciare con `IT: `)")
     if desc.startswith("IT: ") and desc.count(" EN: ") == 1:
         it, en = desc[4:].split(" EN: ")
-        for label, part, func in (("IT", it, FUNC_IT), ("EN", en, FUNC_EN)):
+        for label, part, func, other in (("IT", it, FUNC_IT, FUNC_EN), ("EN", en, FUNC_EN, FUNC_IT)):
             if len(part.strip()) < MIN_PART:
                 errs.append(f"{who}: parte {label} di {len(part.strip())} caratteri (minimo {MIN_PART})")
-            elif not func.search(part):
+            elif len(func.findall(part)) < MIN_FUNC or len(func.findall(part)) <= len(other.findall(part)):
                 errs.append(f"{who}: la parte {label} non sembra scritta in {label}")
 
 

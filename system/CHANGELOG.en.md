@@ -36,6 +36,8 @@ Semver. After merging a system change → `osctl publish` to distribute it to Dr
   (skill check and index); 5) regenerate the index with `python3 tools/core/skills-index.py`; the
   nightly pull regenerates it by itself; 6) systems outside the repo that call the base skill by the
   old name must be updated to the new one.
+- fix(audit): `skill-check.py` checks the language of each description part by counting unambiguous function words (at least 3 and more than the other language), no longer any single word.
+- fix(skills): `business-writing/references/stop-slop.md` is rewritten in Italian (it was in English).
 
 ## [0.12.0] — feat: six portfolio rules in the kernel
 

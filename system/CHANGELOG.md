@@ -36,6 +36,8 @@ Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distrib
   4) aggiorna la tua copia di `core-sync.yml` (controllo delle skill e indice); 5) rigenera l'indice
   con `python3 tools/core/skills-index.py`; il pull notturno lo rigenera da solo; 6) i sistemi esterni
   al repo che chiamano la skill di base con il vecchio nome vanno allineati al nuovo.
+- fix(audit): `skill-check.py` controlla la lingua di ogni parte della description contando le parole funzione non ambigue (almeno 3 e più di quelle dell'altra lingua), non più una parola qualsiasi.
+- fix(skills): `business-writing/references/stop-slop.md` è riscritto in italiano (prima era in inglese).
 
 ## [0.12.0] — feat: sei regole di portfolio nel kernel
 

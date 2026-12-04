@@ -1,69 +1,70 @@
 ---
 name: stop-slop
-description: Remove AI writing patterns from prose. Use when drafting, editing, or reviewing text to eliminate predictable AI tells.
+description: Toglie dalla prosa gli schemi tipici della scrittura generata da IA. Da usare quando si scrive, si rivede o si controlla un testo per eliminare i segni prevedibili.
 author: Hardik Pandya (https://hvpandya.com)
 applies-to:
   - company/marketing/blog-posts/         # include blog e newsletter
   - company/commerciale/sequences/
   - company/commerciale/email-templates/
-trigger: Writing prose, editing drafts, reviewing content for AI patterns
+trigger: Scrittura di prosa, revisione di bozze, controllo di contenuti per schemi da IA
 ---
 
 # Stop Slop
 
-Eliminate predictable AI writing patterns from prose.
+Elimina dalla prosa gli schemi prevedibili della scrittura generata da IA.
 
-## Core Rules
+## Regole di base
 
-1. **Cut filler phrases.** Remove throat-clearing openers, emphasis crutches, and all adverbs. See [phrases.md](phrases.md).
+1. **Taglia le frasi di riempimento.** Via le aperture che annunciano, gli appoggi enfatici e tutti gli avverbi in «-mente» che non servono. Vedi [phrases.md](phrases.md).
 
-2. **Break formulaic structures.** Avoid binary contrasts, negative listings, dramatic fragmentation, rhetorical setups, false agency. See [structures.md](structures.md).
+2. **Rompi le strutture a stampo.** Evita i contrasti binari, gli elenchi per negazione, la frammentazione drammatica, le domande retoriche d'apertura e i falsi soggetti. Vedi [structures.md](structures.md).
 
-3. **Use active voice.** Every sentence needs a human subject doing something. No passive constructions. No inanimate objects performing human actions ("the complaint becomes a fix").
+3. **Usa la forma attiva.** Ogni frase ha una persona che fa qualcosa. Niente passivi, niente «viene effettuata», «si procede a». Niente cose inanimate che compiono azioni umane («il reclamo diventa una correzione»).
 
-4. **Be specific.** No vague declaratives ("The reasons are structural"). Name the specific thing. No lazy extremes ("every," "always," "never") doing vague work.
+4. **Sii preciso.** Niente affermazioni vaghe («le ragioni sono strutturali»): nomina la cosa. Niente estremi pigri («ogni», «sempre», «mai») che fanno un lavoro vago.
 
-5. **Put the reader in the room.** No narrator-from-a-distance voice. "You" beats "People." Specifics beat abstractions.
+5. **Porta il lettore dentro la scena.** Niente voce narrante da lontano. «Tu» (o «voi») batte «le persone». I dettagli battono le astrazioni.
 
-6. **Vary rhythm.** Mix sentence lengths. Two items beat three. End paragraphs differently. No em dashes.
+6. **Varia il ritmo.** Alterna frasi lunghe e corte. Due elementi battono tre. Chiudi i paragrafi in modi diversi. Niente trattini lunghi.
 
-7. **Trust readers.** State facts directly. Skip softening, justification, hand-holding.
+7. **Fidati del lettore.** Dì i fatti in modo diretto. Salta le attenuazioni, le giustificazioni e il prendere per mano.
 
-8. **Cut quotables.** If it sounds like a pull-quote, rewrite it.
+8. **Taglia le frasi da citazione.** Se suona come una frase da mettere in evidenza, riscrivila.
 
-## Quick Checks
+## Controlli rapidi
 
-Before delivering prose:
+Prima di consegnare un testo:
 
-- Any adverbs? Kill them.
-- Any passive voice? Find the actor, make them the subject.
-- Inanimate thing doing a human verb ("the decision emerges")? Name the person.
-- Sentence starts with a Wh- word? Restructure it.
-- Any "here's what/this/that" throat-clearing? Cut to the point.
-- Any "not X, it's Y" contrasts? State Y directly.
-- Three consecutive sentences match length? Break one.
-- Paragraph ends with punchy one-liner? Vary it.
-- Em-dash anywhere? Remove it.
-- Vague declarative ("The implications are significant")? Name the specific implication.
-- Narrator-from-a-distance ("Nobody designed this")? Put the reader in the scene.
-- Meta-joiners ("The rest of this essay...")? Delete. Let the essay move.
+- Ci sono avverbi in «-mente»? Toglili.
+- Ci sono passivi? Trova chi agisce e fallo soggetto.
+- Una cosa inanimata fa un verbo da persona («la decisione emerge»)? Nomina la persona.
+- Una frase apre con «Ecco cosa», «Il punto è che», «La verità è che»? Vai al punto.
+- Ci sono contrasti «non X, ma Y»? Dì direttamente Y.
+- Tre frasi di fila hanno la stessa lunghezza? Spezzane una.
+- Il paragrafo finisce con una battuta a effetto? Cambia chiusura.
+- C'è un trattino lungo? Toglilo.
+- Affermazione vaga («le implicazioni sono significative»)? Nomina l'implicazione.
+- Voce narrante da lontano («nessuno l'ha progettato»)? Porta il lettore nella scena.
+- Frasi che parlano del testo stesso («nel resto di questo articolo»)? Cancellale e fai andare avanti il testo.
+- Gerundi a catena o subordinate impilate («…, essendo…, trattandosi di…»)? Spezza in frasi brevi.
+- Formule da burocrazia («si rende noto», «in ottemperanza a», «si evidenzia come»)? Scrivi come parleresti.
 
-## Scoring
+## Punteggio
 
-Rate 1-10 on each dimension:
+Dai un voto da 1 a 10 a ogni dimensione:
 
-| Dimension | Question |
-|-----------|----------|
-| Directness | Statements or announcements? |
-| Rhythm | Varied or metronomic? |
-| Trust | Respects reader intelligence? |
-| Authenticity | Sounds human? |
-| Density | Anything cuttable? |
+| Dimensione | Domanda |
+|------------|---------|
+| Direttezza | Dichiarazioni o annunci? |
+| Ritmo | Vario o a metronomo? |
+| Fiducia | Rispetta l'intelligenza del lettore? |
+| Autenticità | Suona umano? |
+| Densità | C'è qualcosa da tagliare? |
 
-Below 35/50: revise.
+Sotto 35/50: rivedi.
 
-## Companion references
+## Riferimenti collegati
 
-- [phrases.md](phrases.md) — exhaustive list of phrases to cut (throat-clearing, jargon, adverbs, meta-commentary, vague declaratives)
-- [structures.md](structures.md) — formulaic structures to avoid (binary contrasts, false agency, narrator-from-a-distance, passive voice, Wh- openers, rhythm patterns)
-- [examples.md](examples.md) — 5 before/after rewrites
+- [phrases.md](phrases.md) — elenco completo delle frasi da tagliare (aperture che annunciano, gergo, avverbi, commenti sul testo, affermazioni vaghe)
+- [structures.md](structures.md) — strutture a stampo da evitare (contrasti binari, falsi soggetti, voce narrante da lontano, passivo, aperture con domanda, schemi di ritmo)
+- [examples.md](examples.md) — 5 riscritture prima/dopo
