@@ -17,8 +17,12 @@
       "number": 2,
       "name": "Sei regole di portfolio nel kernel: supervisore a ogni messaggio senza eccezioni con skill ricerca-contesto, mondo-ruolo, voce caveman, RAG prima di rispondere, astro-code, riga di trasparenza con campo Skills",
       "slug": "02-sei-regole-di-portfolio-nel-kernel",
-      "status": "verified",
-      "milestone": 2
+      "status": "complete",
+      "milestone": 2,
+      "accepted_by": "claude (remote session)",
+      "accepted_kind": "agent",
+      "accepted_at": "2026-12-04T11:37:14.824Z",
+      "cited_evidence": "Andrea in the project thread, message cmsg_01J9kaA4JWKpnMibFoCJ7bEEQPaa1rL6ruQ68dv8gCdbdV: 'accetta la fase 2 e unisci la PR 4 e procedi con fase 3'"
     },
     {
       "number": 3,
