@@ -1,10 +1,16 @@
+---
+name: opportunity-management
+description: "IT: Gestisce le opportunità commerciali con il repository come fonte di verità: separa account e opportunità, applica stage e probabilità (dalla config dell'istanza, con default), calcola l'aging dal vivo con fasce di allarme, aggiorna blocker e prossimi passi e rigenera il board della pipeline. Usala per creare, spostare o chiudere una trattativa e per vedere cosa è fermo. EN: Manages sales opportunities with the repository as the source of truth: it separates accounts from opportunities, applies stages and probabilities (from the instance config, with defaults), computes aging live with alert bands, updates blockers and next steps and regenerates the pipeline board. Use it to create, move or close a deal and to see what is stalled."
+ambito: vendite
+---
+
 # Opportunity Management Skill
 
 Gestione del **cockpit commerciale**: modello dati account↔opportunità, pipeline stage, aging dei blocchi, board sinottico e drill-down sul singolo deal. È la **single source of truth della metodologia** commerciale: Sales, Chief of Staff e CEO Routine si rifanno a questa skill per leggere/scrivere lo stato delle trattative.
 
 Owner primario: **Sales**. Usata da: Sales, Chief of Staff, CEO Routine, CFO (per coverage/forecast).
 
-> Decisione di riferimento: **il repo è il source of truth della pipeline**. HubSpot resta CRM esterno opzionale; il campo `hubspot-id` mantiene il link ma non è la fonte.
+> Decisione di riferimento: **il repo è il source of truth della pipeline**. Un CRM esterno (es. HubSpot) resta opzionale; il campo `crm-id` mantiene il link ma non è la fonte.
 
 ---
 
@@ -28,7 +34,7 @@ Template: `company/commerciale/opportunities/TEMPLATE.md` · `20-Clienti/TEMPLAT
 
 ---
 
-## 2. Tassonomia stage (allineata HubSpot)
+## 2. Tassonomia stage (default, la config dell'istanza prevale)
 
 | Stage | `stage` | `probability` | Significato |
 |-------|---------|---------------|-------------|
@@ -39,6 +45,8 @@ Template: `company/commerciale/opportunities/TEMPLATE.md` · `20-Clienti/TEMPLAT
 | Contract Sent | `contract-sent` | 80 | Contratto inviato per firma |
 | Won | `won` | 100 | Chiuso vinto |
 | Lost / Dead | `lost` | 0 | Chiuso perso o morto |
+
+Gli stage e le probabilità qui sopra sono i default: se l'istanza ne dichiara altri nella sua config, valgono quelli (regola in `references/stages-from-config.md`).
 
 `probability` è **derivata dallo stage** (non si imposta a mano). Quando si sposta lo stage si ricalcolano sempre:
 ```

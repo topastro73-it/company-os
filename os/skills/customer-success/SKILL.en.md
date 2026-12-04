@@ -1,24 +1,32 @@
+---
+name: customer-success
+description: "IT: Monitora la salute dei partner e dei clienti dopo la vendita: calcola un Health Score da cinque indicatori pesati (utenti onboarded, utenti attivi, churn, engagement dei referenti, NPS), fa review trimestrali e QBR, analizza il churn, prepara piani di espansione e genera alert su rischio, inattività, rinnovi e trattative ferme. Usala per capire chi rischia di perdersi e dove crescere. EN: Monitors the health of partners and customers after the sale: it computes a Health Score from five weighted indicators (onboarded users, active users, churn, contact engagement, NPS), runs quarterly reviews and QBRs, analyses churn, prepares expansion plans and raises alerts on risk, inactivity, renewals and stalled deals. Use it to see who is at risk of leaving and where to grow."
+ambito: vendite
+---
+
 # Customer Success Skill
 
 Partner health monitoring, churn prevention, account expansion. Used by CEO, Sales, Chief of Staff.
 
 ## Health Score Model
 
+For the indicator vocabulary and the generic segments (strategic, standard, volume, onboarding, expiring) see `references/segments.en.md`.
+
 Each partner has a **Health Score** (0–100) calculated on 5 weighted indicators:
 
 | # | Indicator | Weight | Data source | How it's measured |
 |---|-----------|------|-----------|----------------|
-| 1 | **SMBs Onboarded** | 25% | Platform | No. of SMBs registered vs contractual target. Score: (actual / target) * 100, cap 100 |
-| 2 | **Active SMBs** (30d) | 25% | Platform | SMBs with at least 1 scan or login in the last 30 days. Score: (active / onboarded) * 100 |
-| 3 | **SMB Churn** (quarter) | 20% | Platform | % of SMBs lost in the quarter. Score: max(0, 100 - churn% * 10). Churn 0% = 100, Churn 10% = 0 |
-| 4 | **Seller Engagement** | 15% | CRM/Platform | No. of proposals generated + reports sent in the month. Score: 0 if no activity, 50 if sporadic, 100 if regular |
+| 1 | **Users Onboarded** | 25% | Platform | No. of users/end customers registered vs contractual target. Score: (actual / target) * 100, cap 100 |
+| 2 | **Active Users** (30d) | 25% | Platform | Users with at least 1 action or login in the last 30 days. Score: (active / onboarded) * 100 |
+| 3 | **User Churn** (quarter) | 20% | Platform | % of users/end customers lost in the quarter. Score: max(0, 100 - churn% * 10). Churn 0% = 100, Churn 10% = 0 |
+| 4 | **Contact Engagement** | 15% | CRM/Platform | No. of activities generated (proposals, reports, campaigns) in the month. Score: 0 if no activity, 50 if sporadic, 100 if regular |
 | 5 | **NPS / Satisfaction** | 15% | Survey / Feedback | Latest NPS score normalized 0–100. If unavailable: estimate from support tickets and sentiment |
 
 ### Health Score bands
 
 | Band | Score | Meaning | Action |
 |--------|-------|-------------|--------|
-| **Healthy** | 80–100 | Active partner, SMBs growing | Expansion play — upsell tier or services |
+| **Healthy** | 80–100 | Active partner, usage growing | Expansion play — upsell tier or services |
 | **Stable** | 60–79 | Working but not growing | Engagement boost — training, co-marketing |
 | **At Risk** | 40–59 | Signs of disengagement | Proactive intervention — call with Sales + PM |
 | **Critical** | 0–39 | Imminent churn | CEO escalation — rescue plan within 7 days |
@@ -26,7 +34,7 @@ Each partner has a **Health Score** (0–100) calculated on 5 weighted indicator
 ### Formula
 
 ```
-Health Score = (PMI_Onboarded * 0.25) + (PMI_Attive * 0.25) + (Churn_Score * 0.20) + (Engagement * 0.15) + (NPS * 0.15)
+Health Score = (Users_Onboarded * 0.25) + (Users_Active * 0.25) + (Churn_Score * 0.20) + (Engagement * 0.15) + (NPS * 0.15)
 ```
 
 ---
@@ -62,17 +70,17 @@ Health Score = (PMI_Onboarded * 0.25) + (PMI_Attive * 0.25) + (Churn_Score * 0.2
 
 | Indicator | Score | Detail |
 |-----------|-------|-----------|
-| SMBs Onboarded | 85 | 34/40 target |
-| Active SMBs | 70 | 24/34 active 30d |
-| SMB Churn | 90 | 1% quarter |
-| Seller Engagement | 60 | 8 proposals/month (sporadic) |
+| Users Onboarded | 85 | 34/40 target |
+| Active Users | 70 | 24/34 active 30d |
+| User Churn | 90 | 1% quarter |
+| Contact Engagement | 60 | 8 activities/month (sporadic) |
 | NPS | 75 | Latest NPS: 45 |
 
 **Health Score: 77/100 — Stable**
 Trend: ↓ from 82 (last check)
 
 ### Recommendations
-1. Seller engagement declining → schedule a training session
+1. Contact engagement declining → schedule a training session
 2. ...
 ```
 
@@ -162,8 +170,8 @@ File `20-Clienti/{slug}/report/expansion-{partner}-{YYYY-MM-DD}.md`
 3. Generate alerts for:
    - Score < 40 → **CRITICAL**
    - Score drop > 15 points in 30 days → **WARNING**
-   - Active SMBs < 30% of onboarded → **LOW ENGAGEMENT**
-   - No seller activity in 30+ days → **DORMANT**
+   - Active users < 30% of onboarded → **LOW ENGAGEMENT**
+   - No contact activity in 30+ days → **DORMANT**
    - Contract expiring within 60 days → **RENEWAL**
 4. **Deal aging** — scan `company/commerciale/opportunities/*.md` (skill `os/skills/opportunity-management/SKILL.md`, section 3) and generate alerts for:
    - `last-activity` > 21d, or open blocker `severity: high`, or next-step overdue > 14d → **STALLED 🔴**

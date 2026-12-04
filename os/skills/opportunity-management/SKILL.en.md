@@ -1,10 +1,16 @@
+---
+name: opportunity-management
+description: "IT: Gestisce le opportunità commerciali con il repository come fonte di verità: separa account e opportunità, applica stage e probabilità (dalla config dell'istanza, con default), calcola l'aging dal vivo con fasce di allarme, aggiorna blocker e prossimi passi e rigenera il board della pipeline. Usala per creare, spostare o chiudere una trattativa e per vedere cosa è fermo. EN: Manages sales opportunities with the repository as the source of truth: it separates accounts from opportunities, applies stages and probabilities (from the instance config, with defaults), computes aging live with alert bands, updates blockers and next steps and regenerates the pipeline board. Use it to create, move or close a deal and to see what is stalled."
+ambito: vendite
+---
+
 # Opportunity Management Skill
 
 Management of the **commercial cockpit**: account↔opportunity data model, pipeline stages, blocker aging, synoptic board and drill-down on individual deals. It is the **single source of truth for the commercial methodology**: Sales, Chief of Staff and CEO Routine rely on this skill to read/write the state of deals.
 
 Primary owner: **Sales**. Used by: Sales, Chief of Staff, CEO Routine, CFO (for coverage/forecast).
 
-> Reference decision: **the repo is the source of truth for the pipeline**. HubSpot remains an optional external CRM; the `hubspot-id` field keeps the link but is not the source.
+> Reference decision: **the repo is the source of truth for the pipeline**. An external CRM (e.g. HubSpot) remains optional; the `crm-id` field keeps the link but is not the source.
 
 ---
 
@@ -28,7 +34,7 @@ Templates: `company/commerciale/opportunities/TEMPLATE.md` · `20-Clienti/TEMPLA
 
 ---
 
-## 2. Stage taxonomy (aligned with HubSpot)
+## 2. Stage taxonomy (defaults, the instance config prevails)
 
 | Stage | `stage` | `probability` | Meaning |
 |-------|---------|---------------|---------|
@@ -39,6 +45,8 @@ Templates: `company/commerciale/opportunities/TEMPLATE.md` · `20-Clienti/TEMPLA
 | Contract Sent | `contract-sent` | 80 | Contract sent for signature |
 | Won | `won` | 100 | Closed won |
 | Lost / Dead | `lost` | 0 | Closed lost or dead |
+
+The stages and probabilities above are defaults: if the instance declares others in its config, those apply (rule in `references/stages-from-config.en.md`).
 
 `probability` is **derived from the stage** (never set manually). When the stage moves, always recalculate:
 ```
