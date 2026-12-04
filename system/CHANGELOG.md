@@ -4,6 +4,32 @@ Ogni modifica ai file di sistema (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tool
 una entry qui nello stesso commit. Categorie: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distribuirla su Drive.
 
+## [0.12.0] — feat: sei regole di portfolio nel kernel
+
+- feat(kernel): `os/kernel/core.md` (e `core.en.md`) ha la nuova sezione "Comportamento
+  dell'assistente": supervisore a ogni messaggio (`assistant.supervisor`, default `ceo`) senza
+  eccezioni, l'eccezione "le domande pure hanno risposta diretta" non esiste più; almeno una skill
+  attiva (`ricerca-contesto` di base); ricerca nel contesto prima di rispondere; voce `normal` o
+  `compact` (`assistant.voice`); modelli per compito (`assistant.models`); dichiarazione di ruolo
+  `: mondo-ruolo <slug>` con `assistant.role_marker`; astro-code quando è installato; riga di
+  trasparenza `Model · Agents · Skills · Context · RAG · Style` più `assistant.transparency.extra_fields`.
+  Le regole 1–11 restano con la loro numerazione.
+- feat(hooks): `tools/hooks/supervisor.sh` ricorda a ogni messaggio supervisore, skill e riga finale
+  leggendo `config/company.yaml`; senza config usa i default, esce sempre 0, non blocca e non usa la
+  rete. `tools/hooks/link-hook.py` lo registra come `UserPromptSubmit` in `.claude/settings.json`
+  senza duplicarlo né toccare il resto.
+- feat(skills): nuova skill di base `ricerca-contesto` (RAG del repo, poi `assistant.context_sources`
+  in sola lettura, citazione dei file, dichiarazione nella riga finale).
+- feat(config): `config/company.example.yaml` documenta la sezione `assistant:`.
+- feat(admin): `/admin setup` collega il gancio (nuova Fase 4b) e lo verifica in Fase 5.
+- feat(core): `tools/hooks/` è una radice del core: il pull distribuisce il gancio e l'helper,
+  `--check` li verifica e il bit di esecuzione del gancio viene ripristinato.
+- Migrazione per le istanze: 1) aggiorna prima `tools/core/sync.py` (un `sync.py` vecchio rifiuta le
+  voci sotto `tools/hooks/`; il workflow notturno usa già quello scaricato); 2) tira il core;
+  3) lancia `python3 tools/hooks/link-hook.py`; 4) aggiungi la sezione `assistant:` a
+  `config/company.yaml` (per esempio `voice: compact` per chi vuole la voce compatta); 5) togli dal
+  `CLAUDE.md` d'istanza le regole ora nel kernel e l'eccezione delle domande pure.
+
 ## [0.11.0] — feat: distribuzione del core da company-os
 
 - feat(core): company-os è l'unico master del core: agenti, skill, protocolli, regole comuni del kernel

@@ -1,6 +1,6 @@
 # MANIFEST del core comune di company-os. Generato da tools/core/sync.py: non editare a mano.
 # Un solo MANIFEST, una sola versione (system/CHANGELOG.md). Vedi ADR-004 e ADR-008.
-# version 0.11.0
+# version 0.12.0
 30a84336a487eb4d686a6b45a496e7cc2d84780420fcaec2b52da31a26eadb32  os/agents/admin/AGENT.en.md
 1af9939d898271a105f7fe651afcf5cb83e1e0f13591a6d2a07f813613e9b5f2  os/agents/admin/AGENT.md
 d71649056df85e7e864d1aca668bdf78c3cc8fba823d296ea571fb176afb316b  os/agents/admin/commands/acl-audit.en.md
