@@ -74,3 +74,22 @@ llm:
   models_path: ""              # es. ~/.ollama/models oppure /path/to/external-disk/ollama-models
   embedding_model: ""          # default bge-m3 (multilingue, ~1,2 GB) · solo inglese: nomic-embed-text (~274 MB)
   local_uses: []               # local: [all] · hybrid: [restricted, embeddings]
+
+# Comportamento dell'assistente — le parti variabili delle regole del kernel
+# (os/kernel/core.md, sezione "Comportamento dell'assistente"). Questa sezione è facoltativa:
+# se manca, o manca una chiave, valgono i valori scritti qui sotto.
+assistant:
+  supervisor: ceo              # slug dell'agente che prende ogni messaggio (default: ceo)
+  voice: normal                # normal | compact — compact: risposta prima, frasi brevi, fatti tecnici intatti, solo in chat
+  role_marker: false           # true: chi assume un ruolo esegue `: mondo-ruolo <slug>` come primo comando
+  # Modello dei subagenti per tipo di compito; la sessione principale la sceglie la persona.
+  models:
+    lookup: "<modello-leggero>"       # ricerche, letture, raccolta di dati, controlli meccanici
+    routine: "<modello-intermedio>"   # lavoro di routine: bozze, smistamento, modifiche semplici
+    critical: "<modello-avanzato>"    # decisioni, codice complesso, verifiche, dati 🔴
+  # Fonti esterne per la skill ricerca-contesto, interrogate in sola lettura dopo il RAG del repo.
+  # Esempio (segnaposto): context_sources: ["<nome-fonte>: <come interrogarla>"]
+  context_sources: []          # vuoto = nessuna fonte esterna
+  # Riga finale di trasparenza: i campi fissi li decide il kernel, qui solo gli extra.
+  transparency:
+    extra_fields: []           # campi opzionali in coda alla riga finale, es. [Vault, Learnings]
