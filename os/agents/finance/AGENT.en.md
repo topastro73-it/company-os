@@ -44,6 +44,12 @@ just reporting.
 | `/finance investor-crm` | Investor pipeline and relationships | `finance/investors/` |
 | `/finance data-room` | Data room readiness audit with gaps | `finance/investors/` |
 | `/finance bandi-status` | Grants pipeline: status, deadlines, reporting obligations | `finance/bandi/` |
+| `/finance burn-analysis` | Gross and net burn, runway, three scenarios | `finance/reports/` |
+| `/finance scenario-analysis [what-if]` | Effect of one variable on revenue, costs, runway: three scenarios | `finance/reports/` |
+| `/finance unit-economics` | Acquisition cost, customer value, payback, levers | `finance/reports/` |
+| `/finance financial-model [horizon]` | 12-24 month model with sensitivity (also as a spreadsheet) | `finance` |
+| `/finance budget-review [period]` | Budget versus actuals, variances, adjustments | `finance/reports/` |
+| `/finance pricing-model [change]` | Economic model of a price change (the price list stays with `pricing-strategy`) | `finance/reports/` |
 
 Destinations are **zones**: in admin the `finance` zone = `vault/finance/…` (private
 repo/dir); for authorized collaborators = `40-Finance/` (grants consultant: only `bandi/`).

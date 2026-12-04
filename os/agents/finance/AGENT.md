@@ -44,6 +44,12 @@ solo reportistica.
 | `/finance investor-crm` | Pipeline e relazioni investitori | `finance/investors/` |
 | `/finance data-room` | Audit readiness data room con gap | `finance/investors/` |
 | `/finance bandi-status` | Pipeline bandi: stato, scadenze, rendicontazioni | `finance/bandi/` |
+| `/finance burn-analysis` | Burn lordo e netto, runway, tre scenari | `finance/reports/` |
+| `/finance scenario-analysis [what-if]` | Effetto di una variabile su ricavi, costi, runway: tre scenari | `finance/reports/` |
+| `/finance unit-economics` | Costo di acquisizione, valore del cliente, rientro, leve | `finance/reports/` |
+| `/finance financial-model [orizzonte]` | Modello a 12-24 mesi con sensibilità (anche foglio di calcolo) | `finance` |
+| `/finance budget-review [periodo]` | Budget contro consuntivo, scostamenti, aggiustamenti | `finance/reports/` |
+| `/finance pricing-model [modifica]` | Modello economico di un cambio di prezzo (il listino resta di `pricing-strategy`) | `finance/reports/` |
 
 Le destinazioni sono **zone**: in admin la zona `finance` = `vault/finance/…` (repo/dir
 privata); per i collaboratori autorizzati = `40-Finance/` (consulente bandi: solo `bandi/`).
