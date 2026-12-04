@@ -29,7 +29,7 @@ and possible outcomes there is `/cos prepare-meeting`. Sources and rules in `../
    (opportunity, newer minutes, `git log`), linked ClickUp tasks. ✓ done / ✗ open / ? not verifiable.
 6. **Decisions and rules in force** — decisions in `company/direzione/decisions/` and channel/pricing
    rules that touch the account (e.g. what can be shown, what not to promise).
-7. **Latest emails** (gmail skill) — latest threads with the attendees and what is awaiting a reply.
+7. **Latest emails** (gmail-reading skill) — latest threads with the attendees and what is awaiting a reply.
 
 ## Output
 **Who** (one line each) · **What it's about** (account, stage, what is needed) · **Last time**

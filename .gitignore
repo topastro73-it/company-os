@@ -38,3 +38,6 @@ __pycache__/
 
 # astro-code: harness-created agent worktrees — never commit these
 .claude/worktrees/
+
+# Claude Code: link delle skill creati da tools/hooks/link-skills.py (dell'istanza)
+.claude/skills/

@@ -22,6 +22,16 @@
       "file": "tools/hooks/supervisor.sh"
     },
     {
+      "id": "2026-12-04-link-skills-links-a-skill-whose-name",
+      "title": "link-skills links a skill whose name differs from its folder with only a warning",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-04T13:29:49.082Z",
+      "why": "A local skill folder foo with name bar is linked with exit 0; Claude Code may not load it; only --check exits 1",
+      "phase": "3",
+      "file": "tools/hooks/link-skills.py"
+    },
+    {
       "id": "2026-12-04-public-git-history-still-contains-a",
       "title": "public git history still contains a private instance name",
       "status": "open",
@@ -40,6 +50,16 @@
       "why": "After chmod -x and pull the hook stays 644 and --check exits 0; CHANGELOG 0.12.0 claims the exec bit is restored",
       "phase": "2",
       "file": "tools/core/sync.py"
+    },
+    {
+      "id": "2026-12-04-skills-en-md-links-skill-md-instead-of",
+      "title": "SKILLS.en.md links SKILL.md instead of SKILL.en.md",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-04T13:29:48.972Z",
+      "why": "The English index points each skill to its Italian file, so an English instance opens the Italian version",
+      "phase": "3",
+      "file": "tools/core/skills-index.py"
     }
   ]
 }

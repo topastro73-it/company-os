@@ -1,3 +1,9 @@
+---
+name: business-analysis
+description: "IT: Guida l'analisi di business prima di scrivere una specifica: capisce il dominio con domande interattive, mappa i processi, costruisce il modello dati, raccoglie i requisiti con tecnica MoSCoW e scenari «E se...», confronta lo stato attuale con quello desiderato e produce una specifica funzionale. Usala quando una feature o un processo non è ancora chiaro e prima di passare a un PRD. EN: Guides business analysis before a spec is written: it understands the domain through interactive questions, maps processes, builds the data model, gathers requirements with MoSCoW and «What if...» scenarios, compares the current state with the desired one and produces a functional specification. Use it when a feature or process is not yet clear and before moving on to a PRD."
+ambito: prodotto-dati
+---
+
 # Business Analysis & Functional Analysis Skill
 
 Skill for the PM that turns them into a Business Analyst.
@@ -98,8 +104,8 @@ They do not ask all questions at once — they proceed in layers:
 - Are there validation rules? (e.g. "field X is required if Y")
 - Are there calculations? (e.g. "price = base × quantity × discount")
 - Are there states and transitions? (e.g. "from draft to approved to active")
-- Are there limits? (e.g. "max 100 SMBs per salesperson")
-- Are there exceptions to the rules? (e.g. "except for Tier 1 partners")
+- Are there limits? (e.g. "max 100 records per user")
+- Are there exceptions to the rules? (e.g. "except for Tier 1 customers")
 
 **Process — Phase 3: PAIN POINTS & GAPS**
 
@@ -231,7 +237,7 @@ Maps the data model of an entity or domain.
 | id | UUID | Yes | auto-generated | System | PK |
 | name | Text | Yes | max 100 char | User | |
 | status | Enum | Yes | draft/active/suspended | System | Default: draft |
-| partner_id | FK → Partner | Yes | | Relationship | |
+| parent_id | FK → ParentEntity | Yes | | Relationship | |
 | created_at | DateTime | Yes | | System | |
 | score | Integer | No | 0-100 | Calculated | Average of checks |
 
@@ -239,16 +245,16 @@ Maps the data model of an entity or domain.
 
 | Relationship | Type | With | Notes |
 |-----------|------|-----|------|
-| Belongs to | N:1 | Partner | Each SMB has only one partner |
-| Has many | 1:N | Assessment | Assessment history |
+| Belongs to | N:1 | ParentEntity | Each record has only one parent |
+| Has many | 1:N | SubEntity | Sub-entity history |
 
 ## Diagram
 
 ```mermaid
 erDiagram
-    PARTNER ||--o{ PMI : "manages"
-    PMI ||--o{ ASSESSMENT : "has"
-    PMI {
+    PARENT ||--o{ CHILD : "manages"
+    CHILD ||--o{ SUBENTITY : "has"
+    CHILD {
         uuid id PK
         string name
         enum status
@@ -259,10 +265,12 @@ erDiagram
 ## Business rules
 - Status can move from draft → active only if [condition]
 - The score is recalculated when [event]
-- An SMB cannot be deleted if it has active assessments
+- A record cannot be deleted if it has active associated items
 ```
 
 **Output**: `company/prodotto/analysis/data-model-{slug}.md`
+
+Worked examples (data model, business rules, «What if...» scenarios): `references/examples.en.md`.
 
 ### `/product requirements-elicitation [topic]`
 Structured requirements elicitation session.
@@ -285,8 +293,8 @@ The PM conducts an interview using different techniques depending on the context
 **Technique 3: "What if..." scenarios**
 - "What if the user enters wrong data?"
 - "What if the system is offline?"
-- "What if there are 1000 SMBs instead of 10?"
-- "What if the partner wants to customize X?"
+- "What if there are 1000 records instead of 10?"
+- "What if the customer wants to customize X?"
 - "What if the user does not complete the process?"
 
 **Technique 4: MoSCoW**

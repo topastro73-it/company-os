@@ -1,3 +1,9 @@
+---
+name: agent-creator
+description: "IT: Guida con un'intervista, una domanda alla volta, la creazione di un nuovo agente nel sistema: ruolo, responsabilità, guardrail, comandi e skill da usare, poi mostra un riepilogo, aspetta la conferma e genera tutti i file necessari. Non richiede conoscenze tecniche. Usala quando qualcuno dice di voler creare un agente, un nuovo ruolo o un assistente per un compito specifico. EN: Guides the creation of a new agent in the system through an interview, one question at a time: role, responsibilities, guardrails, commands and skills to use, then shows a summary, waits for confirmation and generates all the required files. It needs no technical knowledge. Use it when someone says they want to create an agent, a new role or an assistant for a specific task."
+ambito: sistema
+---
+
 # Skill: Agent Creator
 
 ## Identity

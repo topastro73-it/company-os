@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Collega il gancio supervisore in .claude/settings.json dell'istanza.
+"""Collega i ganci del core in .claude/settings.json dell'istanza.
 
 Uso: python3 tools/hooks/link-hook.py [--root <cartella>]
 
-Crea o fonde `.claude/settings.json` con il gancio UserPromptSubmit del core.
-Idempotente: il gancio già presente (riconosciuto dal comando) non viene duplicato;
-ogni altra chiave e ogni altro gancio restano. Solo stdlib.
+Crea o fonde `.claude/settings.json` con due ganci del core: `UserPromptSubmit` (promemoria del
+supervisore, `tools/hooks/supervisor.sh`) e `SessionStart` (`tools/hooks/link-skills.py`, che collega le
+skill in `.claude/skills/`). Idempotente: un gancio già presente (riconosciuto dal comando) non viene
+duplicato; ogni altra chiave e ogni altro gancio restano. Solo stdlib.
 """
 import argparse
 import json
@@ -14,12 +15,15 @@ import sys
 import tempfile
 
 COMMAND = '"$CLAUDE_PROJECT_DIR"/tools/hooks/supervisor.sh'
+SESSION_COMMAND = ('python3 "$CLAUDE_PROJECT_DIR"/tools/hooks/link-skills.py '
+                   '--root "$CLAUDE_PROJECT_DIR" --quiet')
+HOOKS = (("UserPromptSubmit", COMMAND), ("SessionStart", SESSION_COMMAND))
 
 
-def has_hook(entries):
+def has_hook(entries, command=COMMAND):
     for entry in entries:
         for h in (entry.get("hooks") or []) if isinstance(entry, dict) else []:
-            if isinstance(h, dict) and h.get("command") == COMMAND:
+            if isinstance(h, dict) and h.get("command") == command:
                 return True
     return False
 
@@ -38,14 +42,21 @@ def link(root):
             print(f"✗ {path} non è un oggetto JSON: niente scritto", file=sys.stderr)
             return 1
     hooks = data.setdefault("hooks", {})
-    entries = hooks.setdefault("UserPromptSubmit", []) if isinstance(hooks, dict) else None
-    if not isinstance(entries, list):
+    if not isinstance(hooks, dict):
         print(f"✗ {path}: la sezione hooks ha una forma inattesa: niente scritto", file=sys.stderr)
         return 1
-    if has_hook(entries):
-        print("✓ gancio già collegato, niente da fare")
+    added = []
+    for event, command in HOOKS:
+        entries = hooks.setdefault(event, [])
+        if not isinstance(entries, list):
+            print(f"✗ {path}: la sezione hooks ha una forma inattesa: niente scritto", file=sys.stderr)
+            return 1
+        if not has_hook(entries, command):
+            entries.append({"hooks": [{"type": "command", "command": command}]})
+            added.append(event)
+    if not added:
+        print("✓ ganci già collegati, niente da fare")
         return 0
-    entries.append({"hooks": [{"type": "command", "command": COMMAND}]})
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
     try:
@@ -57,7 +68,7 @@ def link(root):
         if os.path.exists(tmp):
             os.unlink(tmp)
         raise
-    print(f"✓ gancio collegato in {os.path.relpath(path, root)}")
+    print(f"✓ ganci collegati ({', '.join(added)}) in {os.path.relpath(path, root)}")
     return 0
 
 

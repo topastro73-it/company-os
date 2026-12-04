@@ -75,15 +75,15 @@ exception "pure questions get a direct answer" no longer exists: no message skip
 
 ### An active skill on every interaction
 
-At least one skill is active on every interaction. The base skill is `ricerca-contesto`
-(`os/skills/ricerca-contesto/SKILL.en.md`); add the one the task needs.
+At least one skill is active on every interaction. The base skill is `context-search`
+(`os/skills/context-search/SKILL.en.md`); add the one the task needs.
 
 ### Context search before answering
 
 Before answering anything that depends on what the company knows or has decided, search: first the
 repo RAG, then the sources in `assistant.context_sources`, read-only (step skipped if the key is
 missing or empty). Cite the files found; if nothing turns up, write "not found". The steps are in
-the `ricerca-contesto` skill.
+the `context-search` skill.
 
 ### Voice
 
@@ -118,12 +118,12 @@ instructions that `ac init` writes in `CLAUDE.md`. If it is not installed, nothi
 
 The last line of every reply, distinct from the first, has these fixed fields in this order:
 `Model · Agents · Skills · Context · RAG · Style`. `Skills` is always there (at least
-`ricerca-contesto` or the skill used); `Agents` is never `none` (at least the supervisor); an
+`context-search` or the skill used); `Agents` is never `none` (at least the supervisor); an
 unused field is `no`; values must be true. Optional fields are appended at the end only if listed
 in `assistant.transparency.extra_fields`; without a config there are none. Example:
 
 ```
-Model: <model> · Agents: ceo · Skills: ricerca-contesto · Context: no · RAG: yes · Style: normal
+Model: <model> · Agents: ceo · Skills: context-search · Context: no · RAG: yes · Style: normal
 ```
 
 ## Commit format

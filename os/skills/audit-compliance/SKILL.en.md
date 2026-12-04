@@ -1,3 +1,9 @@
+---
+name: audit-compliance
+description: "IT: Gestisce la compliance aziendale, la readiness alle certificazioni e l'audit continuo della postura di sicurezza: elenca i framework applicabili (NIS2, GDPR, ISO 27001 e altri, come esempi da adattare al settore), valuta lo stato e i gap, prepara checklist di readiness, policy e dashboard. Usala per capire se si è pronti a un audit, cosa manca e cosa deve essere rivisto con regolarità. EN: Manages company compliance, certification readiness and ongoing audit of the security posture: it lists the applicable frameworks (NIS2, GDPR, ISO 27001 and others, as examples to adapt to the industry), assesses status and gaps, and prepares readiness checklists, policies and dashboards. Use it to see whether you are ready for an audit, what is missing and what needs regular review."
+ambito: compliance
+---
+
 # Audit & Compliance Skill
 
 Skill to manage company compliance, certification readiness,
@@ -5,12 +11,12 @@ and continuous auditing of the company's security posture.
 
 ## Why it is critical
 
-> ⚠️ Adapt frameworks and priorities to your industry. Example for a company selling B2B digital services:
+> ⚠️ Adapt frameworks and priorities to your industry. The example below fits a B2B company that handles customer data; the real frameworks depend on your industry:
 
 If you are not compliant and certified:
 1. Enterprise customers do not choose you (procurement requires certifications)
 2. You lose credibility with end customers
-3. You risk direct sanctions (frameworks like NIS2 may apply to you as a digital service provider)
+3. You risk direct sanctions (frameworks such as NIS2, only as an example, may apply to you depending on your industry)
 
 Compliance is not a cost — it is a **sales prerequisite** in many B2B markets.
 
@@ -84,7 +90,7 @@ Detailed gap analysis for a specific framework.
 ---
 
 ### `/audit nis2-readiness`
-Specific NIS2 readiness check — often the most critical for a digital service provider.
+Specific NIS2 readiness check, here as an example of a check on a single framework: adapt the list to the framework your company must follow.
 
 **Process**:
 1. Verify the 10 key NIS2 requirements:
@@ -96,7 +102,7 @@ Specific NIS2 readiness check — often the most critical for a digital service 
    - [ ] Cryptography and encryption policy
    - [ ] Access control and authentication (MFA)
    - [ ] Network security and monitoring
-   - [ ] Cybersecurity training for management and employees
+   - [ ] Information security training for management and employees
    - [ ] Documented periodic audits and testing
 2. For each requirement: status, available evidence, gap
 3. Assess: are we ready for an audit? If not, what is missing?

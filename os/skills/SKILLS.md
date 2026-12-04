@@ -1,53 +1,61 @@
-# Skills — Index
+# Indice delle skill
 
-Skill curate, riscritte per la struttura a zone di CompanyOS
-(`company/{zona}`, `vault/`, `20-Clienti/{slug}`; config integrazioni in `config/integrations.yaml`).
-Due categorie:
+<!-- Generato da `python3 tools/core/skills-index.py`: non editare a mano. -->
 
-- **Skill operative**: comandi eseguibili e/o integrazione con sistemi esterni
-- **Skill di contesto**: framework e guide lette come background per informare le decisioni
+Generato dal frontmatter di ogni skill. Si rigenera con `python3 tools/core/skills-index.py`; le skill locali (`os/local/skills/`) sono marcate (locale).
 
-Agenti di riferimento: vedi `ARCHITECTURE.md` §6 (`ceo`, `cos`, `sales`, `delivery`, `product`, `cto`, `finance`, `compliance`, `marketing`, `admin`).
+## scrittura
 
-## Skill operative
+- **business-writing** — `os/skills/business-writing/SKILL.md` — Definisce lo stile di scrittura per tutti i contenuti aziendali: tono di voce chiaro, diretto e umano, regole di formattazione e il sistema stop-slop per togliere dai testi i tic da scrittura automatica, con frasi da tagliare, strutture da evitare ed esempi prima e dopo in italiano e in inglese. Usala quando scrivi o riscrivi un'email, un post, una proposta o qualsiasi testo da pubblicare.
+- **communication-principles** — `os/skills/communication-principles/SKILL.md` — Dà i principi per la comunicazione interna ed esterna dell'azienda: brevità con riassunto in cima, contesto esplicito, chiusura con prossimi passi chiari, formato giusto tra memo, aggiornamento e proposta, empatia verso il destinatario, invito all'azione e personalizzazione. Include la struttura degli aggiornamenti per team, investitori e consiglio. Usala quando prepari un messaggio, un memo o un aggiornamento per le parti interessate.
+- **content-library** — `os/skills/content-library/SKILL.md` — Tiene il catalogo centrale dei contenuti prodotti dall'azienda, per trovarli, riusarli e mantenerli aggiornati: mappa dei tipi di contenuto con il percorso di ogni zona, indice generato, ricerca per parola chiave, tipo o cliente, audit di lacune e freschezza e adattamento di un contenuto esistente a un nuovo contesto. Usala quando cerchi un contenuto, devi riusarlo o vuoi sapere cosa è scaduto.
+- **naming-strategist** — `os/skills/naming-strategist/SKILL.md` — Guida un percorso strutturato di naming, dal brief alla long-list fino alla short-list con punteggio, per aziende, brand, holding, prodotti, funzioni, moduli, newsletter, podcast, eventi, domini e slug. Include le dieci strategie di naming, otto criteri di valutazione e i controlli pratici prima di fissare il nome, con output bilingue IT/EN. Usala quando serve un nome o un rebrand, non quando il nome è già deciso.
+- **presentations-and-reports** — `os/skills/presentations-and-reports/SKILL.md` — Fornisce il framework per creare presentazioni e report: pitch deck per investitori, deck di demo prodotto, proposte commerciali e altri tipi, con struttura slide, responsabili e il tema di brand pronto in brand/ per pptxgenjs, più il modello di report HTML in report/ con i suoi asset. Usala quando serve un deck o un report con l'identità visuale dell'azienda e non lo stile di default.
 
-| Skill | Path | Usata da | Una riga |
-|-------|------|----------|----------|
-| **Opportunity Management** | `os/skills/opportunity-management/SKILL.md` | Sales (owner), CoS, CEO, Finance | Modello account↔opportunità, stage HubSpot-aligned, aging, board `PIPELINE.md`, drill-down deal |
-| **Partner Onboarding** | `os/skills/partner-onboarding/SKILL.md` | Delivery (owner), Sales, Product | Onboarding partner 90 giorni: fasi, milestone, scheda cliente in `20-Clienti/{slug}/` |
-| **Customer Success** | `os/skills/customer-success/SKILL.md` | Delivery (owner), Sales, CEO, CoS | Health score, churn prevention, QBR ed expansion plan per cliente |
-| **Outbound & ABM** | `os/skills/outbound-abm/SKILL.md` | Sales (owner), Marketing, CEO | Campagne outbound account-based: targeting, sequenze, touchpoint value-first |
-| **Business Analysis** | `os/skills/business-analysis/SKILL.md` | Product (owner), CEO, CoS | Analisi funzionale interattiva: AS-IS/TO-BE, process map, data model, gap analysis, functional spec |
-| **QA & Testing** | `os/skills/qa-testing/SKILL.md` | CTO (owner), Product | Test plan, test case, test report, smoke/security test in `company/prodotto/testing/` |
-| **ClickUp** | `os/skills/clickup/SKILL.md` | Product, CTO, CoS | Sync spec/roadmap/azioni con ClickUp — sempre PREPARE → APPROVE → EXECUTE via `clickup-pending/` |
-| **Ricerca nel contesto** | `os/skills/ricerca-contesto/SKILL.md` | Tutti gli agenti (skill di base) | Cerca nel RAG del repo e nelle fonti esterne in sola lettura prima di rispondere, cita i file, dichiara `RAG` nella riga finale |
-| **Operating Rhythm** | `os/skills/operating-rhythm/SKILL.md` | CoS (owner), CEO, Sales, Delivery, Product | Vista della persona sul repo: la mia giornata, prep call, minuta e recap, coda approvazioni, stato account, radar del team |
-| **Gmail** | `os/skills/gmail/SKILL.md` | Tutti gli agenti | Email come contesto (scan, ricerca thread) — mai dati sensibili fuori zona |
-| **Fatture in Cloud** | `os/skills/fatture-in-cloud/SKILL.md` | Finance (owner), CEO, CoS | Sync fatture emesse, aging crediti, cashflow → `vault/finance/` |
-| **Qonto** | `os/skills/qonto/SKILL.md` | Finance (owner), CEO, CoS | Saldi, transazioni e riconciliazione bancaria → `vault/finance/` |
-| **Stripe** | `os/skills/stripe/SKILL.md` | Finance (owner), CEO, Sales | Pagamenti, subscription, payout; cross-ref clienti Stripe ↔ `20-Clienti/` |
-| **ERP** | `os/skills/erp/SKILL.md` | Finance (owner), CEO, CoS | Pipe dati live ERP (fatturazione, cashflow, KPI) via MCP/REST |
-| **Financial Import** | `os/skills/financial-import/SKILL.md` | Finance (owner), CEO, CoS | Metodologia parsing export JSON statico: formule MRR/burn/runway e regole specifiche dell'azienda |
-| **Admin & Controllo** | `os/skills/admin-controllo/SKILL.md` | Finance (owner), CEO | Controllo di gestione startup italiana: cashflow, costi ricorrenti, adempimenti, incentivi |
-| **Audit & Compliance** | `os/skills/audit-compliance/SKILL.md` | Compliance (owner), CTO, CEO, Sales | NIS2, GDPR, ISO27001: status, gap analysis, policy review, vendor assessment |
-| **Investor Relations** | `os/skills/investor-relations/SKILL.md` | Finance (owner), CEO, Compliance | Investor update, pitch prep, data room readiness, cap table narrative |
-| **Skill Creator** | `os/skills/skill-creator/SKILL.md` | Admin (owner) — richieste da tutti | Intervista conversazionale per creare nuove skill senza conoscenze tecniche |
-| **Agent Creator** | `os/skills/agent-creator/SKILL.md` | Admin (owner) — richieste da tutti | Intervista conversazionale per creare nuovi agenti senza conoscenze tecniche |
+## organizzazione
 
-## Skill di contesto
+- **operating-rhythm** — `os/skills/operating-rhythm/SKILL.md` — Gestisce il ritmo di lavoro quotidiano di una persona sul repository: la sua giornata, la preparazione dei meeting e la minuta con i follow-up, le decisioni, la coda delle approvazioni, lo stato di un account o progetto e cosa fa il resto del team. Tutto si legge e si scrive nei file delle zone e nei sistemi censiti. Usala per iniziare la giornata, preparare una call o chiudere un meeting.
 
-| Skill | Path | Usata da | Una riga |
-|-------|------|----------|----------|
-| **Pricing** | `os/skills/pricing/SKILL.md` | Product, Finance, Sales | Tiers dell'azienda, bundling, packaging, quotazioni (`20-Clienti/{slug}/proposte/quote-*`) |
-| **Presentations** | `os/skills/presentations/SKILL.md` | CEO, Finance, Marketing, Sales, Delivery | Deck con il brand kit (`brand/company-theme.js`): pitch, board, proposte — pptx come build on-demand |
-| **Report PDF** | `os/skills/presentations/report/README.md` | CEO, Sales, Delivery | Report PDF per clienti e partner con il template HTML `report/` (A4 orizzontale) |
-| **Spreadsheets** | `os/skills/spreadsheets/SKILL.md` | Finance, Product, Sales | Template e convenzioni per modelli finanziari e dashboard xlsx |
-| **Writing** | `os/skills/writing/SKILL.md` | Marketing, CEO, Sales | Tone of voice, strutture, anti-slop (`references/`) per contenuti e copy |
+## sistema
 
-## Regole d'uso
+- **agent-creator** — `os/skills/agent-creator/SKILL.md` — Guida con un'intervista, una domanda alla volta, la creazione di un nuovo agente nel sistema: ruolo, responsabilità, guardrail, comandi e skill da usare, poi mostra un riepilogo, aspetta la conferma e genera tutti i file necessari. Non richiede conoscenze tecniche. Usala quando qualcuno dice di voler creare un agente, un nuovo ruolo o un assistente per un compito specifico.
+- **context-search** — `os/skills/context-search/SKILL.md` — Cerca nel contesto dell'azienda prima di rispondere: prima nel RAG del repo, poi nelle fonti esterne configurate, sempre in sola lettura. Serve a ogni domanda che dipende da ciò che l'azienda sa o ha deciso, senza rispondere a memoria. Cita i file trovati e dichiara la ricerca sulla riga finale. È la skill di base di ogni agente.
+- **skill-creator** — `os/skills/skill-creator/SKILL.md` — Guida con un'intervista, una domanda alla volta, la creazione di una nuova skill: scopo, chi la usa, comandi, dati esterni, dove salvare i risultati e regole, poi sceglie il tipo e l'ambito, mostra un riepilogo e dopo la conferma genera i file con il frontmatter richiesto, nelle skill locali dell'istanza. Usala quando qualcuno vuole aggiungere una skill o automatizzare un compito ricorrente.
 
-1. **Leggi** il `SKILL.md` della skill prima di eseguire un suo comando; carica i file di supporto solo se servono.
-2. **Output nella zona giusta**: rispetta le destinazioni indicate dalla skill (zona Drive-master o `vault/`).
-3. **Scritture esterne** (ClickUp, HubSpot, email, Drive publish): sempre PREPARE → APPROVE → EXECUTE (`os/protocols/external-writes.md`).
-4. **Credenziali**: mai valori nel repo — i nomi delle variabili sono censiti in `config/integrations.yaml`.
-5. **Skill interne prima dei plugin generici**: hanno il contesto dell'azienda (ICP, pricing, partner model).
+## vendite
+
+- **account-based-outreach** — `os/skills/account-based-outreach/SKILL.md` — Esegue campagne di account-based marketing e sequenze outbound personalizzate: ricerca l'azienda e i trigger event, sceglie il canale (email, LinkedIn), scrive messaggi a tocchi successivi con valore prima della proposta, gestisce nurture e follow-up e pianifica il mese. Usala quando devi contattare un prospect o un gruppo di account in modo mirato e non generico.
+- **customer-success** — `os/skills/customer-success/SKILL.md` — Monitora la salute dei partner e dei clienti dopo la vendita: calcola un Health Score da cinque indicatori pesati (utenti onboarded, utenti attivi, churn, engagement dei referenti, NPS), fa review trimestrali e QBR, analizza il churn, prepara piani di espansione e genera alert su rischio, inattività, rinnovi e trattative ferme. Usala per capire chi rischia di perdersi e dove crescere.
+- **opportunity-management** — `os/skills/opportunity-management/SKILL.md` — Gestisce le opportunità commerciali con il repository come fonte di verità: separa account e opportunità, applica stage e probabilità (dalla config dell'istanza, con default), calcola l'aging dal vivo con fasce di allarme, aggiorna blocker e prossimi passi e rigenera il board della pipeline. Usala per creare, spostare o chiudere una trattativa e per vedere cosa è fermo.
+- **partner-onboarding** — `os/skills/partner-onboarding/SKILL.md` — Guida l'onboarding di un nuovo partner in quattro fasi su circa dodici settimane: setup della piattaforma white-label, formazione del team, lancio delle prime campagne verso i prospect e ottimizzazione, con task, responsabili, criteri di successo e scadenze. Usala per avviare un partner, vedere a che punto è, segnalare i ritardi e seguire i clienti pilota fino al primo QBR.
+
+## finanza
+
+- **admin-management-control** — `os/skills/admin-management-control/SKILL.md` — Gestisce l'amministrazione operativa e il controllo di gestione di una startup italiana: scadenzario fiscale e amministrativo, fatturazione e incassi, cashflow operativo, costi ricorrenti, adempimenti societari, incentivi e costi dei fornitori. Usala quando serve sapere cosa scade, cosa incassare, quanto si spende o quali agevolazioni controllare, per la parte che il commercialista non segue in modo proattivo.
+- **erp-sync** — `os/skills/erp-sync/SKILL.md` — Collega l'azienda al sistema ERP, in lettura e in scrittura, tramite server MCP o API REST: sincronizza dati finanziari, fatture, cashflow, contratti e KPI, e permette snapshot, pull e push controllati dei record. Usala quando servono dati finanziari live dall'ERP; per interpretare un export statico quando l'API non c'è usa financial-export-analysis.
+- **financial-export-analysis** — `os/skills/financial-export-analysis/SKILL.md` — Importa e analizza i dati finanziari dell'azienda da un export JSON statico quando l'API dell'ERP non è disponibile: legge il data dictionary, calcola MRR, burn, backlog e runway, applica le regole specifiche dell'azienda e aggiorna i KPI con un report. Usala quando la direzione consegna un file di export o chiede di aggiornare e importare i numeri finanziari.
+- **investor-relations** — `os/skills/investor-relations/SKILL.md` — Supporta la relazione con gli investitori, la preparazione al fundraising e la governance del board: checklist della data room con analisi dei gap, brief per le call con un investitore, revisione delle clausole di un term sheet, preparazione del board, cap table e pipeline investitori. Usala prima di una call, di un round, di un board o quando va aggiornata la cap table.
+- **invoicing-sync** — `os/skills/invoicing-sync/SKILL.md` — Integra Fatture in Cloud tramite API REST v2 e server MCP: legge e crea fatture emesse, anagrafiche clienti e fornitori, pagamenti e cashflow, e sincronizza i dati nel repository con report di scaduto e di cassa. Usala quando serve emettere o controllare una fattura, vedere gli incassi in attesa, sincronizzare la fatturazione o produrre un aging report.
+- **pricing-strategy** — `os/skills/pricing-strategy/SKILL.md` — Offre un framework per le decisioni di pricing B2B SaaS: prezzo basato sul valore, modelli (per utente, a consumo, flat, a livelli, ibrido), packaging, metriche di salute del pricing e anti-pattern, con la distinzione tra pricing ufficiale, modello economico, analisi di feature e preventivo. Usala per fissare o rivedere prezzi, piani e sconti.
+- **qonto-banking** — `os/skills/qonto-banking/SKILL.md` — Integra Qonto, la banca online, tramite API v2: legge saldi e movimenti bancari, scarica i movimenti del mese con un report e li riconcilia con i dati di fatturazione, con credenziali nel portachiavi e mai nel repository. Usala quando serve conoscere la cassa, sincronizzare i movimenti o riconciliare incassi e pagamenti; ricorda che i conti esterni vanno letti a parte.
+- **stripe-payments** — `os/skills/stripe-payments/SKILL.md` — Gestisce Stripe tramite il connettore MCP: legge saldo, fatture, pagamenti, clienti, subscription, prodotti, prezzi, coupon e dispute, e permette ricerche e dettagli sulle singole risorse, senza variabili d'ambiente perché l'accesso è del connettore. Usala per fatturato, MRR e churn da subscription, conferma di incassi, controllo di dispute e snapshot di cassa.
+
+## prodotto-dati
+
+- **analysis-frameworks** — `os/skills/analysis-frameworks/SKILL.md` — Raccoglie i framework analitici di base usati dagli agenti per decidere e dare priorità: punteggio RICE, analisi SWOT, matrice valore/sforzo, i cinque perché per la causa radice e matrice decisionale con criteri pesati. Ogni framework ha la formula o la griglia pronta e il momento giusto per usarlo. Usala quando devi ordinare iniziative, confrontare opzioni o capire perché qualcosa è andato storto.
+- **business-analysis** — `os/skills/business-analysis/SKILL.md` — Guida l'analisi di business prima di scrivere una specifica: capisce il dominio con domande interattive, mappa i processi, costruisce il modello dati, raccoglie i requisiti con tecnica MoSCoW e scenari «E se...», confronta lo stato attuale con quello desiderato e produce una specifica funzionale. Usala quando una feature o un processo non è ancora chiaro e prima di passare a un PRD.
+- **metrics-tracking** — `os/skills/metrics-tracking/SKILL.md` — Governa le fonti dei dati, la cadenza di aggiornamento e i comandi per tenere fresche le metriche aziendali: ricavi ricorrenti, clienti attivi, churn, pipeline, CAC, NPS, burn rate, runway e salute dei partner. Offre i comandi update-metrics, partner-metrics, dashboard e freshness-check, e non inventa mai un dato: lo chiede alla persona. Usala per aggiornare i KPI o controllare quali sono scaduti.
+- **qa-testing** — `os/skills/qa-testing/SKILL.md` — Supporta il CTO nella pianificazione e gestione del testing: genera test plan, test case, test case per le API, suite di regressione e test report con verdetto GO o NO-GO a partire da PRD e specifiche esistenti, più i test di sicurezza di una feature. Non esegue i test: prepara tutto perché il team li esegua. Usala prima di un rilascio o quando una spec è pronta da verificare.
+- **saas-business-strategy** — `os/skills/saas-business-strategy/SKILL.md` — Fornisce i framework operativi per governare un prodotto SaaS B2B: valutazione delle richieste di funzionalità su fit strategico, scalabilità, domanda e sforzo, matrice decisionale costruire, configurare, sviluppare su misura o rifiutare, punteggio RICE con scale, gestione della pressione commerciale e controllo dell'integrità del prodotto. Usala quando arriva una richiesta di funzionalità o quando serve dire un no motivato.
+
+## compliance
+
+- **audit-compliance** — `os/skills/audit-compliance/SKILL.md` — Gestisce la compliance aziendale, la readiness alle certificazioni e l'audit continuo della postura di sicurezza: elenca i framework applicabili (NIS2, GDPR, ISO 27001 e altri, come esempi da adattare al settore), valuta lo stato e i gap, prepara checklist di readiness, policy e dashboard. Usala per capire se si è pronti a un audit, cosa manca e cosa deve essere rivisto con regolarità.
+
+## strumenti
+
+- **clickup-task-sync** — `os/skills/clickup-task-sync/SKILL.md` — Integra ClickUp tramite MCP per PM, CTO e Chief of Staff: legge la Delivery Board e la roadmap, trasforma spec e roadmap in epic e task, aggiorna i task e sincronizza le azioni del CEO, sempre con un file di approvazione da rivedere prima di scrivere. Usala quando una spec o la roadmap devono diventare task su ClickUp, o quando serve lo stato della board; i task sono in inglese e portano il tag di tracciabilità.
+- **gmail-reading** — `os/skills/gmail-reading/SKILL.md` — Dà a tutti gli agenti accesso contestuale in sola lettura alle email aziendali tramite Gmail MCP: query utili per ruolo (briefing del Chief of Staff, investitori, clienti, fornitori, legale), scansione delle email recenti e raccolta del contesto su una persona o un tema. Le email restano solo contesto: non si archiviano nel repo né si inoltrano per intero. Usala per capire cosa è arrivato prima di rispondere o decidere.
+- **notebooklm-research** — `os/skills/notebooklm-research/SKILL.md` — Dà agli agenti accesso a basi documentali su Google NotebookLM tramite MCP, per interrogare specifiche, norme, documentazione tecnica, documenti per la due diligence e report di mercato con risposte ancorate alle fonti e citazioni. Definisce il flusso scegli, chiedi, usa, i profili di configurazione, le regole di sicurezza e il comportamento quando il server non risponde. Usala per ricerca documentale e per preparare riunioni.
+- **publish-to-drive** — `os/skills/publish-to-drive/SKILL.md` — Guida la condivisione verso terzi (commercialista, partner, consulenti, auditor) di un output tramite Google Drive, rispettando il modello a zone: Drive è il master delle zone operative, le zone git verso Drive si pubblicano con osctl publish. Ogni scrittura esterna segue preparazione, approvazione ed esecuzione, con un cancello di privacy che nel dubbio non pubblica. Usala quando un output deve uscire verso una persona esterna.
+- **spreadsheet-generation** — `os/skills/spreadsheet-generation/SKILL.md` — Fornisce il framework per creare file Excel di lavoro: modello finanziario e P&L, calcolatore di pricing con sconti validati e dashboard dei KPI, con convenzioni di colore per input e formule e assunzioni sempre in celle dedicate. Usala quando il CFO, il PM o le vendite chiedono un foglio di calcolo da generare come file .xlsx reale a partire da uno di questi tipi.

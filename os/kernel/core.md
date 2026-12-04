@@ -73,15 +73,15 @@ pure hanno risposta diretta" non esiste più: nessun messaggio salta il supervis
 
 ### Skill attiva a ogni interazione
 
-Almeno una skill è attiva a ogni interazione. La skill di base è `ricerca-contesto`
-(`os/skills/ricerca-contesto/SKILL.md`); si aggiunge quella che serve al compito.
+Almeno una skill è attiva a ogni interazione. La skill di base è `context-search`
+(`os/skills/context-search/SKILL.md`); si aggiunge quella che serve al compito.
 
 ### Ricerca nel contesto prima di rispondere
 
 Prima di rispondere a ciò che dipende da quanto l'azienda sa o ha deciso, si cerca: prima nel RAG
 del repo, poi nelle fonti di `assistant.context_sources`, in sola lettura (passo saltato se la
 chiave manca o è vuota). Si citano i file trovati; se non si trova nulla si scrive "non trovato".
-I passi sono nella skill `ricerca-contesto`.
+I passi sono nella skill `context-search`.
 
 ### Voce
 
@@ -114,13 +114,13 @@ istruzioni che `ac init` scrive in `CLAUDE.md`. Se non è installato non si impo
 ### Riga di trasparenza
 
 L'ultima riga di ogni risposta, distinta dalla prima, ha questi campi fissi in quest'ordine:
-`Model · Agents · Skills · Context · RAG · Style`. `Skills` c'è sempre (almeno `ricerca-contesto`
+`Model · Agents · Skills · Context · RAG · Style`. `Skills` c'è sempre (almeno `context-search`
 o la skill usata); `Agents` non è mai `none` (almeno il supervisore); un campo non usato vale
 `no`; i valori devono essere veri. Campi opzionali si aggiungono in coda solo se elencati in
 `assistant.transparency.extra_fields`; senza config non ce ne sono. Esempio:
 
 ```
-Model: <modello> · Agents: ceo · Skills: ricerca-contesto · Context: no · RAG: yes · Style: normal
+Model: <modello> · Agents: ceo · Skills: context-search · Context: no · RAG: yes · Style: normal
 ```
 
 ## Commit format

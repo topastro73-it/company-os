@@ -130,3 +130,19 @@ Il workflow si ferma se `config/rag-profile.json` dice `"master": true` in un'is
 **Come si corregge il core.** Solo in company-os, mai in un'istanza: modifica il file, aggiungi la
 voce di `system/CHANGELOG.md`, lancia `python3 tools/core/sync.py --update-manifest` (solo il master
 lo permette) e committa tutto insieme. Le istanze lo ricevono alla notte successiva.
+
+**Skill rinominate.** Il core porta `tools/core/RENAMES`, la mappa `<vecchio> <nuovo>` dei nomi di
+cartella delle skill (ADR-013). La mappa è cumulativa, senza catene né ripetizioni; una mappa non valida
+nella sorgente ferma il pull con exit 2 prima di scrivere. Per ogni vecchia cartella `os/skills/<vecchio>/`
+ancora presente nell'istanza il pull:
+- tratta i file del vecchio MANIFEST come sempre (rimossi se intatti, avviso se modificati: restano);
+- **sposta** in `os/skills/<nuovo>/`, con lo stesso sottopercorso e byte per byte, ogni file non del
+  core (una nota o un file aggiunto a mano); se la destinazione esiste o è un file del core, avvisa di
+  una collisione e il file resta dov'è: non sovrascrive e non cancella mai;
+- avvisa se esiste `os/local/skills/<nuovo>/` (la skill locale ombreggia quella del core).
+
+Poi **segnala**, senza modificare nulla, i riferimenti ai vecchi nomi in `os/local/`, `zones/`,
+`config/` (esclusi i `*.example.yaml`), `CLAUDE.md`, `CLAUDE.en.md`, `os/skills/SKILLS*.md` e
+`os/agents/AGENTS*.md`: una riga `file:riga: vecchio → nuovo` per ognuno, nell'output e nel `--report`,
+da sistemare a mano. `--dry-run` mostra spostamenti e segnalazioni senza scrivere. Il secondo pull non ha
+più nulla da spostare. Per usare la mappa un pull a mano va fatto con il `sync.py` nuovo.

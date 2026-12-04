@@ -1,6 +1,7 @@
 ---
-status: attivo
-area: sistema
+name: operating-rhythm
+description: "IT: Gestisce il ritmo di lavoro quotidiano di una persona sul repository: la sua giornata, la preparazione dei meeting e la minuta con i follow-up, le decisioni, la coda delle approvazioni, lo stato di un account o progetto e cosa fa il resto del team. Tutto si legge e si scrive nei file delle zone e nei sistemi censiti. Usala per iniziare la giornata, preparare una call o chiudere un meeting. EN: Manages a person's daily working rhythm on the repository: their day, meeting preparation and minutes with follow-ups, decisions, the approvals queue, the status of an account or project and what the rest of the team is doing. Everything is read from and written to the zone files and the listed systems. Use it to start the day, prepare a call or close a meeting."
+ambito: organizzazione
 ---
 
 # Skill: Operating Rhythm
@@ -44,7 +45,7 @@ this skill is the **person's** view and the meeting → minutes → commitments 
 | Decisions | `company/direzione/decisions/YYYY-MM-DD-slug.md` (immutable, superseded by a new one) · "Decisioni" (decisions) table in the minutes |
 | Commitments and tasks | "Impegni / action item" (commitments / action items) table in the minutes · `next-step`/`blockers` of opportunities · ClickUp (`config/integrations.yaml → clickup`) |
 | Approvals | files in `company/*/*-pending/` with `status: pending` · decisions `**Stato**: Proposta` · files `status: in-attesa` with `waiting_on` |
-| Email | skill `os/skills/gmail/` (read-only; drafts only via `mail-pending/`) |
+| Email | skill `os/skills/gmail-reading/` (read-only; drafts only via `mail-pending/`) |
 | History | `git log` (admin only; collaborators work on Drive) |
 
 ## Meeting transcripts

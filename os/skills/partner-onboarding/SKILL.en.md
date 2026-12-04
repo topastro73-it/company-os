@@ -1,3 +1,9 @@
+---
+name: partner-onboarding
+description: "IT: Guida l'onboarding di un nuovo partner in quattro fasi su circa dodici settimane: setup della piattaforma white-label, formazione del team, lancio delle prime campagne verso i prospect e ottimizzazione, con task, responsabili, criteri di successo e scadenze. Usala per avviare un partner, vedere a che punto è, segnalare i ritardi e seguire i clienti pilota fino al primo QBR. EN: Guides the onboarding of a new partner in four phases over about twelve weeks: white-label platform setup, team training, launch of the first campaigns towards prospects and optimisation, with tasks, owners, success criteria and deadlines. Use it to start a partner, see where they stand, flag delays and follow the pilot customers through to the first QBR."
+ambito: vendite
+---
+
 # Partner Onboarding Skill
 
 Structured 90-day process from signed contract to first revenue. Used by Sales, PM, Chief of Staff.
@@ -15,20 +21,20 @@ Week      1-2    3-4       5-8        9-12
 
 ## Phase 1: SETUP (Week 1–2)
 
-**Goal**: Platform configured, partner team with access, first SMBs loaded.
+**Goal**: Platform configured, partner team with access, first pilot customers loaded. The pilot customer cycle (from prospect to active customer) is in `references/pilot-lifecycle.en.md`.
 
 | # | Task | Owner | Success Criteria | Deadline |
 |---|------|-------|-----------------|----------|
-| 1.1 | Kickoff call with partner (alignment on expectations, timeline, KPIs) — use `90-Condivisi/template-deliverable/company-poc-kickoff.pptx` as the reference asset if the partner requested a guided PoC pre-signature | Sales | Meeting held, notes in CRM | Day 1 |
+| 1.1 | Kickoff call with partner (alignment on expectations, timeline, KPIs) — use the instance's PoC kickoff deck (`90-Condivisi/template-deliverable/{poc-kickoff-deck}.pptx`) as the reference asset if the partner requested a guided PoC pre-signature | Sales | Meeting held, notes in CRM | Day 1 |
 | 1.2 | White-label tenant creation (branding, logo, colors, domain) | CTO/Engineering | Tenant live with partner branding | Day 3 |
 | 1.3 | Partner user configuration (admin + sales reps) | CTO/Engineering | All users created and active | Day 5 |
-| 1.4 | Import first 5-10 pilot SMBs | Partner + PM | SMBs loaded, first scan completed | Day 7 |
+| 1.4 | Import first 5-10 pilot customers | Partner + PM | Customers loaded, first usage completed | Day 7 |
 | 1.5 | Partner service catalog configuration | PM | Catalog mapped to remediation | Day 10 |
-| 1.6 | End-to-end test: scan → report → proposal | PM + Partner | Full flow working | Day 14 |
+| 1.6 | End-to-end test: activation → report → proposal | PM + Partner | Full flow working | Day 14 |
 
 ### Phase deliverables
 - White-label tenant live
-- At least 5 pilot SMBs with completed scan
+- At least 5 pilot customers activated
 - Service catalog configured
 
 ---
@@ -40,16 +46,16 @@ Week      1-2    3-4       5-8        9-12
 | # | Task | Owner | Success Criteria | Deadline |
 |---|------|-------|-----------------|----------|
 | 2.1 | Sales rep training: how to use the platform to sell | Sales + PM | Training completed, quiz passed | Week 3 |
-| 2.2 | Technical training: interpreting scans and reports | PM/Pre-sales | Technical team autonomous | Week 3 |
+| 2.2 | Technical training: interpreting platform output and reports | PM/Pre-sales | Technical team autonomous | Week 3 |
 | 2.3 | Co-branded material creation (pitch deck, one-pager) | Marketing + Partner | Material approved by the partner | Week 3 |
 | 2.4 | Sales role-play sessions (common objections) | Sales | At least 2 sessions completed | Week 4 |
 | 2.5 | Lead gen campaign setup (email templates, landing) | Marketing + Partner | Campaign ready to launch | Week 4 |
-| 2.6 | Target definition: list of 20-50 SMBs to contact | Partner + Sales | List validated and prioritized | Week 4 |
+| 2.6 | Target definition: list of 20-50 prospects to contact | Partner + Sales | List validated and prioritized | Week 4 |
 
 ### Phase deliverables
 - Sales team trained and certified
 - Co-branded material ready
-- Initial pipeline of 20-50 target SMBs
+- Initial pipeline of 20-50 target prospects
 
 ---
 
@@ -59,9 +65,9 @@ Week      1-2    3-4       5-8        9-12
 
 | # | Task | Owner | Success Criteria | Deadline |
 |---|------|-------|-----------------|----------|
-| 3.1 | Outbound campaign launch on the SMB list | Partner + Sales | Campaign live, first replies | Week 5 |
-| 3.2 | First 10+ free assessments sent | Partner | 10 SMBs with report received | Week 6 |
-| 3.3 | Assessment follow-up → first sales meeting | Partner + Sales | At least 3 meetings booked | Week 6-7 |
+| 3.1 | Outbound campaign launch on the prospect list | Partner + Sales | Campaign live, first replies | Week 5 |
+| 3.2 | First 10+ free assessments/demos sent | Partner | 10 prospects with report received | Week 6 |
+| 3.3 | Assessment/demo follow-up → first sales meeting | Partner + Sales | At least 3 meetings booked | Week 6-7 |
 | 3.4 | First commercial proposal sent | Partner | 1+ proposal sent via the platform | Week 7 |
 | 3.5 | First deal closed (even a small one) | Partner | Revenue > 0 from the platform | Week 8 |
 | 3.6 | Mid-launch review: what works, what doesn't | Sales + PM + Partner | Corrective actions identified | Week 6 |
@@ -79,9 +85,9 @@ Week      1-2    3-4       5-8        9-12
 
 | # | Task | Owner | Success Criteria | Deadline |
 |---|------|-------|-----------------|----------|
-| 4.1 | Assessment → deal conversion rate analysis | PM + Sales | Report with insights and actions | Week 9 |
+| 4.1 | Assessment/demo → deal conversion rate analysis | PM + Sales | Report with insights and actions | Week 9 |
 | 4.2 | Service catalog optimization (based on real data) | PM + Partner | Catalog updated with top sellers | Week 10 |
-| 4.3 | Continuous monitoring setup for active SMBs | PM/Engineering | Partner dashboard live | Week 10 |
+| 4.3 | Continuous monitoring setup for active customers | PM/Engineering | Partner dashboard live | Week 10 |
 | 4.4 | First internal QBR (90-day review) | Sales + PM | QBR completed, Q+1 plan | Week 12 |
 | 4.5 | Health score check and baseline | CoS/Sales | Health score calculated and recorded | Week 12 |
 | 4.6 | Upsell evaluation: tier upgrade or additional services | Sales | Recommendation with timeline | Week 12 |
@@ -137,7 +143,7 @@ Week      1-2    3-4       5-8        9-12
 | Partner | Phase | Week | Completion | Next milestone | Alert |
 |---------|-------|------|-----------|----------------|-------|
 | Partner A | LAUNCH | 6/12 | 75% | First deal (week 8) | - |
-| Partner B | SETUP | 2/12 | 40% | First scan (day 7) | Task 1.4 late |
+| Partner B | SETUP | 2/12 | 40% | First usage (day 7) | Task 1.4 late |
 ```
 
 ---
@@ -156,7 +162,7 @@ Phase checklist with the status of each task:
 - [x] 1.1 Kickoff call — completed 2026-03-01
 - [x] 1.2 White-label tenant — completed 2026-03-03
 - [ ] 1.3 User configuration — in progress (deadline: 2026-03-05)
-- [ ] 1.4 Pilot SMB import — not started (deadline: 2026-03-07)
+- [ ] 1.4 Pilot customer import — not started (deadline: 2026-03-07)
 - [ ] 1.5 Service catalog — not started (deadline: 2026-03-10)
 - [ ] 1.6 End-to-end test — not started (deadline: 2026-03-14)
 
@@ -172,5 +178,5 @@ Completion: 33% | On track: Yes
 | Partner records | `20-Clienti/{slug}/overview.md` |
 | Record template | `20-Clienti/TEMPLATE.md` |
 | Customer segments | `company/commerciale/segments.md` |
-| **PoC kickoff deck** (pre-signature asset — standard for activating a prospect's guided PoC) | `90-Condivisi/template-deliverable/company-poc-kickoff.pptx` (source: `gen_poc_kickoff_deck.py`) |
-| **PoC restitution deck** (example: {cliente}, reference for delivering post-PoC results) | `20-Clienti/acme/report/` ({cliente} PoC restitution deck — historical asset to republish) |
+| **PoC kickoff deck** (pre-signature asset — standard for activating a prospect's guided PoC) | `90-Condivisi/template-deliverable/{poc-kickoff-deck}.pptx` (instance path: if it is missing, prepare the deck from the `90-Condivisi` zone template) |
+| **PoC restitution deck** (reference for delivering post-PoC results) | `20-Clienti/{slug}/report/` (restitution deck of a PoC already concluded) |

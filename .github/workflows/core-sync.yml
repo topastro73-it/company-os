@@ -9,6 +9,12 @@ name: core-sync
 # .github/workflows/): arriva alle istanze col template, o si copia una volta a mano.
 # Prerequisiti dell'istanza: Settings -> Actions -> "Allow GitHub Actions to create and
 # approve pull requests", e "master": false in config/rag-profile.json.
+#
+# Skill (fase 3): dopo il pull il workflow rigenera l'indice delle skill dell'istanza
+# (tools/core/skills-index.py, con le skill locali: entra nella stessa PR, così il link-lint non si rompe
+# sui percorsi rinominati) e controlla che le skill siano caricabili (tools/hooks/link-skills.py
+# --check: non scrive, perché girando su GitHub non può creare link sulla macchina di nessuno; i link li
+# crea il gancio SessionStart dell'istanza).
 # Variabile opzionale CORE_SOURCE (Settings -> Variables): URL git della sorgente del core;
 # vuota = company-os pubblico.
 
@@ -71,6 +77,18 @@ jobs:
           SRC="$RUNNER_TEMP/core-src"
           python3 "$SRC/tools/core/sync.py" --root . --from "$SRC" \
             --report "$RUNNER_TEMP/core-pr.md" --github-output "$GITHUB_OUTPUT"
+
+      - name: Rigenera l'indice delle skill
+        run: |
+          if [ -f tools/core/skills-index.py ]; then
+            python3 tools/core/skills-index.py --root .
+          fi
+
+      - name: Controlla che le skill siano caricabili
+        run: |
+          if [ -f tools/hooks/link-skills.py ]; then
+            python3 tools/hooks/link-skills.py --root . --check
+          fi
 
       - name: Branch core-sync, commit e PR (solo se il core è cambiato)
         if: steps.pull.outputs.changed == 'true'

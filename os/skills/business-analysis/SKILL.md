@@ -1,3 +1,9 @@
+---
+name: business-analysis
+description: "IT: Guida l'analisi di business prima di scrivere una specifica: capisce il dominio con domande interattive, mappa i processi, costruisce il modello dati, raccoglie i requisiti con tecnica MoSCoW e scenari «E se...», confronta lo stato attuale con quello desiderato e produce una specifica funzionale. Usala quando una feature o un processo non è ancora chiaro e prima di passare a un PRD. EN: Guides business analysis before a spec is written: it understands the domain through interactive questions, maps processes, builds the data model, gathers requirements with MoSCoW and «What if...» scenarios, compares the current state with the desired one and produces a functional specification. Use it when a feature or process is not yet clear and before moving on to a PRD."
+ambito: prodotto-dati
+---
+
 # Business Analysis & Functional Analysis Skill
 
 Skill per il PM che lo trasforma in un Business Analyst.
@@ -98,8 +104,8 @@ Non fa tutte le domande insieme — procede per strati:
 - Ci sono regole di validazione? (es. "il campo X è obbligatorio se Y")
 - Ci sono calcoli? (es. "il prezzo = base × quantità × sconto")
 - Ci sono stati e transizioni? (es. "da bozza a approvato a attivo")
-- Ci sono limiti? (es. "max 100 PMI per venditore")
-- Ci sono eccezioni alle regole? (es. "tranne per i partner Tier 1")
+- Ci sono limiti? (es. "max 100 record per utente")
+- Ci sono eccezioni alle regole? (es. "tranne per i clienti Tier 1")
 
 **Processo — Fase 3: PAIN POINTS & GAPS**
 
@@ -231,7 +237,7 @@ Mappa il modello dati di un'entità o dominio.
 | id | UUID | Sì | auto-generato | Sistema | PK |
 | name | Testo | Sì | max 100 char | Utente | |
 | status | Enum | Sì | draft/active/suspended | Sistema | Default: draft |
-| partner_id | FK → Partner | Sì | | Relazione | |
+| parent_id | FK → ParentEntity | Sì | | Relazione | |
 | created_at | DateTime | Sì | | Sistema | |
 | score | Integer | No | 0-100 | Calcolato | Media dei check |
 
@@ -239,16 +245,16 @@ Mappa il modello dati di un'entità o dominio.
 
 | Relazione | Tipo | Con | Note |
 |-----------|------|-----|------|
-| Appartiene a | N:1 | Partner | Ogni PMI ha un solo partner |
-| Ha molti | 1:N | Assessment | Storico degli assessment |
+| Appartiene a | N:1 | ParentEntity | Ogni record ha un solo parent |
+| Ha molti | 1:N | SubEntity | Storico delle sub-entità |
 
 ## Diagramma
 
 ```mermaid
 erDiagram
-    PARTNER ||--o{ PMI : "gestisce"
-    PMI ||--o{ ASSESSMENT : "ha"
-    PMI {
+    PARENT ||--o{ CHILD : "gestisce"
+    CHILD ||--o{ SUBENTITY : "ha"
+    CHILD {
         uuid id PK
         string name
         enum status
@@ -259,10 +265,12 @@ erDiagram
 ## Regole business
 - Lo status può passare da draft → active solo se [condizione]
 - Lo score viene ricalcolato quando [evento]
-- Una PMI non può essere eliminata se ha assessment attivi
+- Un record non può essere eliminato se ha elementi attivi associati
 ```
 
 **Output**: `company/prodotto/analysis/data-model-{slug}.md`
+
+Esempi compilati (data model, regole di business, scenari «E se...»): `references/examples.md`.
 
 ### `/product requirements-elicitation [topic]`
 Sessione di elicitazione requisiti strutturata.
@@ -285,8 +293,8 @@ Il PM conduce un'intervista usando tecniche diverse in base al contesto:
 **Tecnica 3: Scenari "E se..."**
 - "E se l'utente inserisce dati sbagliati?"
 - "E se il sistema è offline?"
-- "E se ci sono 1000 PMI invece di 10?"
-- "E se il partner vuole personalizzare X?"
+- "E se ci sono 1000 record invece di 10?"
+- "E se il cliente vuole personalizzare X?"
 - "E se l'utente non completa il processo?"
 
 **Tecnica 4: MoSCoW**

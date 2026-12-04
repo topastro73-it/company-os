@@ -130,3 +130,19 @@ The workflow stops if `config/rag-profile.json` says `"master": true` in an inst
 **How the core is fixed.** Only in company-os, never in an instance: edit the file, add the
 `system/CHANGELOG.md` entry, run `python3 tools/core/sync.py --update-manifest` (only the master
 allows it) and commit everything together. Instances receive it the next night.
+
+**Renamed skills.** The core carries `tools/core/RENAMES`, the `<old> <new>` map of skill folder names
+(ADR-013). The map is cumulative, with no chains or repeats; an invalid map in the source stops the
+pull with exit 2 before anything is written. For every old folder `os/skills/<old>/` still present in
+the instance the pull:
+- treats the files of the old MANIFEST as usual (removed if intact, warning if modified: they stay);
+- **moves** every non-core file (a note or a file added by hand) to `os/skills/<new>/`, same subpath,
+  byte for byte; if the destination exists or is a core file it warns about a collision and the file
+  stays where it is: it never overwrites or deletes;
+- warns if `os/local/skills/<new>/` exists (the local skill shadows the core one).
+
+Then it **reports**, without changing anything, references to the old names in `os/local/`, `zones/`,
+`config/` (excluding `*.example.yaml`), `CLAUDE.md`, `CLAUDE.en.md`, `os/skills/SKILLS*.md` and
+`os/agents/AGENTS*.md`: one `file:line: old → new` line each, in the output and in `--report`, to fix
+by hand. `--dry-run` shows moves and reports without writing. The second pull has nothing left to
+move. To use the map, a manual pull must run with the new `sync.py`.

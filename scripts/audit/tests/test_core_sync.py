@@ -36,7 +36,7 @@ CORE_FILES = {
     "os/kernel/core.md": "# Kernel comune\n",
     "os/kernel/core.en.md": "# Common kernel\n",
     "tools/hooks/supervisor.sh": "#!/usr/bin/env bash\nexit 0\n",
-    "os/skills/ricerca-contesto/SKILL.md": "# Ricerca contesto\n",
+    "os/skills/context-search/SKILL.md": "# Ricerca contesto\n",
 }
 EXCLUDED = ("os/agents/AGENTS.md", "os/skills/SKILLS.md", "os/protocols/README.md")
 EXEC = ("tools/rag/rag-index.py", "tools/core/sync.py", "tools/hooks/supervisor.sh")
@@ -352,7 +352,7 @@ class TestHooksRoot(SyncCase):
         hook = os.path.join(inst, "tools/hooks/supervisor.sh")
         self.assertEqual(sha(hook), sha(os.path.join(self.master, "tools/hooks/supervisor.sh")))
         self.assertTrue(os.stat(hook).st_mode & stat.S_IXUSR)
-        self.assertTrue(os.path.exists(os.path.join(inst, "os/skills/ricerca-contesto/SKILL.md")))
+        self.assertTrue(os.path.exists(os.path.join(inst, "os/skills/context-search/SKILL.md")))
         self.assertEqual(run(inst, "--check").returncode, 0)
         self.assertEqual(sha(os.path.join(inst, ".claude/settings.json")), before)
         with open(hook, "a") as f:
@@ -494,6 +494,207 @@ class TestUrl(SyncCase):
             self.assertFalse(os.path.exists(os.path.join(self.tmp, "evil.txt")))
 
 
+class TestRenames(unittest.TestCase):
+    """Mappa dei rinomini: il pull sposta i file locali e segnala i riferimenti (nomi sintetici)."""
+
+    V1 = {
+        "tools/core/sync.py": "# finto sync\n",
+        "os/skills/vecchia-skill/SKILL.md": "# Skill\n",
+        "os/skills/vecchia-skill/references/r.md": "# Ref\n",
+        "os/kernel/core.md": "# Kernel\n",
+    }
+    V2 = {
+        "tools/core/sync.py": "# finto sync\n",
+        "os/skills/nuova-skill/SKILL.md": "# Skill\n",
+        "os/skills/nuova-skill/references/r.md": "# Ref\n",
+        "os/kernel/core.md": "# Kernel\n",
+        "tools/core/RENAMES": "# mappa\nvecchia-skill nuova-skill\n",
+    }
+
+    def master(self, name, files, version):
+        m = os.path.join(self.tmp, name)
+        os.makedirs(m)
+        git(m, "init", "-q")
+        for rel, text in files.items():
+            write(m, rel, text)
+        write(m, "config/rag-profile.json", '{"master": true}\n')
+        write(m, "system/CHANGELOG.md", f"# Changelog\n\n## [{version}] — feat: x\n")
+        git(m, "add", "-A")
+        r = run(m, "--update-manifest")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return m
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.m1 = self.master("m1", self.V1, "1.0.0")
+        self.m2 = self.master("m2", self.V2, "1.1.0")
+
+    def instance(self, name="inst"):
+        inst = make_instance(self.tmp, name)
+        r = run(inst, "--from", self.m1)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return inst
+
+    @staticmethod
+    def tree_hash(root):
+        out = {}
+        for dp, _, fs in os.walk(root):
+            if ".git" in dp.split(os.sep):
+                continue
+            for f in fs:
+                p = os.path.join(dp, f)
+                out[os.path.relpath(p, root)] = sha(p)
+        return out
+
+    def test_clean_instance_moves_to_new_name(self):
+        inst = self.instance()
+        r = run(inst, "--from", self.m2)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(os.path.join(inst, "os/skills/vecchia-skill")))
+        for rel in ("SKILL.md", "references/r.md"):
+            self.assertEqual(sha(os.path.join(inst, "os/skills/nuova-skill", rel)),
+                             sha(os.path.join(self.m2, "os/skills/nuova-skill", rel)))
+        self.assertEqual(run(inst, "--check").returncode, 0)
+
+    def test_local_file_moves_byte_identical(self):
+        inst = self.instance()
+        write(inst, "os/skills/vecchia-skill/note.md", "# Note locali\r\nbyte\n")
+        before = sha(os.path.join(inst, "os/skills/vecchia-skill/note.md"))
+        r = run(inst, "--from", self.m2)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(sha(os.path.join(inst, "os/skills/nuova-skill/note.md")), before)
+        self.assertFalse(os.path.exists(os.path.join(inst, "os/skills/vecchia-skill")))
+        self.assertIn("os/skills/nuova-skill/note.md", r.stdout)
+
+    def test_references_reported_not_modified(self):
+        inst = self.instance()
+        files = {
+            "CLAUDE.md": "regola\nvedi os/skills/vecchia-skill/SKILL.md\n",
+            "os/local/regole.md": "usa vecchia-skill sempre\nma non vecchia-skill-extra\n",
+            "zones/x/CLAUDE.md": "skill `vecchia-skill`\n",
+            "config/company.yaml": "skill: vecchia-skill\n",
+            "config/company.example.yaml": "skill: vecchia-skill\n",
+        }
+        for rel, text in files.items():
+            write(inst, rel, text)
+        before = {rel: sha(os.path.join(inst, rel)) for rel in files}
+        rep = os.path.join(self.tmp, "rep.md")
+        r = run(inst, "--from", self.m2, "--report", rep)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for rel in files:
+            self.assertEqual(sha(os.path.join(inst, rel)), before[rel], rel)
+        for text in (r.stdout, rd(rep)):
+            self.assertIn("CLAUDE.md:2", text)
+            self.assertIn("os/local/regole.md:1", text)
+            self.assertIn("zones/x/CLAUDE.md:1", text)
+            self.assertIn("config/company.yaml:1", text)
+            self.assertNotIn("company.example.yaml:", text)
+            self.assertNotIn("regole.md:2", text)
+            self.assertIn("vecchia-skill → nuova-skill", text)
+
+    def test_modified_core_file_stays_with_warning(self):
+        inst = self.instance()
+        write(inst, "os/skills/vecchia-skill/SKILL.md", "# Modificata\n")
+        r = run(inst, "--from", self.m2)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("modificato in locale", r.stdout)
+        self.assertEqual(rd(os.path.join(inst, "os/skills/vecchia-skill/SKILL.md")), "# Modificata\n")
+
+    def test_collisions_never_overwrite(self):
+        inst = self.instance()
+        write(inst, "os/skills/vecchia-skill/SKILL.md.bak", "vecchio\n")
+        write(inst, "os/skills/vecchia-skill/references/r.md", "# Ref locale\n")
+        write(inst, "os/skills/vecchia-skill/x.md", "x\n")
+        write(inst, "os/local/skills/nuova-skill/SKILL.md", "# Locale\n")
+        # destinazione già presente non del core
+        write(inst, "os/skills/nuova-skill/x.md", "gia qui\n")
+        r = run(inst, "--from", self.m2)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("collisione", r.stdout)
+        self.assertIn("os/local/skills/nuova-skill", r.stdout)
+        self.assertEqual(rd(os.path.join(inst, "os/skills/nuova-skill/x.md")), "gia qui\n")
+        self.assertEqual(rd(os.path.join(inst, "os/skills/vecchia-skill/x.md")), "x\n")
+        self.assertEqual(rd(os.path.join(inst, "os/skills/nuova-skill/SKILL.md.bak")), "vecchio\n")
+        self.assertEqual(rd(os.path.join(inst, "os/local/skills/nuova-skill/SKILL.md")), "# Locale\n")
+
+    def test_dry_run_lists_move_and_writes_nothing(self):
+        inst = self.instance()
+        write(inst, "os/skills/vecchia-skill/note.md", "n\n")
+        write(inst, "CLAUDE.md", "os/skills/vecchia-skill/SKILL.md\n")
+        before = self.tree_hash(inst)
+        r = run(inst, "--from", self.m2, "--dry-run")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("os/skills/nuova-skill/note.md", r.stdout)
+        self.assertIn("CLAUDE.md:1", r.stdout)
+        self.assertEqual(self.tree_hash(inst), before)
+
+    def test_second_pull_is_empty(self):
+        inst = self.instance()
+        write(inst, "os/skills/vecchia-skill/note.md", "n\n")
+        self.assertEqual(run(inst, "--from", self.m2).returncode, 0)
+        after = self.tree_hash(inst)
+        gh = os.path.join(self.tmp, "gh.txt")
+        r = run(inst, "--from", self.m2, "--github-output", gh)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("changed=false", rd(gh))
+        self.assertIn("nessun cambiamento", r.stdout)
+        self.assertEqual(self.tree_hash(inst), after)
+
+    def test_invalid_maps_rejected_nothing_written(self):
+        bad = {
+            "maiuscole": "Vecchia-Skill nuova-skill\n",
+            "ripetuto": "vecchia-skill nuova-skill\nvecchia-skill altra-skill\n",
+            "catena": "vecchia-skill nuova-skill\nnuova-skill terza-skill\n",
+            "se-stessa": "vecchia-skill vecchia-skill\n",
+            "nuovo-ripetuto": "vecchia-skill nuova-skill\naltra-skill nuova-skill\n",
+        }
+        for label, text in bad.items():
+            with self.subTest(label):
+                files = dict(self.V2)
+                files["tools/core/RENAMES"] = text
+                m = self.master("bad-" + label, files, "1.1.0")
+                inst = self.instance("inst-" + label)
+                before = self.tree_hash(inst)
+                r = run(inst, "--from", m)
+                self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+                self.assertEqual(self.tree_hash(inst), before)
+
+    def test_source_without_renames_behaves_as_before(self):
+        files = dict(self.V2)
+        del files["tools/core/RENAMES"]
+        m = self.master("norenames", files, "1.1.0")
+        inst = self.instance()
+        write(inst, "os/skills/vecchia-skill/note.md", "n\n")
+        r = run(inst, "--from", m)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(os.path.isfile(os.path.join(inst, "os/skills/vecchia-skill/note.md")))
+        self.assertFalse(os.path.exists(os.path.join(inst, "os/skills/vecchia-skill/SKILL.md")))
+
+
+class TestParseRenames(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("core_sync_mod", SYNC)
+        cls.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.mod)
+
+    def test_valid_with_comments_and_blank_lines(self):
+        out = self.mod.parse_renames("# c\n\na b\n  # altro\nc-d e-f\n")
+        self.assertEqual(out, {"a": "b", "c-d": "e-f"})
+
+    def test_empty_is_valid(self):
+        self.assertEqual(self.mod.parse_renames("# solo commento\n"), {})
+
+    def test_invalid(self):
+        for text in ("A b\n", "a a\n", "a b\na c\n", "a b\nc b\n", "a b\nb c\n", "a\n",
+                     "a b c\n", "a_b c\n"):
+            with self.subTest(text), self.assertRaises(self.mod.SyncError) as cm:
+                self.mod.parse_renames(text)
+            self.assertEqual(cm.exception.code, 2)
+
+
 class TestRealRepo(unittest.TestCase):
     """Controlli sul repo vero: il MANIFEST generato da t7 e la parità con export-template."""
 
@@ -546,7 +747,7 @@ class TestRealRepo(unittest.TestCase):
 
     def test_core_areas_present(self):
         for area in ("tools/rag/", "os/agents/", "os/skills/", "os/protocols/", "os/kernel/core.md",
-                     "tools/core/sync.py", "tools/hooks/", "os/skills/ricerca-contesto/"):
+                     "tools/core/sync.py", "tools/hooks/", "os/skills/context-search/"):
             self.assertTrue(any(r.startswith(area) for r in self.entries), area)
 
 

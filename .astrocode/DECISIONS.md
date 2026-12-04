@@ -66,3 +66,24 @@ _2026-12-04 · at b12525c_
 
 **Rejected:** Eccezione per le domande pure; regola senza gancio
 
+## ADR-011 — Ogni skill del core ha frontmatter name (uguale alla cartella), description completa in italiano e inglese, e ambito da una lista chiusa di 8 valori controllata in CI; Claude Code le carica tramite link in .claude/skills creati da un helper del core
+_2026-12-04 · at 1b5afb0_
+
+**Why:** Skill caricabili da sole e ordinate per ambito come campo, non come cartelle (fase 3, DEC-040 punti 1 e 9)
+
+**Rejected:** ambito libero; skill spostate in .claude/skills; description in una sola lingua
+
+## ADR-012 — Le skill del template hanno nomi di cartella in inglese, esplicativi; name nel frontmatter coincide; ogni rinomina aggiorna tutti i riferimenti nello stesso commit
+_2026-12-04 · at 29dee73_
+
+**Why:** Nomi leggibili e coerenti in un template bilingue (fase 3, scelta di Andrea)
+
+**Rejected:** Tenere i nomi attuali, anche italiani
+
+## ADR-013 — Il core porta una mappa dei rinomini delle skill; il pull la usa per spostare le cartelle rinominate nelle istanze e segnalare i riferimenti locali ai vecchi nomi
+_2026-12-04 · at a1753f3_
+
+**Why:** Rinominare tutte le skill senza rompere le istanze alla migrazione (fase 3)
+
+**Rejected:** Rinomina senza mappa, riferimenti sistemati a mano in ogni istanza
+
