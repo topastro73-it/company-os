@@ -28,7 +28,7 @@ Regole comuni a ogni istanza di CompanyOS. Questo file è del core: lo distribui
    l'ACL Drive della zona, non una convenzione. Non scrivere mai output di un cliente fuori
    dalla sua cartella `20-Clienti/{slug}/`.
 2. **Privacy tiers** (classificazione, ortogonale alle zone): 🔴 RESTRICTED (contratti firmati,
-   cap table, IBAN, CF/P.IVA, bilanci non pubblici, salari — solo `vault/` e `40-Finance/`),
+   cap table, IBAN, CF/P.IVA, bilanci non pubblici, salari — solo `vault/`, `40-Finance/` e `20-Clienti/{slug}/contratti/`),
    🟡 INTERNAL (default), 🟢 PUBLIC. Mai PII/🔴 in wiki, learnings, commit message, briefing.
 3. **Scritture esterne** (ClickUp, HubSpot, email, publish Drive verso terzi): sempre
    PREPARE → APPROVE → EXECUTE (`os/protocols/external-writes.md`). Mai eseguire senza approvazione.

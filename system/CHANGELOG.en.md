@@ -57,6 +57,7 @@ Semver. After merging a system change → `osctl publish` to distribute it to Dr
   6) add `assistant.judge` in `config/company.yaml` if you want `always` or `off`; without the key it
   is `ask`.
 - fix(agents): the `compliance` and `legal` boundary is no longer circular: `compliance` owns contracts (commercial, partner, employment, vendor) via `contract-review`, `legal` owns privacy, intellectual property, terms of service and legal risk; `legal` keeps 🔴 data in `vault/` and `40-Finance/`. `/ceo pending` no longer lists proposed decisions: they are in `operating-rhythm` `approvals`.
+- fix(agents): `legal` no longer hands `hr` outcomes on contracts (those belong to `compliance`) but opinions on people matters; privacy is split: `compliance` keeps DPAs, vendor assessment and GDPR evidence for certifications, `legal` legal bases and privacy audit. Kernel rule 2: 🔴 data lives only in `vault/`, `40-Finance/` and `20-Clienti/{slug}/contratti/` (as `secret-scan` allows).
 
 ## [0.13.0] — feat: one version per skill, bilingual frontmatter and English names
 

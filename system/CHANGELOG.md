@@ -57,6 +57,7 @@ Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distrib
   vanno in `os/local/agents/` (o restano dove sono: l'indice li elenca come locali); 6) aggiungi
   `assistant.judge` in `config/company.yaml` se vuoi `always` o `off`; senza la chiave vale `ask`.
 - fix(agents): il confine tra `compliance` e `legal` è senza giri: `compliance` possiede i contratti (commerciali, partner, di lavoro, fornitori) con `contract-review`, `legal` privacy, proprietà intellettuale, termini di servizio e rischio legale; i dati 🔴 di `legal` stanno in `vault/` e `40-Finance/`. `/ceo pending` non elenca più le decisioni proposte: sono in `operating-rhythm` `approvals`.
+- fix(agents): `legal` non assegna più a `hr` esiti su contratti (sono di `compliance`) ma pareri su questioni di persone; la privacy è divisa: `compliance` tiene DPA, vendor assessment ed evidenze GDPR per le certificazioni, `legal` basi giuridiche e audit privacy. Regola 2 del kernel: i dati 🔴 stanno solo in `vault/`, `40-Finance/` e `20-Clienti/{slug}/contratti/` (come ammette `secret-scan`).
 
 ## [0.13.0] — feat: una versione unica di ogni skill, frontmatter bilingue e nomi inglesi
 

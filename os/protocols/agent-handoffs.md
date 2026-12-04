@@ -42,8 +42,8 @@ controller ──esiti───▶ coo (checkpoint) · ceo (FAIL critico)
 ## Regole trasversali
 
 - Deal oltre soglia o con sconto fuori listino → `ceo`.
-- Tutto ciò che tocca dati personali → `compliance`; contratti (commerciali, partner, di lavoro, fornitori) → `compliance` (`contract-review`);
-  privacy, proprietà intellettuale, termini di servizio e rischio legale → `legal`, che rimanda
+- DPA, vendor assessment ed evidenze GDPR per le certificazioni → `compliance`; privacy in senso stretto (basi giuridiche, audit con `/legal privacy-audit`) → `legal`; contratti (commerciali, partner, di lavoro, fornitori) → `compliance` (`contract-review`);
+  proprietà intellettuale, termini di servizio e rischio legale → `legal`, che rimanda
   a `/compliance contract-review` ogni revisione o bozza di contratto.
 - Nessuna data o feature promessa senza `product` e `cto`.
 - Output di un cliente solo in `clienti/{slug}/`.

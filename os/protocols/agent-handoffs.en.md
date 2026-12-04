@@ -42,8 +42,8 @@ controller ──outcomes▶ coo (checkpoint) · ceo (critical FAIL)
 ## Cross-cutting rules
 
 - Deal above the threshold or with an off-list discount → `ceo`.
-- Anything touching personal data → `compliance`; contracts (commercial, partner, employment, vendor) → `compliance` (`contract-review`);
-  privacy, intellectual property, terms of service and legal risk → `legal`,
+- DPAs, vendor assessment and GDPR evidence for certifications → `compliance`; privacy proper (legal bases, audit with `/legal privacy-audit`) → `legal`; contracts (commercial, partner, employment, vendor) → `compliance` (`contract-review`);
+  intellectual property, terms of service and legal risk → `legal`,
   which refers every contract review or draft to `/compliance contract-review`.
 - No date or feature promised without `product` and `cto`.
 - A client's output only in `clienti/{slug}/`.
