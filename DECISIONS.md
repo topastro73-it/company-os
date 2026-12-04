@@ -9,3 +9,8 @@ _2026-12-04 · at ad96dd0_
 
 **Why:** Evita conflitti two-way sullo stesso file; regola 5 del kernel e os/protocols/sync.md
 
+## ADR-002 — Runtime = Claude Code che legge i file; codice solo Python 3 stdlib (piu client Google per Drive) e bash, nessun server
+_2026-12-04 · at ad96dd0_
+
+**Why:** Il template deve girare su qualsiasi macchina senza installazioni; il codice serve solo a sincronizzare e controllare
+
