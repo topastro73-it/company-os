@@ -80,3 +80,10 @@ _2026-12-04 · at 29dee73_
 
 **Rejected:** Tenere i nomi attuali, anche italiani
 
+## ADR-013 — Il core porta una mappa dei rinomini delle skill; il pull la usa per spostare le cartelle rinominate nelle istanze e segnalare i riferimenti locali ai vecchi nomi
+_2026-12-04 · at a1753f3_
+
+**Why:** Rinominare tutte le skill senza rompere le istanze alla migrazione (fase 3)
+
+**Rejected:** Rinomina senza mappa, riferimenti sistemati a mano in ogni istanza
+

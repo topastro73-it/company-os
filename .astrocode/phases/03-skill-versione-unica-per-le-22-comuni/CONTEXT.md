@@ -60,12 +60,23 @@ Claude Code la carica da sola. L'ordinamento per ambito è un campo, non una str
     ciascuno, italiano e inglese); controllo in CI che fa fallire una skill del core sopra 1024.
     I dettagli vanno nel corpo.
 
+12. **Anche `ricerca-contesto` si rinomina** (conferma di Andrea, riportata dall'assistente del
+    progetto): prende un nome inglese esplicativo come le altre; kernel, gancio, test e config
+    d'esempio si aggiornano nello stesso commit.
+13. **Mappa dei rinomini per le istanze:** il core porta un file con la mappa vecchio nome → nuovo
+    nome; il pull la usa per spostare le cartelle delle skill rinominate nell'istanza e per
+    segnalare (senza modificarli) i riferimenti locali ai vecchi nomi, così la migrazione non rompe
+    niente.
+
+## Conseguenze fuori dal repo
+
+- Un sistema personale e un assistente esterno usano il nome `ricerca-contesto`, e un monitor delle
+  sessioni conta le skill per nome: vanno allineati dopo il merge (li allinea Andrea, fuori da
+  questa fase).
+
 ## Domande aperte
 
-- `ricerca-contesto`: la decisione 10 dice "tutto in inglese", la fase 2 aveva fissato il nome
-  `ricerca-contesto` (kernel, gancio, istanze e un assistente esterno lo citano). Raccomandazione:
-  rinominarla come le altre (es. `context-search`) e aggiornare kernel e gancio nello stesso commit;
-  nelle istanze il cambio arriva con il pull. Da confermare con Andrea.
+- Nessuna. Le tabelle (22 scelte e nuovi nomi) si approvano nel piano.
 
 ## Vincoli
 
