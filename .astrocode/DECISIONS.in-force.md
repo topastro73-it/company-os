@@ -86,3 +86,10 @@ _2026-12-04 · at a1753f3_
 **Why:** Rinominare tutte le skill senza rompere le istanze alla migrazione (fase 3)
 
 **Rejected:** Rinomina senza mappa, riferimenti sistemati a mano in ogni istanza
+
+## ADR-014 — Il template contiene l'unione degli agenti delle due famiglie con nomi brevi in inglese (entrano hr, legal, judge; moderator fuori); ogni AGENT.md dichiara le skill di base con context-search sempre presente, controllate in CI; una mappa dei rinomini agenti guida le istanze
+_2026-12-04 · at 3b60f00_
+
+**Why:** Un solo set di agenti per tutte le istanze, ognuno con almeno una skill attiva (fase 4, DEC-040 punti 4 e 8)
+
+**Rejected:** Tenere solo gli agenti di company-os; nomi lunghi descrittivi; riga Skill di base senza controllo
