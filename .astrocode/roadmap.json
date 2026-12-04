@@ -28,8 +28,12 @@
       "number": 3,
       "name": "Skill: versione unica per le 22 comuni con founder-os, piu le generiche di founder-os e publish-to-drive, frontmatter name/description/ambito",
       "slug": "03-skill-versione-unica-per-le-22-comuni",
-      "status": "verified",
-      "milestone": 2
+      "status": "complete",
+      "milestone": 2,
+      "accepted_by": "claude (remote session)",
+      "accepted_kind": "agent",
+      "accepted_at": "2026-12-04T14:01:31.434Z",
+      "cited_evidence": "Andrea in the project thread, message cmsg_01J9kaA4JWKpnMibFoCJ7bEE8PLd8P8CnKBgu4M8oueU7m: 'accetta la fase 3 e unisci la PR 5'"
     },
     {
       "number": 4,
