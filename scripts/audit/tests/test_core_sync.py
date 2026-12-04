@@ -36,7 +36,7 @@ CORE_FILES = {
     "os/kernel/core.md": "# Kernel comune\n",
     "os/kernel/core.en.md": "# Common kernel\n",
     "tools/hooks/supervisor.sh": "#!/usr/bin/env bash\nexit 0\n",
-    "os/skills/ricerca-contesto/SKILL.md": "# Ricerca contesto\n",
+    "os/skills/context-search/SKILL.md": "# Ricerca contesto\n",
 }
 EXCLUDED = ("os/agents/AGENTS.md", "os/skills/SKILLS.md", "os/protocols/README.md")
 EXEC = ("tools/rag/rag-index.py", "tools/core/sync.py", "tools/hooks/supervisor.sh")
@@ -352,7 +352,7 @@ class TestHooksRoot(SyncCase):
         hook = os.path.join(inst, "tools/hooks/supervisor.sh")
         self.assertEqual(sha(hook), sha(os.path.join(self.master, "tools/hooks/supervisor.sh")))
         self.assertTrue(os.stat(hook).st_mode & stat.S_IXUSR)
-        self.assertTrue(os.path.exists(os.path.join(inst, "os/skills/ricerca-contesto/SKILL.md")))
+        self.assertTrue(os.path.exists(os.path.join(inst, "os/skills/context-search/SKILL.md")))
         self.assertEqual(run(inst, "--check").returncode, 0)
         self.assertEqual(sha(os.path.join(inst, ".claude/settings.json")), before)
         with open(hook, "a") as f:
@@ -747,7 +747,7 @@ class TestRealRepo(unittest.TestCase):
 
     def test_core_areas_present(self):
         for area in ("tools/rag/", "os/agents/", "os/skills/", "os/protocols/", "os/kernel/core.md",
-                     "tools/core/sync.py", "tools/hooks/", "os/skills/ricerca-contesto/"):
+                     "tools/core/sync.py", "tools/hooks/", "os/skills/context-search/"):
             self.assertTrue(any(r.startswith(area) for r in self.entries), area)
 
 

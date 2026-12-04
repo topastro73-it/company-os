@@ -1,9 +1,7 @@
 ---
-name: ricerca-contesto
-description: Cerca nel contesto dell'azienda (RAG del repo, poi fonti esterne in sola lettura) prima di rispondere, cita i file trovati e dichiara la ricerca nella riga finale.
-ambito: Base, usata da ogni agente a ogni interazione; non scrive mai nelle fonti esterne.
-status: attivo
-area: sistema
+name: context-search
+description: "IT: Cerca nel contesto dell'azienda prima di rispondere: prima nel RAG del repo, poi nelle fonti esterne configurate, sempre in sola lettura. Serve a ogni domanda che dipende da ciò che l'azienda sa o ha deciso, senza rispondere a memoria. Cita i file trovati e dichiara la ricerca sulla riga finale. È la skill di base di ogni agente. EN: Searches the company context before answering: first the repo RAG, then the configured external sources, always read-only. Use it for every question that depends on what the company knows or has decided, instead of answering from memory. It cites the files it found and declares the search on the closing line. It is the base skill of every agent."
+ambito: sistema
 ---
 
 # Ricerca nel contesto

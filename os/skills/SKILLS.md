@@ -20,7 +20,7 @@ Agenti di riferimento: vedi `ARCHITECTURE.md` §6 (`ceo`, `cos`, `sales`, `deliv
 | **Business Analysis** | `os/skills/business-analysis/SKILL.md` | Product (owner), CEO, CoS | Analisi funzionale interattiva: AS-IS/TO-BE, process map, data model, gap analysis, functional spec |
 | **QA & Testing** | `os/skills/qa-testing/SKILL.md` | CTO (owner), Product | Test plan, test case, test report, smoke/security test in `company/prodotto/testing/` |
 | **ClickUp** | `os/skills/clickup-task-sync/SKILL.md` | Product, CTO, CoS | Sync spec/roadmap/azioni con ClickUp — sempre PREPARE → APPROVE → EXECUTE via `clickup-pending/` |
-| **Ricerca nel contesto** | `os/skills/ricerca-contesto/SKILL.md` | Tutti gli agenti (skill di base) | Cerca nel RAG del repo e nelle fonti esterne in sola lettura prima di rispondere, cita i file, dichiara `RAG` nella riga finale |
+| **Ricerca nel contesto** | `os/skills/context-search/SKILL.md` | Tutti gli agenti (skill di base) | Cerca nel RAG del repo e nelle fonti esterne in sola lettura prima di rispondere, cita i file, dichiara `RAG` nella riga finale |
 | **Operating Rhythm** | `os/skills/operating-rhythm/SKILL.md` | CoS (owner), CEO, Sales, Delivery, Product | Vista della persona sul repo: la mia giornata, prep call, minuta e recap, coda approvazioni, stato account, radar del team |
 | **Gmail** | `os/skills/gmail-reading/SKILL.md` | Tutti gli agenti | Email come contesto (scan, ricerca thread) — mai dati sensibili fuori zona |
 | **Fatture in Cloud** | `os/skills/invoicing-sync/SKILL.md` | Finance (owner), CEO, CoS | Sync fatture emesse, aging crediti, cashflow → `vault/finance/` |

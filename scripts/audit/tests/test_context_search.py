@@ -1,4 +1,4 @@
-"""Test della skill ricerca-contesto: frontmatter IT/EN e comando di ricerca che gira davvero."""
+"""Test della skill context-search: frontmatter IT/EN e comando di ricerca che gira davvero."""
 import os
 import re
 import shlex
@@ -6,7 +6,7 @@ import subprocess
 import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-SKILL_DIR = os.path.join(ROOT, "os", "skills", "ricerca-contesto")
+SKILL_DIR = os.path.join(ROOT, "os", "skills", "context-search")
 
 
 def read(name):
@@ -24,15 +24,17 @@ def frontmatter(text):
     return out
 
 
-class RicercaContestoTest(unittest.TestCase):
+class ContextSearchTest(unittest.TestCase):
     def test_frontmatter_both_languages(self):
         for name in ("SKILL.md", "SKILL.en.md"):
             fm = frontmatter(read(name))
-            self.assertEqual(fm["name"], "ricerca-contesto", name)
-            self.assertTrue(fm.get("description"), name)
-            self.assertTrue(fm.get("ambito"), name)
-            self.assertEqual(fm.get("status"), "attivo", name)
-            self.assertTrue(fm.get("area"), name)
+            self.assertEqual(sorted(fm), ["ambito", "description", "name"], name)
+            self.assertEqual(fm["name"], "context-search", name)
+            desc = fm["description"]
+            self.assertTrue(desc.startswith('"IT: ') and desc.endswith('"'), name)
+            self.assertEqual(desc.count(" EN: "), 1, name)
+            self.assertLessEqual(len(desc) - 2, 1024, name)
+            self.assertEqual(fm["ambito"], "sistema", name)
 
     def test_search_command_runs_on_repo(self):
         for name in ("SKILL.md", "SKILL.en.md"):

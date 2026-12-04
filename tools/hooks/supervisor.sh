@@ -99,11 +99,11 @@ fi
 
 if [ "$LANG_CODE" = en ]; then
   cat <<MSG
-Reminder: every message goes to the supervisor "$SUP" (no exceptions, even a one-line question). Load the skill ricerca-contesto before answering. Use subagents only when two or more competences are needed. Closing line: Agents is never "none" and Skills is always filled in.
+Reminder: every message goes to the supervisor "$SUP" (no exceptions, even a one-line question). Load the skill context-search before answering. Use subagents only when two or more competences are needed. Closing line: Agents is never "none" and Skills is always filled in.
 MSG
 else
   cat <<MSG
-Promemoria: ogni messaggio è preso dal supervisore "$SUP" (nessuna eccezione, anche una domanda di una riga). Carica la skill ricerca-contesto prima di rispondere. Subagenti solo se servono due o più competenze. Riga finale: Agents mai "none" e Skills sempre compilato.
+Promemoria: ogni messaggio è preso dal supervisore "$SUP" (nessuna eccezione, anche una domanda di una riga). Carica la skill context-search prima di rispondere. Subagenti solo se servono due o più competenze. Riga finale: Agents mai "none" e Skills sempre compilato.
 MSG
 fi
 exit 0

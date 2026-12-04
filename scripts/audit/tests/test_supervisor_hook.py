@@ -42,7 +42,7 @@ class SupervisorHookTest(unittest.TestCase):
 
     def assertDefaults(self, out):
         self.assertIn("ceo", out)
-        self.assertIn("ricerca-contesto", out)
+        self.assertIn("context-search", out)
         self.assertIn("Skills", out)
 
     def test_executable_in_repo(self):
@@ -71,7 +71,7 @@ class SupervisorHookTest(unittest.TestCase):
         self.cfg("language: en\n")
         out = self.run_hook()
         self.assertIn("Reminder", out)
-        self.assertIn("ricerca-contesto", out)
+        self.assertIn("context-search", out)
         self.assertNotIn("Promemoria", out)
 
     def test_language_it_default(self):

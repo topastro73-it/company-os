@@ -87,7 +87,7 @@ assistant:
     lookup: "<modello-leggero>"       # ricerche, letture, raccolta di dati, controlli meccanici
     routine: "<modello-intermedio>"   # lavoro di routine: bozze, smistamento, modifiche semplici
     critical: "<modello-avanzato>"    # decisioni, codice complesso, verifiche, dati 🔴
-  # Fonti esterne per la skill ricerca-contesto, interrogate in sola lettura dopo il RAG del repo.
+  # Fonti esterne per la skill context-search, interrogate in sola lettura dopo il RAG del repo.
   # Esempio (segnaposto): context_sources: ["<nome-fonte>: <come interrogarla>"]
   context_sources: []          # vuoto = nessuna fonte esterna
   # Riga finale di trasparenza: i campi fissi li decide il kernel, qui solo gli extra.
