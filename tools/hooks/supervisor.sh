@@ -57,11 +57,13 @@ def fallback(text):
     lines = text.splitlines()
     sup = lang = jdg = ""
     in_sec = False
+    child = None  # rientro dei figli diretti di assistant: (il primo rientro visto nella sezione)
     for i, ln in enumerate(lines):
         if not ln.strip() or ln.lstrip().startswith("#"):
             continue
         if ln[0] not in " \t":
             in_sec = False
+            child = None
             m = re.match(r"^language:(.*)$", ln)
             if m:
                 lang = value(lines, i, m.group(1))
@@ -75,6 +77,11 @@ def fallback(text):
                 if inj:
                     jdg = judge_raw(inj.group(1))
         elif in_sec:
+            ind = ln[:len(ln) - len(ln.lstrip(" \t"))]
+            if child is None:
+                child = ind
+            if ind != child:
+                continue  # chiavi annidate (es. models.supervisor) non valgono
             m = re.match(r"^[ \t]+supervisor:(.*)$", ln)
             if m:
                 sup = value(lines, i, m.group(1))

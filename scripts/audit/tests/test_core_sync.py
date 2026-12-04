@@ -341,6 +341,32 @@ class TestPull(SyncCase):
         for rel in EXEC:
             self.assertTrue(os.stat(os.path.join(inst, rel)).st_mode & stat.S_IXUSR, rel)
 
+    def test_16_exec_bit_restored_when_content_unchanged(self):
+        inst = self.pulled("inst16")
+        for rel in EXEC:
+            p = os.path.join(inst, rel)
+            os.chmod(p, 0o644)
+        r = run(inst, "--from", self.master)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for rel in EXEC:
+            self.assertTrue(os.stat(os.path.join(inst, rel)).st_mode & stat.S_IXUSR, rel)
+        # dry-run non tocca i permessi
+        os.chmod(os.path.join(inst, EXEC[0]), 0o644)
+        r = run(inst, "--from", self.master, "--dry-run")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(os.stat(os.path.join(inst, EXEC[0])).st_mode & stat.S_IXUSR)
+
+    def test_17_no_renamed_header_without_moves(self):
+        inst = make_instance(self.tmp, "inst17")
+        rep = os.path.join(self.tmp, "rep17.md")
+        r = run(inst, "--from", self.master, "--report", rep)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for text in (r.stdout, rd(rep)):
+            self.assertNotIn("rinominati", text)
+            self.assertNotIn("Rinomini", text)
+        r = run(inst, "--from", self.master)
+        self.assertNotIn("rinominati", r.stdout)
+
 
 class TestHooksRoot(SyncCase):
     def test_hook_pulled_checked_and_settings_untouched(self):

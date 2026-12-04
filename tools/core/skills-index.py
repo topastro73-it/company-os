@@ -101,9 +101,12 @@ def render(skills, lang):
             "le skill locali (`os/local/skills/`) sono marcate (locale)."), ""]
     tag = " (local)" if en else " (locale)"
 
+    def path(i):  # l'indice EN rimanda al gemello inglese, quello IT al SKILL.md
+        return i["path"][:-len(".md")] + ".en.md" if en else i["path"]
+
     def line(i):
         text = i["en"] if en else i["it"]
-        return f"- **{i['name']}**{tag if i['local'] else ''} — `{i['path']}` — {text}"
+        return f"- **{i['name']}**{tag if i['local'] else ''} — `{path(i)}` — {text}"
 
     good = [i for i in skills.values() if not i["problem"]]
     for ambito in AMBITI:
@@ -113,7 +116,7 @@ def render(skills, lang):
     bad = sorted((i for i in skills.values() if i["problem"]), key=lambda i: i["name"])
     if bad:
         out += [f"## {FIX_EN if en else FIX}", ""]
-        out += [f"- **{i['name']}**{tag if i['local'] else ''} — `{i['path']}` — {i['problem']}"
+        out += [f"- **{i['name']}**{tag if i['local'] else ''} — `{path(i)}` — {i['problem']}"
                 for i in bad]
         out.append("")
     return "\n".join(out).rstrip("\n") + "\n"

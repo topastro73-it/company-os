@@ -99,6 +99,14 @@ def _walk(root, rels):
                 yield os.path.relpath(os.path.join(dirpath, f), root)
 
 
+_PLACEHOLDER_RX = re.compile(r"<[^>]*>|(^|[@.])example\.(com|org|net)$", re.I)
+
+
+def _is_placeholder(value):
+    """Segnaposto del template (`<Company>`, `info@example.com`), non un dato d'istanza."""
+    return bool(_PLACEHOLDER_RX.search(str(value).strip()))
+
+
 def _deny_terms(repo, ecfg):
     terms = set(ecfg.get("deny_terms") or [])
     company = (load_yaml(os.path.join(repo, "config/company.yaml")) or {}).get("company", {})
@@ -119,6 +127,9 @@ def _deny_terms(repo, ecfg):
         for d in os.listdir(clienti):
             if os.path.isdir(os.path.join(clienti, d)):
                 terms.add(d)
+    # config/*.yaml assente: load_yaml ripiega su *.example.yaml, i cui segnaposto non sono termini
+    explicit = set(ecfg.get("deny_terms") or [])
+    terms = {t for t in terms if t in explicit or not _is_placeholder(t)}
     allow = {a.lower() for a in ecfg.get("allow_terms") or []}
     return sorted(t for t in terms if len(t) >= 3 and t.lower() not in allow)
 
