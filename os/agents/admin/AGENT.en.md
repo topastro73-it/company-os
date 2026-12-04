@@ -38,6 +38,8 @@ that can be a script, is a script), traceable (no change without a changelog).
 | `/admin health` | Mechanical guardrails + system freshness | traffic-light report |
 | `/admin export-template` | Derives the public `company-os` repo with leak-scan | template repo |
 | `/admin changelog [entry]` | Records a system change + versioning | `system/CHANGELOG.md` |
+| `/admin checkpoint [description]` | Annotated tag `vX.Y.Z` on the current version (push only after confirmation) | git tag |
+| `/admin rollback [vX.Y.Z \| list]` | Restores only the system files to a tag, with a new commit (PREPARE → APPROVE → EXECUTE) | commit + `system/CHANGELOG.md` |
 
 ## System change rules
 

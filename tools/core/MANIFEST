@@ -1,12 +1,14 @@
 # MANIFEST del core comune di company-os. Generato da tools/core/sync.py: non editare a mano.
 # Un solo MANIFEST, una sola versione (system/CHANGELOG.md). Vedi ADR-004 e ADR-008.
 # version 0.13.0
-c6c1950509cdd9c359dce13582e2678c86691398ae7a6844005cbe21a54b0229  os/agents/admin/AGENT.en.md
-79b6abde171e9c7f4bbe633bbf7e4c7c9b3b9465f4bbefbd4c4efa6e971ea780  os/agents/admin/AGENT.md
+8f36f7b52a8b8d79a6b232540baed3f4ea0b54b2344f6eb7e29f38f4a21b645d  os/agents/admin/AGENT.en.md
+6a9d1ce550501aa622450e70269673f3fec348545748c394fb395be6a4dd7929  os/agents/admin/AGENT.md
 d71649056df85e7e864d1aca668bdf78c3cc8fba823d296ea571fb176afb316b  os/agents/admin/commands/acl-audit.en.md
 c0daa5b1025750c3ccc844912cc6145b15268e716472d870312a1e4fe3e6f1f5  os/agents/admin/commands/acl-audit.md
 019b2311e72c3899750a09a132ce146d076f2c06a54d58a94140d9975a32dd33  os/agents/admin/commands/changelog.en.md
 3cd15f815504ebcdc8648a3d6c1d2386074ba4d41626298427b5ddade0b582af  os/agents/admin/commands/changelog.md
+7d06d29a5aa1e1610e2926abc645e5e6faf12de47c9105ec19a3f6e9d277771b  os/agents/admin/commands/checkpoint.en.md
+ed7d538050604f32950ba9f3b7929de1a18eb14e418154d9bc3efa3d8a52cab1  os/agents/admin/commands/checkpoint.md
 63eac238dec117dd2c1e5933877ab5ac3d7715505860f2f3129ac52e9271edc7  os/agents/admin/commands/export-template.en.md
 2258afc2dcb269f92086e315b555e25bb3c1080eaa5e1b9cf4faef2e9ca486ab  os/agents/admin/commands/export-template.md
 a6e88496d78b618ae419fb242faf50f32bedeb131db2e5409f03d26786c571b1  os/agents/admin/commands/health.en.md
@@ -15,6 +17,8 @@ a6e88496d78b618ae419fb242faf50f32bedeb131db2e5409f03d26786c571b1  os/agents/admi
 8124ac5270a014f76933be3ffc6729ad19b0fecdc7a2374f08a300e7f30db7cc  os/agents/admin/commands/onboard-person.md
 c7f5b18e882d2b07659236d3e6674d89c3ecb0cf565fa9946f570da28df01c33  os/agents/admin/commands/publish.en.md
 2d5e213994dc856dc216d79578f605240ac2b53e560cc98e60e9a875627276f0  os/agents/admin/commands/publish.md
+16b5550e04dff40c9a48263c896ab6f21e77aad7d15ddb04aa0bd1307e144d57  os/agents/admin/commands/rollback.en.md
+57047f19eeeed702df109fcd147c69ef5d3619e83057c4dc7d2a741964baa612  os/agents/admin/commands/rollback.md
 657b6ad33716a16bf5a0b4b05bfd5c1e4f53f4bae5cc3cd689e83ce47f3fab6c  os/agents/admin/commands/setup.en.md
 da2cf6a529abe577f7995c5d8ae24c5ec28a1fc9654118953598d86f479e9074  os/agents/admin/commands/setup.md
 8958aad14598f3e40136793ec1e9a38bca57dc095ab3f83c711610e4fcc476b0  os/agents/admin/commands/snapshot.en.md
