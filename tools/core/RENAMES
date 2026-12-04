@@ -1,0 +1,8 @@
+# Mappa dei rinomini delle skill del core (ADR-013).
+# Formato: una riga `<vecchio> <nuovo>` (nomi di cartella in os/skills/), commenti con `#`.
+# Il pull (tools/core/sync.py --from) legge la mappa dalla sorgente: sposta in os/skills/<nuovo>/ i file
+# non del core rimasti nella vecchia cartella e segnala, senza modificarli, i riferimenti locali ai
+# vecchi nomi. Vedi os/protocols/sync.md, sezione "Skill rinominate".
+# Regole: la mappa è cumulativa (le righe non si tolgono mai); nessuna catena né ciclo: se una skill
+# già rinominata cambia ancora nome, la riga esistente passa al nome finale e se ne aggiunge una per
+# il nome intermedio; un vecchio nome compare una sola volta, un nuovo nome una sola volta.

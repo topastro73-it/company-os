@@ -27,6 +27,11 @@ Radici del core: `tools/core/`, `tools/rag/`, `tools/hooks/`, `os/agents/`, `os/
 `os/protocols/`, `os/kernel/`. Il pull ripristina il bit di esecuzione di `tools/core/sync.py`,
 `tools/rag/rag-*.py` e `tools/hooks/supervisor.sh`.
 
+Skill rinominate: se la sorgente porta `tools/core/RENAMES` (righe `<vecchio> <nuovo>`), il pull
+sposta in `os/skills/<nuovo>/` i file non del core rimasti in `os/skills/<vecchio>/`, avvisa delle
+collisioni (mai sovrascrive né cancella) e segnala, senza modificarli, i riferimenti locali ai vecchi
+nomi (`os/local/`, `zones/`, `config/`, `CLAUDE.md`, indici). Vedi `os/protocols/sync.md`.
+
 Altre opzioni: `--root <dir>` (default: radice git della cartella corrente, altrimenti la
 cartella corrente), `--report` scrive il corpo di PR in markdown (`core vX.Y.Z`),
 `--github-output` appende `changed=true|false` e `version=X.Y.Z`.
@@ -58,6 +63,12 @@ FORBIDDEN_PREFIXES = ("config/", "os/local/", ".github/workflows/")
 EXEC_FILES = ("tools/core/sync.py", "tools/hooks/supervisor.sh")
 EXEC_PATTERN = re.compile(r"^tools/rag/rag-[a-z]+\.py$")
 SKIP_PARTS = {"__pycache__"}
+RENAMES_REL = "tools/core/RENAMES"
+SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+REF_EXT = (".md", ".yaml", ".yml", ".json", ".txt", ".sh", ".py")
+REF_MAX_BYTES = 1024 * 1024
+REF_SCAN_DIRS = ("os/local", "zones", "config")
+REF_SCAN_FILES = ("CLAUDE.md", "CLAUDE.en.md")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 CHANGELOG_RE = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", re.M)
 
@@ -152,6 +163,116 @@ def parse_manifest(text, label="MANIFEST"):
     if not version or not re.match(r"^\d+\.\d+\.\d+$", version):
         raise SyncError(f"{label}: manca la riga `# version X.Y.Z`", 2)
     return version, entries
+
+
+def parse_renames(text, label="RENAMES"):
+    """Ritorna {vecchio: nuovo} dalla mappa dei rinomini. Solleva SyncError(code=2) se non valida.
+
+    Righe `<vecchio> <nuovo>`; commenti `#` e righe vuote ammessi. Slug validi, vecchio ≠ nuovo,
+    nessun vecchio e nessun nuovo ripetuto, nessun nuovo che sia anche un vecchio (niente catene).
+    """
+    out, news = {}, set()
+    for n, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        bits = line.split()
+        if len(bits) != 2:
+            raise SyncError(f"{label} riga {n}: attese due colonne `<vecchio> <nuovo>`: {line!r}", 2)
+        old, new = bits
+        for slug in (old, new):
+            if not SLUG_RE.match(slug) or len(slug) > 64:
+                raise SyncError(f"{label} riga {n}: nome non valido `{slug}`", 2)
+        if old == new:
+            raise SyncError(f"{label} riga {n}: `{old}` rinominato in se stesso", 2)
+        if old in out:
+            raise SyncError(f"{label} riga {n}: vecchio nome ripetuto `{old}`", 2)
+        if new in news:
+            raise SyncError(f"{label} riga {n}: nuovo nome ripetuto `{new}`", 2)
+        out[old] = new
+        news.add(new)
+    for old, new in out.items():
+        if new in out:
+            raise SyncError(f"{label}: catena `{old}` → `{new}` → `{out[new]}`: "
+                            "aggiorna la riga al nome finale", 2)
+    return out
+
+
+def plan_skill_moves(root, renames, old_entries, new_entries):
+    """Pianifica lo spostamento dei file non del core dalle vecchie cartelle skill alle nuove.
+
+    Ritorna (spostamenti [(src_rel, dst_rel)], avvisi)."""
+    root = Path(root)
+    moves, warnings, taken = [], [], set()
+    for old, new in renames.items():
+        old_dir = root / "os" / "skills" / old
+        if not old_dir.is_dir():
+            continue
+        if (root / "os" / "local" / "skills" / new).is_dir():
+            warnings.append(f"os/local/skills/{new}/ esiste: la skill locale ombreggia quella del "
+                            f"core (ex `{old}`)")
+        for dirpath, dirs, files in os.walk(old_dir):
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_PARTS)
+            for f in sorted(files):
+                src = Path(dirpath, f)
+                rel = src.relative_to(root).as_posix()
+                if rel in old_entries or src.is_symlink() or not src.is_file():
+                    continue  # i file del core seguono la logica di rimozione
+                dst = f"os/skills/{new}/" + src.relative_to(old_dir).as_posix()
+                if dst in new_entries or dst in taken or (root / dst).exists():
+                    warnings.append(f"collisione: {rel} non spostato, esiste già {dst}")
+                    continue
+                taken.add(dst)
+                moves.append((rel, dst))
+    return moves, warnings
+
+
+def scan_old_references(root, renames):
+    """Righe di file locali che citano un vecchio nome di skill: [(file, riga, vecchio, nuovo)]."""
+    root = Path(root)
+    if not renames:
+        return []
+    pats = []
+    for old, new in renames.items():
+        e = re.escape(old)
+        pats.append((old, new, re.compile(rf"skills/{e}(?![a-z0-9-])")))
+        if "-" in old:
+            pats.append((old, new, re.compile(rf"(?<![a-z0-9-]){e}(?![a-z0-9-])")))
+    cands = []
+    for rel in REF_SCAN_FILES:
+        cands.append(root / rel)
+    for base in REF_SCAN_DIRS:
+        for dirpath, dirs, files in os.walk(root / base):
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_PARTS)
+            for f in sorted(files):
+                cands.append(Path(dirpath, f))
+    for d, prefixes in (("os/skills", ("SKILLS",)), ("os/agents", ("AGENTS",))):
+        base = root / d
+        if base.is_dir():
+            cands += sorted(p for p in base.iterdir() if p.name.startswith(prefixes) and p.is_file())
+    found, seen = [], set()
+    for p in cands:
+        try:
+            rel = p.relative_to(root).as_posix()
+        except ValueError:
+            continue
+        if rel in seen or not p.is_file() or p.is_symlink() or not rel.endswith(REF_EXT):
+            continue
+        seen.add(rel)
+        if rel.startswith("config/") and rel.endswith((".example.yaml", ".example.yml")):
+            continue
+        try:
+            if p.stat().st_size > REF_MAX_BYTES:
+                continue
+            text = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for n, line in enumerate(text.splitlines(), 1):
+            hit = set()
+            for old, new, rx in pats:
+                if old not in hit and rx.search(line):
+                    hit.add(old)
+                    found.append((rel, n, old, new))
+    return found
 
 
 def read_local_manifest(root):
@@ -355,6 +476,12 @@ def do_pull(root, spec, dry_run, force, report, github_output):
             if sha256_bytes(data) != digest:
                 raise SyncError(f"sorgente incoerente: sha256 diverso dal MANIFEST per {rel}", 2)
             payload[rel] = data
+        renames = {}
+        if (src / RENAMES_REL).is_file():
+            if RENAMES_REL not in new_entries:
+                raise SyncError(f"sorgente incoerente: {RENAMES_REL} non è nel MANIFEST", 2)
+            renames = parse_renames((src / RENAMES_REL).read_text(encoding="utf-8"),
+                                    "RENAMES della sorgente")
         if old_version and vkey(new_version) < vkey(old_version) and not force:
             raise SyncError(f"downgrade rifiutato: sorgente v{new_version} < locale "
                             f"v{old_version} (usa --force)")
@@ -375,11 +502,15 @@ def do_pull(root, spec, dry_run, force, report, github_output):
                 removed.append(rel)
             else:
                 warnings.append(f"{rel}: tolto dal core ma modificato in locale, resta dov'è")
+        moves, move_warnings = plan_skill_moves(root, renames, old_entries, new_entries)
+        warnings += move_warnings
+        refs = scan_old_references(root, renames)
         manifest_changed = old_text != new_text
-        changed = bool(added or updated or removed or conflicts or manifest_changed)
-        if changed and not (added or updated or removed or conflicts):
+        changed = bool(added or updated or removed or conflicts or moves or manifest_changed)
+        if changed and not (added or updated or removed or conflicts or moves):
             print("(cambia solo il MANIFEST)")
-        print_summary(new_version, added, updated, removed, conflicts, warnings, changed, dry_run)
+        print_summary(new_version, added, updated, removed, conflicts, warnings, changed, dry_run,
+                      moves, refs)
         if changed and not dry_run:
             for rel in added + updated + conflicts:
                 atomic_write(root / rel, payload[rel], wants_exec(rel))
@@ -387,14 +518,20 @@ def do_pull(root, spec, dry_run, force, report, github_output):
                 p = root / rel
                 if wants_exec(rel) and p.is_file():
                     p.chmod(p.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+            for src_rel, dst_rel in moves:
+                atomic_write(root / dst_rel, (root / src_rel).read_bytes(), False)
+                (root / src_rel).unlink()
             for rel in removed:
                 (root / rel).unlink()
                 prune_empty_dirs(root, (root / rel).parent)
+            for src_rel, _ in moves:
+                prune_empty_dirs(root, (root / src_rel).parent)
             atomic_write(root / MANIFEST_REL, new_text.encode("utf-8"))
         if not dry_run:
-            if report and changed:
+            if report and (changed or refs):
                 Path(report).write_text(render_report(new_version, added, updated, removed,
-                                                      conflicts, warnings), encoding="utf-8")
+                                                      conflicts, warnings, moves, refs),
+                                        encoding="utf-8")
             if github_output:
                 with open(github_output, "a", encoding="utf-8") as f:
                     f.write(f"changed={'true' if changed else 'false'}\nversion={new_version}\n")
@@ -408,11 +545,16 @@ def prune_empty_dirs(root, d):
         d = d.parent
 
 
-def print_summary(version, added, updated, removed, conflicts, warnings, changed, dry_run):
+def print_summary(version, added, updated, removed, conflicts, warnings, changed, dry_run,
+                  moves=(), refs=()):
     prefix = "[dry-run] " if dry_run else ""
     print(f"{prefix}core v{version}")
     if not changed:
         print("nessun cambiamento")
+        for w in warnings:
+            print(f"! avviso: {w}")
+        if refs:
+            print_refs(refs)
         return
     for title, items in (("aggiunti", added), ("aggiornati", updated), ("rimossi", removed),
                          ("conflitti (sovrascritti)", conflicts)):
@@ -420,11 +562,23 @@ def print_summary(version, added, updated, removed, conflicts, warnings, changed
             print(f"{title}:")
             for rel in items:
                 print(f"  {rel}")
+    if moves:
+        print("Rinomini (file locali spostati nella cartella nuova):")
+        for a, b in moves:
+            print(f"  {a} → {b}")
     for w in warnings:
         print(f"! avviso: {w}")
+    if refs:
+        print_refs(refs)
 
 
-def render_report(version, added, updated, removed, conflicts, warnings):
+def print_refs(refs):
+    print("Riferimenti ai vecchi nomi da sistemare a mano:")
+    for rel, n, old, new in refs:
+        print(f"  {rel}:{n}: {old} → {new}")
+
+
+def render_report(version, added, updated, removed, conflicts, warnings, moves=(), refs=()):
     out = [f"# core v{version}", "",
            "Aggiornamento del core comune tirato dal master con `tools/core/sync.py --from`.", ""]
     for title, items in (("Aggiunti", added), ("Aggiornati", updated), ("Rimossi", removed),
@@ -434,6 +588,14 @@ def render_report(version, added, updated, removed, conflicts, warnings):
             out.append(f"## {title}")
             out += [f"- `{i}`" if title != "Avvisi" else f"- {i}" for i in items]
             out.append("")
+    if moves:
+        out.append("## Rinomini")
+        out += [f"- `{a}` → `{b}`" for a, b in moves]
+        out.append("")
+    if refs:
+        out.append("## Riferimenti ai vecchi nomi da sistemare a mano")
+        out += [f"- `{rel}:{n}`: {old} → {new}" for rel, n, old, new in refs]
+        out.append("")
     return "\n".join(out)
 
 
