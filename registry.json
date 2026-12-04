@@ -48,6 +48,16 @@
       "branch": "claude/astro-adopt-dec040",
       "claimed_at": "2026-12-04T09:19:09.599Z",
       "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 4,
+      "milestone": 2,
+      "name": "Agenti: unione delle due famiglie (entrano hr, legal, giudice; onboarding in admin/setup; esce moderator), ogni AGENT.md con riga Skill di base",
+      "owner": "andrea.toponi@icloud.com",
+      "branch": "claude/astro-adopt-dec040",
+      "claimed_at": "2026-12-04T09:19:12.612Z",
+      "status": "active"
     }
   ]
 }
