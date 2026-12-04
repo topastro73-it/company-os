@@ -26,6 +26,11 @@ __pycache__/
 *.json
 !config/**/*.json
 !company/.snapshot-manifest.json
+# astro-code: stato di pianificazione versionato (roadmap, stato, config)
+!.astrocode/*.json
 
 # macOS
 .DS_Store
+
+# astro-code: harness-created agent worktrees — never commit these
+.claude/worktrees/

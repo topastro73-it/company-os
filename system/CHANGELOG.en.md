@@ -4,6 +4,18 @@ Every change to system files (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tools/`)
 an entry here in the same commit. Categories: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. After merging a system change → `osctl publish` to distribute it to Drive.
 
+## [0.10.0] — feat: planning with astro-code and the shared-core roadmap
+
+- feat(system): the repo adopts [astro-code](https://github.com/uublive/astro-code) to plan work on
+  the template. State lives in `.astrocode/` (project, conventions, decisions, roadmap); milestone,
+  phase and decision numbers are claimed from the registry on the `astro-registry` branch.
+- feat(system): milestone "Core comune del template (DEC-040)" with four phases still to discuss
+  and plan: core distribution (the RAG module mechanism extended to agents, skills, protocols and
+  kernel rules, with company-os as master), six portfolio rules in the kernel, a single version of
+  the skills, merging the two agent families.
+- change(kernel): `CLAUDE.md` and `CLAUDE.en.md` gain an astro-code section; new `AGENTS.md`;
+  `.gitignore` excludes `.claude/worktrees/`.
+
 ## [0.9.1] — change: default embedding model bge-m3
 
 - change(admin): `/admin setup` Phase 0b (local/hybrid) suggests `ollama pull bge-m3` instead of
