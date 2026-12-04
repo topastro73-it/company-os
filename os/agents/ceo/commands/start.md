@@ -70,4 +70,4 @@ metriche stale, priorità della settimana. Il mensile aggiunge: retrospettiva ri
 non-fatto, rischi (OKR, partner, runway), 3 domande strategiche.
 
 ## Destinazione
-Zona `direzione` — aggiornamenti a `ceo-cadence.md` e `ceo-routine.md`. Nessun report file.
+Zona `direzione` — aggiornamenti a `ceo-cadence.md` e `ceo-commitments.md`. Nessun report file.

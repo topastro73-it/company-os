@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "run": 4,
+  "mode": "full",
+  "reason": "verifier ran full (plan: narrowed: 1 of 17 unmet)",
+  "broad": false,
+  "commit": "bc6e5416f6e715ae6aaaa26b6942cdff91fde04d",
+  "criteria_sha": "sha256:2da44bf562cf2eef620ebccecdecabf2a44c5fa58c6afde3451c98480fc97bfb",
+  "at": "2026-12-04T16:50:19.072Z",
+  "base": {
+    "run": 4,
+    "commit": "bc6e5416f6e715ae6aaaa26b6942cdff91fde04d",
+    "fast": true
+  },
+  "fast": {
+    "mode": "milestone",
+    "tests": [],
+    "command": null,
+    "reason": "no linked tests"
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C2",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C3",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C4",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C5",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C6",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C7",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C8",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C9",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C10",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C11",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C12",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C13",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C14",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C15",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C16",
+      "status": "carried",
+      "evidence": "carried",
+      "last": "unobserved",
+      "full_check": "milestone",
+      "suite": true
+    },
+    {
+      "id": "C17",
+      "status": "passed",
+      "evidence": "observed"
+    }
+  ]
+}

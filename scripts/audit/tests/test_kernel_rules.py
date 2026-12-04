@@ -76,6 +76,25 @@ class KernelRulesTest(unittest.TestCase):
         for key in assistant_keys(IT):
             self.assertIn(key[len("assistant."):], section, key)
 
+    def test_judge_rule_in_both_languages(self):
+        for name, text, heading, ask_words in (
+            ("it", IT, "Numeri e fatti di stato", "chiede"),
+            ("en", EN, "Numbers and status facts", "asks"),
+        ):
+            self.assertIn(heading, headings(text, "###"), name)
+            body = text.split("### " + heading, 1)[1].split("\n### ", 1)[0]
+            self.assertIn("/judge check", body, name)
+            self.assertIn("assistant.judge", body, name)
+            for value in ("`ask`", "`always`", "`off`"):
+                self.assertIn(value, body, name)
+            self.assertIn(ask_words, body.lower(), name)
+
+    def test_judge_rule_after_context_search(self):
+        for text, a, b in ((IT, "Ricerca nel contesto prima di rispondere", "Numeri e fatti di stato"),
+                           (EN, "Context search before answering", "Numbers and status facts")):
+            h = headings(text, "###")
+            self.assertEqual(h.index(b), h.index(a) + 1)
+
     def test_no_ac_init_block_in_kernel(self):
         for text in (IT, EN):
             for h in ("The loop", "Rules that matter", "Invoking the commands"):

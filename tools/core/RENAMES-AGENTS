@@ -1,0 +1,13 @@
+# Mappa dei rinomini degli agenti del core (ADR-014).
+# Formato: una riga `<vecchio> <nuovo>` (nomi di cartella in os/agents/), commenti con `#`.
+# Il pull (tools/core/sync.py --from) legge la mappa dalla sorgente: sposta in os/agents/<nuovo>/ i file
+# non del core rimasti nella vecchia cartella (anche se la cartella nuova esiste già: i file si
+# aggiungono, mai sovrascritti) e segnala, senza modificarli, i riferimenti locali ai vecchi nomi.
+# Vedi os/protocols/sync.md, sezione "Agenti rinominati".
+# Regole: la mappa è cumulativa (le righe non si tolgono mai); nessuna catena né ciclo: se un agente
+# già rinominato cambia ancora nome, la riga esistente passa al nome finale e se ne aggiunge una per
+# il nome intermedio; un vecchio nome compare una sola volta, un nuovo nome una sola volta.
+chief-of-staff cos
+cfo finance
+product-manager product
+ceo-routine ceo

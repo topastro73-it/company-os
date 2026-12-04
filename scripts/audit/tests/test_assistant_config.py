@@ -19,6 +19,7 @@ class AssistantConfigTest(unittest.TestCase):
     def test_defaults(self):
         self.assertEqual(self.a["supervisor"], "ceo")
         self.assertEqual(self.a["voice"], "normal")
+        self.assertEqual(self.a["judge"], "ask")
         self.assertIs(self.a["role_marker"], False)
         self.assertEqual(self.a["context_sources"], [])
         self.assertEqual(self.a["transparency"]["extra_fields"], [])
@@ -47,6 +48,12 @@ class AssistantConfigTest(unittest.TestCase):
             if s:
                 prev_comment = prev_comment and not m
         self.assertGreaterEqual(checked, 10)  # 3 + 3 modelli + 2 + 2 contenitori
+
+    def test_judge_comment_lists_values_and_default(self):
+        lines = open(EXAMPLE, encoding="utf-8").read().splitlines()
+        line = next(l for l in lines if re.match(r"\s+judge:", l))
+        self.assertIn("ask | always | off", line)
+        self.assertIn("default", line)
 
     def test_no_real_sources_or_personal_paths(self):
         text = open(EXAMPLE, encoding="utf-8").read().split("\nassistant:")[1]

@@ -28,7 +28,7 @@ Regole comuni a ogni istanza di CompanyOS. Questo file è del core: lo distribui
    l'ACL Drive della zona, non una convenzione. Non scrivere mai output di un cliente fuori
    dalla sua cartella `20-Clienti/{slug}/`.
 2. **Privacy tiers** (classificazione, ortogonale alle zone): 🔴 RESTRICTED (contratti firmati,
-   cap table, IBAN, CF/P.IVA, bilanci non pubblici, salari — solo `vault/` e `40-Finance/`),
+   cap table, IBAN, CF/P.IVA, bilanci non pubblici, salari — solo `vault/` (in git; contratti firmati in `vault/contratti/{slug}/`), `40-Finance/` e `70-Contratti-Riservati/` su Drive; `20-Clienti/{slug}/contratti/` ha solo un README puntatore),
    🟡 INTERNAL (default), 🟢 PUBLIC. Mai PII/🔴 in wiki, learnings, commit message, briefing.
 3. **Scritture esterne** (ClickUp, HubSpot, email, publish Drive verso terzi): sempre
    PREPARE → APPROVE → EXECUTE (`os/protocols/external-writes.md`). Mai eseguire senza approvazione.
@@ -82,6 +82,15 @@ Prima di rispondere a ciò che dipende da quanto l'azienda sa o ha deciso, si ce
 del repo, poi nelle fonti di `assistant.context_sources`, in sola lettura (passo saltato se la
 chiave manca o è vuota). Si citano i file trovati; se non si trova nulla si scrive "non trovato".
 I passi sono nella skill `context-search`.
+
+### Numeri e fatti di stato
+
+Quando un messaggio della persona o la risposta contiene numeri o fatti di stato (ricavi, incassi,
+costi, saldi, scadenze; firmato, pagato, aperto, chiuso, metriche), prima di darli per buoni
+l'assistente chiede alla persona, in una riga, se vuole passarli da `/judge check` (agente `judge`:
+verifica su due fonti indipendenti). La domanda si fa una volta per risposta e non blocca la
+risposta. `assistant.judge` vale `ask` (default, anche senza config: chiede), `always` (passa dal
+judge senza chiedere) o `off` (non chiede).
 
 ### Voce
 

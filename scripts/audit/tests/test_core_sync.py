@@ -672,6 +672,150 @@ class TestRenames(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(inst, "os/skills/vecchia-skill/SKILL.md")))
 
 
+class TestAgentRenames(unittest.TestCase):
+    """Mappa dei rinomini degli agenti: il pull sposta i file locali e segnala i riferimenti."""
+
+    V1 = {
+        "tools/core/sync.py": "# finto sync\n",
+        "os/agents/alfa/AGENT.md": "# Alfa\n",
+        "os/kernel/core.md": "# Kernel\n",
+    }
+    V2 = {
+        "tools/core/sync.py": "# finto sync\n",
+        "os/agents/alfa/AGENT.md": "# Alfa\n",
+        "os/agents/beta/AGENT.md": "# Beta\n",
+        "os/kernel/core.md": "# Kernel\n",
+        "tools/core/RENAMES-AGENTS": "# mappa\nvecchio-agente alfa\nvecchio beta\n",
+    }
+    master = TestRenames.master
+    tree_hash = staticmethod(TestRenames.tree_hash)
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.m1 = self.master("m1", self.V1, "1.0.0")
+        self.m2 = self.master("m2", self.V2, "1.1.0")
+
+    def instance(self, name="inst"):
+        inst = make_instance(self.tmp, name)
+        r = run(inst, "--from", self.m1)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return inst
+
+    def populated(self):
+        inst = self.instance()
+        write(inst, "os/agents/vecchio-agente/AGENT.md", "# Locale che collide\n")
+        write(inst, "os/agents/vecchio-agente/commands/locale.md", "# Locale\r\nbyte\n")
+        write(inst, "os/agents/vecchio/commands/x.md", "# X\n")
+        write(inst, "os/agents/estraneo/AGENT.md", "# Estraneo\n")
+        write(inst, "CLAUDE.md", "regola\nvedi os/agents/vecchio-agente/AGENT.md\n"
+                                 "agente `[vecchio]` risponde\n")
+        write(inst, "os/local/regole.md", "lancia /vecchio qui\nusa vecchio-agente sempre\n"
+                                          "ma non vecchio-agente-extra\n")
+        return inst
+
+    def test_dry_run_lists_moves_and_writes_nothing(self):
+        inst = self.populated()
+        before = self.tree_hash(inst)
+        r = run(inst, "--from", self.m2, "--dry-run")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("os/agents/alfa/commands/locale.md", r.stdout)
+        self.assertIn("os/agents/beta/commands/x.md", r.stdout)
+        self.assertEqual(self.tree_hash(inst), before)
+
+    def test_pull_moves_reports_and_keeps_collisions(self):
+        inst = self.populated()
+        local_sha = sha(os.path.join(inst, "os/agents/vecchio-agente/commands/locale.md"))
+        x_sha = sha(os.path.join(inst, "os/agents/vecchio/commands/x.md"))
+        ref_files = ("CLAUDE.md", "os/local/regole.md")
+        ref_before = {rel: sha(os.path.join(inst, rel)) for rel in ref_files}
+        estraneo = sha(os.path.join(inst, "os/agents/estraneo/AGENT.md"))
+        rep = os.path.join(self.tmp, "rep.md")
+        r = run(inst, "--from", self.m2, "--report", rep)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(sha(os.path.join(inst, "os/agents/alfa/commands/locale.md")), local_sha)
+        self.assertEqual(sha(os.path.join(inst, "os/agents/beta/commands/x.md")), x_sha)
+        self.assertFalse(os.path.exists(os.path.join(inst, "os/agents/vecchio")))
+        self.assertFalse(os.path.exists(
+            os.path.join(inst, "os/agents/vecchio-agente/commands")))
+        # collisione: il file del core non è sovrascritto, il locale resta
+        self.assertEqual(rd(os.path.join(inst, "os/agents/alfa/AGENT.md")), "# Alfa\n")
+        self.assertEqual(rd(os.path.join(inst, "os/agents/vecchio-agente/AGENT.md")),
+                         "# Locale che collide\n")
+        self.assertEqual(sha(os.path.join(inst, "os/agents/estraneo/AGENT.md")), estraneo)
+        for text in (r.stdout, rd(rep)):
+            self.assertIn("Agenti rinominati", text)
+            self.assertIn("collisione", text)
+            self.assertIn("CLAUDE.md:2", text)
+            self.assertIn("CLAUDE.md:3", text)
+            self.assertIn("os/local/regole.md:1", text)
+            self.assertIn("os/local/regole.md:2", text)
+            self.assertNotIn("regole.md:3", text)
+            self.assertIn("vecchio-agente → alfa", text)
+            self.assertIn("vecchio → beta", text)
+        for rel in ref_files:
+            self.assertEqual(sha(os.path.join(inst, rel)), ref_before[rel], rel)
+        self.assertEqual(run(inst, "--check").returncode, 0)
+
+    def test_second_pull_is_empty(self):
+        inst = self.populated()
+        self.assertEqual(run(inst, "--from", self.m2).returncode, 0)
+        after = self.tree_hash(inst)
+        gh = os.path.join(self.tmp, "gh.txt")
+        r = run(inst, "--from", self.m2, "--github-output", gh)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("changed=false", rd(gh))
+        self.assertEqual(self.tree_hash(inst), after)
+
+    def test_local_agent_folder_warns(self):
+        inst = self.instance()
+        write(inst, "os/local/agents/alfa/AGENT.md", "# Locale\n")
+        write(inst, "os/agents/vecchio-agente/commands/locale.md", "# L\n")
+        r = run(inst, "--from", self.m2)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("os/local/agents/alfa", r.stdout)
+
+    def test_invalid_maps_rejected_nothing_written(self):
+        bad = {
+            "catena": "vecchio-agente alfa\nalfa beta\n",
+            "ripetuto": "vecchio-agente alfa\nvecchio-agente beta\n",
+            "maiuscole": "Vecchio-Agente alfa\n",
+        }
+        for label, text in bad.items():
+            with self.subTest(label):
+                files = dict(self.V2)
+                files["tools/core/RENAMES-AGENTS"] = text
+                m = self.master("bad-" + label, files, "1.1.0")
+                inst = self.instance("inst-" + label)
+                before = self.tree_hash(inst)
+                r = run(inst, "--from", m)
+                self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+                self.assertEqual(self.tree_hash(inst), before)
+
+    def test_map_outside_manifest_rejected(self):
+        m = self.master("fuori", self.V2, "1.1.0")
+        path = os.path.join(m, "tools/core/MANIFEST")
+        with open(path, encoding="utf-8") as f:
+            lines = [ln for ln in f if "RENAMES-AGENTS" not in ln]
+        with open(path, "w", encoding="utf-8") as f:
+            f.writelines(lines)
+        inst = self.instance()
+        before = self.tree_hash(inst)
+        r = run(inst, "--from", m)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertEqual(self.tree_hash(inst), before)
+
+    def test_source_without_agent_map_behaves_as_before(self):
+        files = dict(self.V2)
+        del files["tools/core/RENAMES-AGENTS"]
+        m = self.master("nomap", files, "1.1.0")
+        inst = self.instance()
+        write(inst, "os/agents/vecchio/commands/x.md", "# X\n")
+        r = run(inst, "--from", m)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(os.path.isfile(os.path.join(inst, "os/agents/vecchio/commands/x.md")))
+
+
 class TestParseRenames(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

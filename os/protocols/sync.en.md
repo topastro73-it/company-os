@@ -146,3 +146,18 @@ Then it **reports**, without changing anything, references to the old names in `
 `os/agents/AGENTS*.md`: one `file:line: old → new` line each, in the output and in `--report`, to fix
 by hand. `--dry-run` shows moves and reports without writing. The second pull has nothing left to
 move. To use the map, a manual pull must run with the new `sync.py`.
+
+**Renamed agents.** The same mechanism applies to agents: the core carries `tools/core/RENAMES-AGENTS`,
+the `<old> <new>` map of folder names in `os/agents/` (ADR-014), with the same rules (cumulative, no
+chains or repeats, exit 2 before writing if it is invalid or not in the source MANIFEST). For every old
+folder `os/agents/<old>/` still present the pull:
+- **moves** every non-core file to `os/agents/<new>/`, same subpath, byte for byte; the new folder may
+  already exist (two old agents can merge into one);
+- on a **collision** (the destination exists or is a core file) it warns and the file stays where it is:
+  it never overwrites or deletes;
+- warns if `os/local/agents/<new>/` exists.
+
+It reports, without changing anything, references to the old names in the same files the skill scan
+covers: `agents/<old>`, the slug `[<old>]`, the command `/<old>` and, for hyphenated names, the whole
+name. The output and `--report` have an "Agenti rinominati" section (moves and collisions) and the
+references go in the existing section. `--dry-run` writes nothing; the second pull moves nothing.

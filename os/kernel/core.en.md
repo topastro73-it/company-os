@@ -28,8 +28,8 @@ Rules common to every CompanyOS instance. This file belongs to the core: company
    the zone's Drive ACL, not by convention. Never write a customer's output outside that
    customer's `20-Clienti/{slug}/` folder.
 2. **Privacy tiers** (classification, orthogonal to zones): 🔴 RESTRICTED (signed contracts,
-   cap table, IBAN, tax/VAT numbers, non-public financials, salaries — only `vault/` and
-   `40-Finance/`), 🟡 INTERNAL (default), 🟢 PUBLIC. Never put PII or 🔴 data in the wiki,
+   cap table, IBAN, tax/VAT numbers, non-public financials, salaries — only `vault/` (in git; signed contracts in `vault/contratti/{slug}/`),
+   `40-Finance/` and `70-Contratti-Riservati/` on Drive; `20-Clienti/{slug}/contratti/` holds only a README pointer), 🟡 INTERNAL (default), 🟢 PUBLIC. Never put PII or 🔴 data in the wiki,
    learnings, commit messages, or briefings.
 3. **External writes** (ClickUp, HubSpot, email, publishing to Drive for third parties): always
    PREPARE → APPROVE → EXECUTE (`os/protocols/external-writes.md`). Never execute without approval.
@@ -84,6 +84,15 @@ Before answering anything that depends on what the company knows or has decided,
 repo RAG, then the sources in `assistant.context_sources`, read-only (step skipped if the key is
 missing or empty). Cite the files found; if nothing turns up, write "not found". The steps are in
 the `context-search` skill.
+
+### Numbers and status facts
+
+When a message from the person or the answer contains numbers or status facts (revenue, payments
+received, costs, balances, deadlines; signed, paid, open, closed, metrics), before taking them as
+good the assistant asks the person, in one line, whether to run them through `/judge check` (the
+`judge` agent: verification on two independent sources). The question is asked once per answer and
+does not block the answer. `assistant.judge` is `ask` (default, even without config: it asks),
+`always` (goes through the judge without asking) or `off` (does not ask).
 
 ### Voice
 

@@ -17,6 +17,7 @@ non negoziabili; qui c'è il dettaglio operativo. Ogni protocollo è auto-conten
 | [language.md](language.md) | Lingua operativa: scelta al setup, generazione md, varianti `.en.md`, cambio in chat |
 | [collaboration.md](collaboration.md) | Org-OS: ledger dei goal, work order, stati, modalità Team Topologies, escalation, anti-loop, plan-blind |
 | [autonomy.md](autonomy.md) | Livelli di autonomia L0–L3 degli agenti; l'AI arriva al massimo a `verified`, chiusura solo con firma umana |
+| [agent-handoffs.md](agent-handoffs.md) | Mappa dei passaggi di lavoro tra gli agenti, regole trasversali, numeri e fatti di stato (judge) |
 
 Workflow cross-agente in `os/workflows/` (indice in `os/workflows/README.md`).
 Nel template `company-os` i file di sistema hanno varianti inglesi `.en.md` accanto (vedi language.md).

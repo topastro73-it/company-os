@@ -10,7 +10,7 @@
 # Zone disponibili (per zones_write / zones_read):
 #   direzione, commerciale, clienti, prodotto, finance, compliance, marketing
 #   sottozone: finance.bandi, finance.per-commercialista, compliance.evidence
-# Agenti di default: ceo, cos, sales, delivery, product, cto, finance, compliance, marketing, admin
+# Agenti di default: ceo, cos, sales, delivery, product, cto, finance, compliance, marketing, admin, hr, legal, judge
 
 admin:
   - founder            # chiave della persona amministratore (unica a modificare il sistema)

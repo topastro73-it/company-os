@@ -70,4 +70,4 @@ stale metrics, priorities for the week. The monthly adds: results retrospective,
 not-done, risks (OKRs, partners, runway), 3 strategic questions.
 
 ## Destination
-`direzione` zone — updates to `ceo-cadence.md` and `ceo-routine.md`. No report file.
+`direzione` zone — updates to `ceo-cadence.md` and `ceo-commitments.md`. No report file.

@@ -112,15 +112,21 @@ Un agente per funzione, mappato sulle persone reali (`config/people.yaml`). Defi
 | Product | `product` | team prodotto | Spec lifecycle, backlog RICE, ClickUp sync, UAT/QA |
 | CTO | `cto` | engineering | Decisioni tecniche, ADR, architettura, security review |
 | Finance | `finance` | CEO, consulente bandi | Fatturazione, scadenzario, cashflow, bandi, investor relations |
-| Compliance | `compliance` | CEO (legal) | ISO/NIS2, policy register, evidence, vendor assessment, contratti |
+| Compliance | `compliance` | CEO | Certificazioni (ISO/NIS2), policy register, evidence, vendor assessment, `contract-review` |
 | Marketing | `marketing` | marketing | Content, sequenze outbound, launch, posizionamento |
 | Admin | `admin` | il founder (admin) | Modifiche al sistema, changelog, propagazione template, ACL |
 | COO (Org-OS) | `coo` | admin | Orchestratore dei goal: piano a ondate di work order, dispatch, standup, checkpoint; risponde al CEO |
 | Controller (Org-OS) | `controller` | admin | Verifier plan-blind: criteri prima del piano, verifica sulle fonti; risponde al CEO |
+| HR | `hr` | CEO, admin | Organizzazione, cultura, profili di assunzione, performance; i compensi 🔴 restano in `vault/` |
+| Legal | `legal` | CEO | Privacy, proprietà intellettuale, termini di servizio, rischio legale; nessun parere vincolante senza un professionista |
+| Judge | `judge` | CEO, admin | Un numero o un fatto di stato esce solo se verificato su due fonti indipendenti (`/judge check`) |
 
 Org-OS (collaborazione tra agenti sui goal): charter in `os/org/roles/`, catalogo
 `os/org/services.yaml`, diritti `os/org/decision-rights.yaml`, protocolli
 `os/protocols/collaboration.md` e `os/protocols/autonomy.md`, ledger nella zona direzione (`ops/`).
+
+L'indice degli agenti `os/agents/AGENTS.md` è generato dagli `AGENT.md` (`python3 tools/core/agents-index.py`); la mappa
+degli handoff è in `os/protocols/agent-handoffs.md`.
 
 Meta-skill `agent-creator` e `skill-creator` per estendere senza codice (solo admin).
 
@@ -142,6 +148,7 @@ Meta-skill `agent-creator` e `skill-creator` per estendere senza codice (solo ad
   `/admin health`**, con selftest in CI.
 - `scripts/audit/convention-check.py` — gli slug `[agente]` negli esempi di commit esistono nel roster.
 - `scripts/audit/i18n-parity.py` — ogni file di sistema italiano ha la sua variante `.en.md` aggiornata.
+- `scripts/audit/agent-check.py` — ogni agente ha la riga "Skill di base" (con `context-search`, solo skill esistenti, IT = EN) e nessun riferimento ai vecchi nomi della mappa `tools/core/RENAMES-AGENTS`; `tools/core/agents-index.py --check` blocca un indice degli agenti non rigenerato.
 - `osctl acl-audit` — drift permessi Drive vs matrice.
 - `.github/workflows/audit.yml` — tutto in CI su push/PR; snapshot nightly.
 - Human-in-the-loop: scritture su sistemi esterni (ClickUp, HubSpot, Drive publish, email)

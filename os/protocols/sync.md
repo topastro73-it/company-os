@@ -146,3 +146,18 @@ Poi **segnala**, senza modificare nulla, i riferimenti ai vecchi nomi in `os/loc
 `os/agents/AGENTS*.md`: una riga `file:riga: vecchio → nuovo` per ognuno, nell'output e nel `--report`,
 da sistemare a mano. `--dry-run` mostra spostamenti e segnalazioni senza scrivere. Il secondo pull non ha
 più nulla da spostare. Per usare la mappa un pull a mano va fatto con il `sync.py` nuovo.
+
+**Agenti rinominati.** Lo stesso meccanismo vale per gli agenti: il core porta `tools/core/RENAMES-AGENTS`,
+la mappa `<vecchio> <nuovo>` dei nomi di cartella in `os/agents/` (ADR-014), con le stesse regole
+(cumulativa, senza catene né ripetizioni, exit 2 prima di scrivere se non è valida o se non è nel
+MANIFEST della sorgente). Per ogni vecchia cartella `os/agents/<vecchio>/` ancora presente il pull:
+- **sposta** in `os/agents/<nuovo>/`, con lo stesso sottopercorso e byte per byte, ogni file non del
+  core; la cartella nuova può esistere già (due vecchi agenti possono confluire in uno);
+- in caso di **collisione** (la destinazione esiste o è un file del core) avvisa e il file resta dov'è:
+  non sovrascrive e non cancella mai;
+- avvisa se esiste `os/local/agents/<nuovo>/`.
+
+Segnala, senza modificare nulla, i riferimenti ai vecchi nomi negli stessi file della scansione delle
+skill: `agents/<vecchio>`, lo slug `[<vecchio>]`, il comando `/<vecchio>` e, per i nomi con trattino, il
+nome intero. L'output e il `--report` hanno la sezione "Agenti rinominati" (spostamenti e collisioni)
+e i riferimenti nella sezione già esistente. `--dry-run` non scrive; il secondo pull non sposta nulla.

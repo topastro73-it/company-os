@@ -80,6 +80,7 @@ llm:
 # se manca, o manca una chiave, valgono i valori scritti qui sotto.
 assistant:
   supervisor: ceo              # slug dell'agente che prende ogni messaggio (default: ceo)
+  judge: ask                   # ask | always | off — numeri e fatti di stato dal judge: chiede (default) | sempre | mai
   voice: normal                # normal | compact — compact: risposta prima, frasi brevi, fatti tecnici intatti, solo in chat
   role_marker: false           # true: chi assume un ruolo esegue `: mondo-ruolo <slug>` come primo comando
   # Modello dei subagenti per tipo di compito; la sessione principale la sceglie la persona.

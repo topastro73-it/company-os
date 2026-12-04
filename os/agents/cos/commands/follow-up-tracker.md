@@ -9,7 +9,7 @@ Nessuno; opzionale: filtro per owner o area.
 ## Passi
 1. **Scansiona le fonti di follow-up**:
    - `direzione/decisions/*.md` — sezioni follow-up con checkbox e deadline
-   - `direzione/ceo-routine.md` — promesse aperte del CEO
+   - `direzione/ceo-commitments.md` — promesse aperte del CEO
    - report recenti di zona (QBR, postmortem, review) — azioni con owner e deadline
    - opportunità in `commerciale` — next-step con `next-step-due` scaduto
 2. **Classifica** ogni item: 🔴 scaduto · 🟡 scade entro 7gg · 🟢 pianificato · ⚫ senza

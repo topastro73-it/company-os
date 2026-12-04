@@ -137,10 +137,10 @@ Se l'utente vuole correggere: Claude aggiorna il punto specifico e mostra il rie
 
 Dopo conferma, Claude crea:
 
-1. **`os/agents/{slug}/AGENT.md`** — usando il template sotto
+1. **`os/agents/{slug}/AGENT.md`** e il gemello **`AGENT.en.md`** — usando il template sotto (la riga di base è obbligatoria: la CI la controlla)
 2. **`os/agents/{slug}/COMMANDS.md`** — indice comandi con slug, descrizione, path output
 3. **`os/agents/{slug}/commands/`** — una sottocartella vuota (i file dei singoli comandi vengono aggiunti alla prima esecuzione di ciascun comando)
-4. **Aggiorna `os/agents/AGENTS.md`** — aggiunge la riga nella tabella agenti
+4. **Rigenera l'indice degli agenti** — `python3 tools/core/agents-index.py` (non si edita `os/agents/AGENTS.md` a mano)
 5. **Aggiorna `system/CHANGELOG.md`** — entry `feat: nuovo agente {slug}` con data e categoria MINOR
 6. **Commit** — `[system] feat: nuovo agente {slug}`
 
@@ -152,6 +152,8 @@ Comunica all'utente cosa ha creato, dove trovare i file, e come invocare l'agent
 
 ```markdown
 # {Emoji} {Titolo} Agent
+
+**Skill di base:** context-search, {skill dell'agente, nomi delle cartelle di `os/skills/`}
 
 ## Identity
 

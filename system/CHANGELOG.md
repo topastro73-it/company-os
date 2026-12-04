@@ -4,6 +4,63 @@ Ogni modifica ai file di sistema (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tool
 una entry qui nello stesso commit. Categorie: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distribuirla su Drive.
 
+## [0.14.0] — feat: un solo insieme di agenti per le due famiglie, skill di base e mappa dei rinomini
+
+- feat(agents): `os/agents/` ha 15 agenti, ognuno con `AGENT.md` e `AGENT.en.md`. Le sette coppie con lo
+  stesso ruolo sono unite per confronto (si tiene la versione di company-os e si aggiungono solo comandi
+  generici mancanti): `ceo` assorbe i comandi utili del coach operativo (`pending`, `priorities`,
+  `reflect`, `skip`), `cos` guadagna `decision-review`, `product` `roadmap-review`,
+  `competitive-analysis` e `write-epic`, `cto` `tech-debt-review`, `marketing` `campaign-brief` e
+  `seo-analysis`, `sales` `pricing-quote`, `objection-handler`, `competitive-battlecard` e
+  `pipeline-review`, `finance` `burn-analysis`, `scenario-analysis`, `unit-economics`,
+  `financial-model`, `budget-review` e `pricing-model`, `admin` `checkpoint` e `rollback`. Entrano tre
+  agenti nuovi: `hr` (organizzazione, cultura, profili di assunzione; i compensi restano 🔴 in
+  `vault/`), `legal` (privacy, proprietà intellettuale, termini di servizio, rischio legale) e `judge`
+  (un numero o un fatto di stato esce solo se verificato su due fonti indipendenti, comando
+  `/judge check`).
+- feat(kernel): quando un messaggio o una risposta tocca numeri o fatti di stato, il supervisore chiede
+  alla persona se passarli da `/judge check`; la domanda non blocca. Opzione `assistant.judge`
+  (`ask` di default, `always`, `off`) in `config/company.yaml`; il gancio `tools/hooks/supervisor.sh`
+  lo ricorda in italiano e in inglese.
+- feat(core): `tools/core/RENAMES-AGENTS` è la mappa vecchio nome → nuovo nome degli agenti
+  (`chief-of-staff` → `cos`, `cfo` → `finance`, `product-manager` → `product`, `ceo-routine` → `ceo`).
+  Il pull la legge dalla sorgente e sposta in `os/agents/<nuovo>/` i file non del core rimasti sotto il
+  vecchio nome (mai sovrascritti né cancellati; una collisione è segnalata), segnala senza modificarli i
+  riferimenti locali ai vecchi nomi (`--report` compreso) ed è idempotente; `--dry-run` elenca gli
+  spostamenti senza scrivere. `tools/core/agents-index.py` genera `os/agents/AGENTS.md` e
+  `AGENTS.en.md` dagli `AGENT.md`; gli indici restano fuori dal MANIFEST e nelle istanze elencano
+  anche gli agenti locali.
+- feat(audit): `scripts/audit/agent-check.py` è bloccante: ogni agente ha la riga di base, con
+  `context-search` per prima, solo skill esistenti e lo stesso elenco in IT e in EN; nessun
+  riferimento ai vecchi nomi degli agenti. Anche l'indice degli agenti è controllato in CI
+  (`agents-index.py --check`).
+- change(agents): ogni `AGENT.md` porta sotto il titolo `**Skill di base:** context-search, …`
+  (EN `**Base skills:** …`). Confini scritti tra `compliance` (certificazioni, policy, evidence,
+  `contract-review`) e `legal`, e tra `controller` (goal dell'Org-OS) e `judge` (cancello d'uscita
+  dei numeri). Il file di zona dei promemoria e delle promesse del CEO si chiama
+  `ceo-commitments.md` (prima `ceo-routine.md`). Onboarding e system-admin non diventano agenti né
+  skill: le parti utili sono comandi di `admin`.
+- change(protocols): la mappa degli handoff e le regole trasversali passano da `os/agents/AGENTS.md` a
+  `os/protocols/agent-handoffs.md`, con le righe di `hr`, `legal` e `judge`; `agent-creator` rigenera
+  l'indice con lo script e il suo modello porta la riga di base.
+- fix(audit): `convention-check.py` salta `.astrocode/phases/`, dove i documenti di fase citano di
+  proposito slug fuori roster come controesempi (già nel codice, annotato qui); il roster degli slug di
+  commit comprende `hr`, `legal` e `judge`.
+- Migrazione per le istanze: 1) il pull notturno usa già il `sync.py` scaricato; un pull a mano va fatto
+  col `sync.py` nuovo, altrimenti i file locali restano sotto i vecchi nomi; 2) il pull sposta i
+  comandi locali sotto `chief-of-staff`, `cfo`, `product-manager` e `ceo-routine` nelle cartelle `cos`,
+  `finance`, `product` e `ceo`, e segnala collisioni (per esempio un `AGENT.md` locale) e riferimenti ai
+  vecchi nomi da correggere a mano (`CLAUDE.md`, `os/local/`, `default_agent` in `config/people.yaml`);
+  3) rinomina nella zona `direzione` il file `ceo-routine.md` in `ceo-commitments.md`; 4) rigenera
+  `os/agents/AGENTS.md` con `python3 tools/core/agents-index.py` (il pull notturno lo fa da solo) e
+  aggiorna la tua copia di `core-sync.yml` (indice degli agenti); 5) gli agenti locali, come `moderator`,
+  vanno in `os/local/agents/` (o restano dove sono: l'indice li elenca come locali); 6) aggiungi
+  `assistant.judge` in `config/company.yaml` se vuoi `always` o `off`; senza la chiave vale `ask`.
+- fix(agents): il confine tra `compliance` e `legal` è senza giri: `compliance` possiede i contratti (commerciali, partner, di lavoro, fornitori) con `contract-review`, `legal` privacy, proprietà intellettuale, termini di servizio e rischio legale; i dati 🔴 di `legal` stanno in `vault/` e `40-Finance/`. `/ceo pending` non elenca più le decisioni proposte: sono in `operating-rhythm` `approvals`.
+- fix(agents): `legal` non assegna più a `hr` esiti su contratti (sono di `compliance`) ma pareri su questioni di persone; la privacy è divisa: `compliance` tiene DPA, vendor assessment ed evidenze GDPR per le certificazioni, `legal` basi giuridiche e audit privacy. Regola 2 del kernel: i dati 🔴 stanno solo in `vault/` (contratti firmati in `vault/contratti/{slug}/`), `40-Finance/` e `70-Contratti-Riservati/`; `20-Clienti/{slug}/contratti/` ha solo un README puntatore.
+- fix(agents): i contratti firmati 🔴 non stanno più nella cartella contratti del cliente ma solo in `vault/`, `40-Finance/` e `70-Contratti-Riservati/`; onboarding e offboarding di persone (formazione sulla sicurezza, revoca accessi) restano solo di `hr`; il GDPR in `gap-analysis` è solo framework di certificazione, l'audit privacy è `/legal privacy-audit`; aggiunti i passaggi `hr`↔`legal` e `sales`→`legal`. fix(audit): `secret-scan` ammette i file 🔴 solo sotto `vault/`.
+- fix(core): l'indice degli agenti non tronca più la missione alle abbreviazioni (`es.`, `e.g.`, `i.e.`, `ecc.`, `etc.`); `/admin rollback` elenca in PREPARE i file di sistema aggiunti dopo il tag e li rimuove con `git rm` (con approvazione) nello stesso commit, senza mai `reset --hard`.
+
 ## [0.13.0] — feat: una versione unica di ogni skill, frontmatter bilingue e nomi inglesi
 
 - feat(skills): `os/skills/` ha una sola versione di ognuna delle 32 skill. Le 22 skill comuni ai due
