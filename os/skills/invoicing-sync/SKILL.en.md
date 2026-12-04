@@ -1,3 +1,9 @@
+---
+name: invoicing-sync
+description: "IT: Integra Fatture in Cloud tramite API REST v2 e server MCP: legge e crea fatture emesse, anagrafiche clienti e fornitori, pagamenti e cashflow, e sincronizza i dati nel repository con report di scaduto e di cassa. Usala quando serve emettere o controllare una fattura, vedere gli incassi in attesa, sincronizzare la fatturazione o produrre un aging report. EN: Integrates Fatture in Cloud through its REST API v2 and an MCP server: it reads and creates issued invoices, customer and supplier records, payments and cashflow, and syncs the data into the repository with overdue and cash reports. Use it when you need to issue or check an invoice, see pending collections, sync invoicing data or produce an aging report."
+ambito: finanza
+---
+
 # Fatture in Cloud Skill
 
 Integration with Fatture in Cloud (TeamSystem) via REST API v2.

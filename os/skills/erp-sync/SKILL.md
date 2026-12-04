@@ -1,3 +1,9 @@
+---
+name: erp-sync
+description: "IT: Collega l'azienda al sistema ERP, in lettura e in scrittura, tramite server MCP o API REST: sincronizza dati finanziari, fatture, cashflow, contratti e KPI, e permette snapshot, pull e push controllati dei record. Usala quando servono dati finanziari live dall'ERP; per interpretare un export statico quando l'API non c'è usa financial-export-analysis. EN: Connects the company to its ERP system, read and write, through an MCP server or REST API: it syncs financial data, invoices, cashflow, contracts and KPIs, and supports snapshots, pulls and controlled pushes of records. Use it when you need live financial data from the ERP; to interpret a static export when the API is not available use financial-export-analysis."
+ambito: finanza
+---
+
 # ERP Integration Skill
 
 Integrazione bidirezionale con il sistema ERP via MCP Server e REST API.

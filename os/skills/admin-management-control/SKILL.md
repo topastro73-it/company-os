@@ -1,3 +1,9 @@
+---
+name: admin-management-control
+description: "IT: Gestisce l'amministrazione operativa e il controllo di gestione di una startup italiana: scadenzario fiscale e amministrativo, fatturazione e incassi, cashflow operativo, costi ricorrenti, adempimenti societari, incentivi e costi dei fornitori. Usala quando serve sapere cosa scade, cosa incassare, quanto si spende o quali agevolazioni controllare, per la parte che il commercialista non segue in modo proattivo. EN: Handles day-to-day administration and management control for an Italian startup: tax and administrative deadlines, invoicing and collections, operating cashflow, recurring costs, corporate filings, incentives and vendor costs. Use it when you need to know what is due, what to collect, how much is being spent or which incentives to check, covering what the accountant does not follow proactively."
+ambito: finanza
+---
+
 # Admin & Controllo di Gestione Skill
 
 Skill per gestire l'amministrazione operativa e il controllo di gestione

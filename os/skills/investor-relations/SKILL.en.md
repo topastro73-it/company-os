@@ -1,3 +1,9 @@
+---
+name: investor-relations
+description: "IT: Supporta la relazione con gli investitori, la preparazione al fundraising e la governance del board: checklist della data room con analisi dei gap, brief per le call con un investitore, revisione delle clausole di un term sheet, preparazione del board, cap table e pipeline investitori. Usala prima di una call, di un round, di un board o quando va aggiornata la cap table. EN: Supports investor relations, fundraising readiness and board governance: a data room checklist with gap analysis, briefs for calls with a specific investor, review of term sheet clauses, board meeting preparation, the cap table and the investor pipeline. Use it before an investor call, a funding round or a board meeting, or whenever the cap table needs updating."
+ambito: finanza
+---
+
 # Investor Relations Skill
 
 Investor relationship management, fundraising readiness, board governance. Used by CEO, CFO, Legal.
@@ -126,7 +132,7 @@ Commit: `[ceo] investor: data room readiness audit`
    - Partner: who will be on the call? What is their background?
 2. Analyze fit with the company:
    - Thesis-product alignment
-   - Portfolio conflict (have they already invested in B2B cybersecurity?)
+   - Portfolio conflict (have they already invested in {company sector}?)
    - Stage fit (do they invest in seed/pre-seed?)
 3. Prepare brief with:
    - Likely questions (top 10 based on the investor profile)

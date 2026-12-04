@@ -53,4 +53,4 @@ git commit -m "[finance] qonto-banking: sync balances — €X.XXX total availab
 ## Notes
 
 - The Qonto balance reflects booked transactions, not operations awaiting settlement
-- Qonto is not the only account — check whether there are other bank accounts (e.g. BPM) not on Qonto
+- Qonto is not the only account — check whether there are other bank accounts (e.g. at another bank) not on Qonto

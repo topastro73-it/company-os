@@ -1,3 +1,9 @@
+---
+name: pricing-strategy
+description: "IT: Offre un framework per le decisioni di pricing B2B SaaS: prezzo basato sul valore, modelli (per utente, a consumo, flat, a livelli, ibrido), packaging, metriche di salute del pricing e anti-pattern, con la distinzione tra pricing ufficiale, modello economico, analisi di feature e preventivo. Usala per fissare o rivedere prezzi, piani e sconti. EN: Provides a framework for B2B SaaS pricing decisions: value-based pricing, models (per seat, usage-based, flat fee, tiered, hybrid), packaging, pricing health metrics and anti-patterns, and the distinction between official pricing, economic model, feature analysis and quote. Use it to set or review prices, plans and discounts."
+ambito: finanza
+---
+
 # Pricing Skill
 
 Framework per decisioni di pricing in B2B SaaS. Usato da PM, CFO e Sales.

@@ -1,3 +1,9 @@
+---
+name: qonto-banking
+description: "IT: Integra Qonto, la banca online, tramite API v2: legge saldi e movimenti bancari, scarica i movimenti del mese con un report e li riconcilia con i dati di fatturazione, con credenziali nel portachiavi e mai nel repository. Usala quando serve conoscere la cassa, sincronizzare i movimenti o riconciliare incassi e pagamenti; ricorda che i conti esterni vanno letti a parte. EN: Integrates Qonto, the online bank, through its API v2: it reads balances and bank transactions, downloads the month's transactions with a report and reconciles them with invoicing data, with credentials kept in the keychain and never in the repository. Use it when you need the cash position, to sync transactions or to reconcile collections and payments; remember external accounts must be read separately."
+ambito: finanza
+---
+
 # Qonto Skill
 
 Integration with Qonto (online bank) via API v2.

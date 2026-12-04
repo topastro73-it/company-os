@@ -53,4 +53,4 @@ git commit -m "[finance] qonto-banking: sync saldi — €X.XXX totale disponibi
 ## Note
 
 - Il saldo Qonto riflette i movimenti contabilizzati, non le operazioni in attesa di settlement
-- Qonto non e' l'unico conto — verificare se ci sono altri conti bancari (es. BPM) non su Qonto
+- Qonto non e' l'unico conto — verificare se ci sono altri conti bancari (es. di un'altra banca) non su Qonto

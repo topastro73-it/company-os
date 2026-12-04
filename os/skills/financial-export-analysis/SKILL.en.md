@@ -1,3 +1,9 @@
+---
+name: financial-export-analysis
+description: "IT: Importa e analizza i dati finanziari dell'azienda da un export JSON statico quando l'API dell'ERP non è disponibile: legge il data dictionary, calcola MRR, burn, backlog e runway, applica le regole specifiche dell'azienda e aggiorna i KPI con un report. Usala quando la direzione consegna un file di export o chiede di aggiornare e importare i numeri finanziari. EN: Imports and analyses the company's financial data from a static JSON export when the ERP API is not available: it reads the data dictionary, computes MRR, burn, backlog and runway, applies the company-specific rules and updates the KPIs with a report. Use it when leadership hands over an export file or asks to update and import the financial numbers."
+ambito: finanza
+---
+
 # Financial Import Skill
 
 **Boundary with the `erp-sync` skill:**

@@ -1,3 +1,9 @@
+---
+name: stripe-payments
+description: "IT: Gestisce Stripe tramite il connettore MCP: legge saldo, fatture, pagamenti, clienti, subscription, prodotti, prezzi, coupon e dispute, e permette ricerche e dettagli sulle singole risorse, senza variabili d'ambiente perché l'accesso è del connettore. Usala per fatturato, MRR e churn da subscription, conferma di incassi, controllo di dispute e snapshot di cassa. EN: Manages Stripe through the MCP connector: it reads balance, invoices, payments, customers, subscriptions, products, prices, coupons and disputes, and supports search and detail lookups on single resources, with no environment variables because access belongs to the connector. Use it for revenue, MRR and churn from subscriptions, confirming collections, checking disputes and cash snapshots."
+ambito: finanza
+---
+
 # Stripe Skill
 
 Integration with Stripe via MCP connector (Cowork).
