@@ -1,0 +1,23 @@
+# Hash stabili del core tra sistemi: LF fissi per i file elencati in tools/core/MANIFEST.
+tools/core/** text eol=lf
+tools/rag/** text eol=lf
+os/** text eol=lf
+CLAUDE.md text eol=lf
+CLAUDE.en.md text eol=lf
+# Binari: mai normalizzati (altrimenti l'sha non torna col MANIFEST).
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.zip binary
+*.gz binary
+*.pptx binary
+*.docx binary
+*.xlsx binary

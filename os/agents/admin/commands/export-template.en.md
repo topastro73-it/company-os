@@ -28,6 +28,9 @@ zero data from the private source instance. The derivation must be mechanical, n
      `company/`, `vault/`, `system/`, `zones/*/context/`, the placeholder brand kit, `i18n-parity`)
      have their own content in the template: the export does not touch them and flags when their
      twin here has changed, because porting there is done by hand;
+   - the core (agents, skills, protocols listed in the MANIFEST of `tools/core/`, the RAG module, the common kernel)
+     does not go through the export: instances receive it from company-os with the sync (ADR-008);
+     `os/local/` never leaves;
    - no commit and no push.
 4. **In the template clone**: translate the "to translate" files and retranslate the "to retranslate"
    ones (`os/protocols/language.md` §4), update the template's `system/CHANGELOG.md` (new version,

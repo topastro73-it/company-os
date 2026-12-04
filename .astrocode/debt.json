@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "debt": [
+    {
+      "id": "2026-12-04-export-leak-scan-treats-example-config",
+      "title": "export leak-scan treats example-config placeholders as deny terms",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-04T10:37:54.527Z",
+      "why": "Without config/company.yaml the loader falls back to company.example.yaml, so <Company>, <Ragione sociale S.r.l.> and <dominio> become deny terms and export-template --apply exits 1 on config/company.example.yaml (observed during C9)",
+      "phase": "1",
+      "file": "tools/osctl/lib/export_template.py"
+    },
+    {
+      "id": "2026-12-04-public-git-history-still-contains-a",
+      "title": "public git history still contains a private instance name",
+      "status": "open",
+      "cost": "medium",
+      "found_at": "2026-12-04T10:37:54.631Z",
+      "why": "git log -S finds the private instance name in commits of 0.6.0-0.8.0, before this phase, already on origin; current files are clean, C12 covers files not history",
+      "phase": "1",
+      "file": "system/CHANGELOG.md"
+    }
+  ]
+}

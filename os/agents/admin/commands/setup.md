@@ -172,6 +172,17 @@ python3 scripts/audit/system-health.py
 
 Se `status` segnala persone senza email, riportalo qui, non prima.
 
+### Core: tre passi una tantum per un'istanza nuova
+
+Il core comune (agenti, skill, protocolli, RAG) arriva da company-os (`os/protocols/sync.md`, sezione 7).
+Per un'istanza nuova, una volta sola:
+
+1. In `config/rag-profile.json` imposta `"master": false` e `"repo"` con il nome di questa istanza.
+2. Su GitHub: Settings → Actions → General → attiva "Allow GitHub Actions to create and approve pull requests".
+3. Primo pull: a mano con `python3 <clone>/tools/core/sync.py --root . --from <clone>`, oppure lancia il workflow `core-sync` con `workflow_dispatch`. Poi `python3 tools/core/sync.py --check` deve dare exit 0.
+
+Le varianti proprie dell'istanza vanno in `os/local/`, mai nelle cartelle del core.
+
 ## Fase 6 — Recap e prossimo passo
 
 Chiudi sempre con questo blocco, anche se l'intervista è stata interrotta a metà:

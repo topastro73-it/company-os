@@ -16,6 +16,7 @@ README.md
 company/README.md
 vault/README.md
 tools/osctl/README.md
+tools/rag/README.md
 
 # Reference della skill writing: sono guide di stile per l'inglese, quindi il file
 # base e' gia' in inglese. Un'istanza italiana che ne volesse l'equivalente dovrebbe

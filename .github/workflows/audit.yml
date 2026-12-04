@@ -9,6 +9,13 @@ on:
   push:
     branches: ["**"]
   pull_request:
+  workflow_call:        # richiamato da core-sync.yml sul branch della PR
+    inputs:
+      ref:
+        description: "Ref da controllare (vuoto = il ref che ha avviato il workflow)"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -19,6 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.ref || github.ref }}
           fetch-depth: 0   # secret-scan usa git ls-files
 
       - name: Secret scan (blocca su segreti / file 🔴 fuori posto)
@@ -30,8 +38,8 @@ jobs:
       - name: Ledger check (blocca su cifre/🔴/formato nel ledger Org-OS)
         run: python3 scripts/audit/ledger-check.py
 
-      - name: Ledger check selftest (blocca se il guardrail non funziona)
-        run: python3 -m unittest scripts/audit/tests/test_ledger_check.py scripts/audit/tests/test_precommit_hook.py scripts/audit/tests/test_export_template.py
+      - name: Selftest (blocca se un guardrail, l'export o il sync del core non funzionano)
+        run: python3 -m unittest discover -s scripts/audit/tests
 
       - name: Convention check (blocca su slug di commit fuori roster)
         run: python3 scripts/audit/convention-check.py --strict
@@ -39,6 +47,10 @@ jobs:
       - name: i18n parity (blocca su traduzioni mancanti o in deriva)
         if: hashFiles('scripts/audit/i18n-parity.py') != ''
         run: python3 scripts/audit/i18n-parity.py --strict
+
+      - name: Core check (blocca se il MANIFEST del core non coincide con i file)
+        if: hashFiles('tools/core/sync.py') != ''
+        run: python3 tools/core/sync.py --check
 
       - name: Frontmatter check (report — non blocca)
         run: python3 scripts/audit/frontmatter-check.py || true

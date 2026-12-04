@@ -4,6 +4,44 @@ Every change to system files (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tools/`)
 an entry here in the same commit. Categories: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. After merging a system change → `osctl publish` to distribute it to Drive.
 
+## [0.11.0] — feat: core distribution from company-os
+
+- feat(core): company-os is the single master of the core: agents, skills, protocols, common kernel
+  rules and the RAG module. One `tools/core/MANIFEST` (`sha256  path` lines and `# version`) with a
+  single version, the one in this changelog. `tools/core/sync.py` pulls the core with `--from` (folder
+  or `.tar.gz` URL), verifies with `--check` (exit 1 when a core file is modified or missing, and on
+  the master when the MANIFEST version is not the latest in this changelog) and regenerates the
+  MANIFEST with `--update-manifest`, allowed on the master only. The `--to` option is removed: syncing
+  to a folder no longer exists. Protocol in `os/protocols/sync.en.md`.
+- feat(rag): the RAG module lives in `tools/rag/` (with the `rag-index.py`, `rag-embed.py`,
+  `rag-search.py`, `rag-refresh.py` wrappers) and is part of the core; company-os is its master, with
+  no `VERSION` or `sync` of its own. The pattern profile stays per instance in
+  `config/rag-profile.json`; the `system/rag/` index is git-ignored.
+- change(kernel): the common kernel rules live in `os/kernel/core.md` (and `core.en.md`). Instance
+  variants go in `os/local/`, which the sync never reads or writes. `.gitignore`: `local/` becomes
+  `/local/`.
+- change(admin): `/admin export-template` no longer exports the core (agents, skills, protocols,
+  common kernel, RAG): a new instance receives it through the sync. `/admin setup` points to the
+  first core pull.
+- feat(ci): `.github/workflows/core-sync.yml` runs every night and on demand, pulls the core, opens
+  or updates the "core vX.Y.Z" PR from the `core-sync` branch, calls `audit.yml` and merges only if
+  it is green. `audit.yml` is callable and has the blocking step `python3 tools/core/sync.py --check`.
+- Migration for existing instances:
+  1. Move instance-own variants currently inside `os/agents/`, `os/skills/`, `os/protocols/` to
+     `os/local/`.
+  2. Copy `.github/workflows/core-sync.yml` and the `--check` step of `audit.yml` from the template:
+     workflows do not arrive with the sync.
+  3. In the repo settings enable "Allow GitHub Actions to create and approve pull requests".
+  4. `.gitignore`: replace `local/` with `/local/` and add `system/rag/`.
+  5. First run: `python3 <clone>/tools/core/sync.py --root . --from <clone>`, then
+     `python3 tools/core/sync.py --check`.
+  6. After the first sync PR, remove the old RAG paths by hand: `scripts/rag/`, `scripts/rag-*.py`,
+     `tools/rag/rag-*.py` of a different layout, and the module's `MANIFEST` and `VERSION`. The sync
+     does not delete what it does not know.
+  7. The instance that is RAG master today sets `"master": false` in `config/rag-profile.json`: the
+     master is company-os and the workflow stops if it finds `"master": true`.
+- fix(core): `.gitattributes` marks binaries as `binary` (the sync no longer normalizes them, so the sha matches the MANIFEST); the export never carries core files, even when the instance has no MANIFEST yet; instance names removed from the alignment lines.
+
 ## [0.10.0] — feat: planning with astro-code and the shared-core roadmap
 
 - feat(system): the repo adopts [astro-code](https://github.com/uublive/astro-code) to plan work on
@@ -56,7 +94,7 @@ Semver. After merging a system change → `osctl publish` to distribute it to Dr
   check". New `--only PATH` (alias `--path`, repeatable) to publish chosen files or folders only.
   Tests in `scripts/audit/tests/test_publish.py`.
 - docs(protocols): `language.md` §2 — the `.en.md` variant rule applies to system files only.
-- Alignment: CyberangelsOS kernel 2.11.0 ↔ company-os 0.8.0.
+- Alignment: upstream instance kernel 2.11.0 ↔ company-os 0.8.0.
 
 ## [0.7.0] — feat: PDF report template (A4 landscape)
 
@@ -68,7 +106,7 @@ Semver. After merging a system change → `osctl publish` to distribute it to Dr
   `assets/logo-ink.png` / `logo-white.png` ("YOUR LOGO" placeholders). The README's "Brand" section
   explains how to adapt it.
 - `os/skills/SKILLS.md` index and the presentations skill updated.
-- Alignment: CyberangelsOS kernel 2.10.2 ↔ company-os 0.7.0.
+- Alignment: upstream instance kernel 2.10.2 ↔ company-os 0.7.0.
 
 ## [0.6.0] — feat: Org-OS, mechanical export, aligned with kernel 2.10.0
 
@@ -105,7 +143,7 @@ everything generic the source instance built from August to today.
   learning counters after a migration.
 - change(i18n): selftest fixtures in `i18n-parity-allow.txt` (test data, not documentation).
 - fix(privacy): removed the source instance's vertical from the 0.4.0 changelog.
-- Alignment: CyberangelsOS kernel 2.10.0 ↔ company-os 0.6.0.
+- Alignment: upstream instance kernel 2.10.0 ↔ company-os 0.6.0.
 
 ## [0.5.0] — feat: MIT license, setup interview, reusable example scripts
 

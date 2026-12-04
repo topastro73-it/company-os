@@ -1,0 +1,113 @@
+name: core-sync
+
+# Tira il core comune da company-os (ADR-004, ADR-008): ogni notte e a mano apre una PR con
+# i file cambiati, la fa passare dalla CI dell'istanza (audit.yml richiamato sul branch
+# core-sync) e la unisce solo se è verde. Nessun segreto oltre al GITHUB_TOKEN del repo:
+# il core si legge dal repo pubblico, senza token.
+#
+# Questo file NON fa parte del core (il GITHUB_TOKEN non può scrivere sotto
+# .github/workflows/): arriva alle istanze col template, o si copia una volta a mano.
+# Prerequisiti dell'istanza: Settings -> Actions -> "Allow GitHub Actions to create and
+# approve pull requests", e "master": false in config/rag-profile.json.
+# Variabile opzionale CORE_SOURCE (Settings -> Variables): URL git della sorgente del core;
+# vuota = company-os pubblico.
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # ogni notte alle 04:17 UTC
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Ramo o tag della sorgente da tirare (vuoto = ramo di default)"
+        required: false
+        default: ""
+
+concurrency:
+  group: core-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  PUBLIC_ORIGIN: topastro73-it/company-os
+
+jobs:
+  sync:
+    # Il master non tira il core da sé stesso.
+    if: github.repository != 'topastro73-it/company-os'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.pull.outputs.changed }}
+      version: ${{ steps.pull.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verifica che l'istanza non sia dichiarata master
+        run: |
+          if python3 -c 'import json,sys; sys.exit(0 if json.load(open("config/rag-profile.json")).get("master") is True else 1)' 2>/dev/null; then
+            echo "::error::config/rag-profile.json dice \"master\": true in un'istanza: imposta master: false."
+            exit 1
+          fi
+
+      - name: Scarica la sorgente del core (senza token)
+        env:
+          CORE_SOURCE: ${{ vars.CORE_SOURCE }}
+          CORE_REF: ${{ inputs.ref }}
+        run: |
+          src="${CORE_SOURCE:-https://github.com/${PUBLIC_ORIGIN}.git}"
+          if [ -n "$CORE_REF" ]; then
+            git clone --depth 1 --branch "$CORE_REF" "$src" "$RUNNER_TEMP/core-src"
+          else
+            git clone --depth 1 "$src" "$RUNNER_TEMP/core-src"
+          fi
+
+      - name: Tira il core (usa il sync.py scaricato)
+        id: pull
+        run: |
+          SRC="$RUNNER_TEMP/core-src"
+          python3 "$SRC/tools/core/sync.py" --root . --from "$SRC" \
+            --report "$RUNNER_TEMP/core-pr.md" --github-output "$GITHUB_OUTPUT"
+
+      - name: Branch core-sync, commit e PR (solo se il core è cambiato)
+        if: steps.pull.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.pull.outputs.version }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "company-os-bot"
+          git config user.email "os-bot@users.noreply.github.com"
+          git checkout -B core-sync
+          git add -A
+          git commit -m "change: core v${VERSION}"
+          git push --force origin core-sync
+          if [ -n "$(gh pr list --head core-sync --state open --json number --jq '.[0].number')" ]; then
+            gh pr edit core-sync --title "core v${VERSION}" --body-file "$RUNNER_TEMP/core-pr.md"
+          else
+            gh pr create --head core-sync --base "$BASE" --title "core v${VERSION}" --body-file "$RUNNER_TEMP/core-pr.md"
+          fi
+
+  # La PR aperta con GITHUB_TOKEN non fa partire la CI da sola: la richiamiamo qui.
+  check:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/audit.yml
+    with:
+      ref: core-sync
+
+  merge:
+    needs: [sync, check]
+    if: needs.sync.outputs.changed == 'true' && needs.check.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Unisci la PR (auto-merge, altrimenti merge diretto)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh pr merge core-sync --squash --delete-branch --auto \
+            || gh pr merge core-sync --squash --delete-branch

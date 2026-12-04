@@ -25,6 +25,7 @@ config/export.yaml
 
 # Directory create al primo uso
 local/
+os/local/
 system/wiki/sessions
 system/wiki/entities
 70-Contratti-Riservati/
