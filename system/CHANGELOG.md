@@ -4,6 +4,39 @@ Ogni modifica ai file di sistema (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tool
 una entry qui nello stesso commit. Categorie: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distribuirla su Drive.
 
+## [0.13.0] — feat: una versione unica di ogni skill, frontmatter bilingue e nomi inglesi
+
+- feat(skills): `os/skills/` ha una sola versione di ognuna delle 32 skill. Le 22 skill comuni ai due
+  template sono nella versione scelta (o fusa, con le aggiunte in `references/`); entrano 8 skill
+  generiche con il gemello `.en.md`: `analysis-frameworks`, `saas-business-strategy`,
+  `communication-principles`, `content-library`, `metrics-tracking`, `naming-strategist`,
+  `notebooklm-research`, `publish-to-drive`. Ogni skill ha il frontmatter `name` (uguale alla
+  cartella), `description` con testo intero in italiano e in inglese entro 1024 caratteri, e `ambito`
+  da una lista chiusa di otto valori. Tutte le skill hanno un nome inglese esplicativo.
+- feat(core): `tools/core/RENAMES` è la mappa vecchio nome → nuovo nome. Il pull la legge dalla
+  sorgente, sposta in `os/skills/<nuovo>/` i file non del core rimasti nella vecchia cartella (mai
+  sovrascritti né cancellati), segnala senza modificarli i riferimenti locali ai vecchi nomi
+  (`--report` compreso) ed è idempotente; `--dry-run` elenca gli spostamenti senza scrivere.
+  `tools/core/skills-index.py` genera `os/skills/SKILLS.md` e `SKILLS.en.md` dal frontmatter; gli
+  indici restano fuori dal MANIFEST e nelle istanze elencano anche le skill locali.
+- feat(hooks): `tools/hooks/link-skills.py` collega ogni skill di `os/skills/` e `os/local/skills/` in
+  `.claude/skills/`, così Claude Code le carica (link relativi, copia dove i link non si possono
+  creare, mai voci non sue). `link-hook.py` registra anche un gancio `SessionStart` che lo lancia;
+  `/admin setup` ha il passo corrispondente.
+- feat(audit): `scripts/audit/skill-check.py` è bloccante su frontmatter, ambito, lunghezza e lingue
+  della description, file interni citati o orfani, vecchi nomi e mappa; l'indice delle skill è
+  controllato in CI (`skills-index.py --check`).
+- change(kernel): la skill di base del kernel, del gancio e della config d'esempio si chiama
+  `context-search` (prima `ricerca-contesto`).
+- Migrazione per le istanze: 1) il pull notturno usa già il `sync.py` scaricato; un pull a mano va
+  fatto col `sync.py` nuovo, altrimenti i file locali restano nelle vecchie cartelle; la mappa
+  sposta le cartelle e il pull elenca i file locali che citano i vecchi nomi: correggili a mano;
+  2) rilancia `python3 tools/hooks/link-hook.py` (gancio `SessionStart`) e
+  `python3 tools/hooks/link-skills.py`; 3) aggiungi `.claude/skills/` al `.gitignore` dell'istanza;
+  4) aggiorna la tua copia di `core-sync.yml` (controllo delle skill e indice); 5) rigenera l'indice
+  con `python3 tools/core/skills-index.py`; il pull notturno lo rigenera da solo; 6) i sistemi esterni
+  al repo che chiamano la skill di base con il vecchio nome vanno allineati al nuovo.
+
 ## [0.12.0] — feat: sei regole di portfolio nel kernel
 
 - feat(kernel): `os/kernel/core.md` (e `core.en.md`) ha la nuova sezione "Comportamento
