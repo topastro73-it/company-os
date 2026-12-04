@@ -51,3 +51,17 @@ _2026-12-04 · at 9aa4f6f_
 **Why:** Un percorso e una versione unici tengono il sync semplice e verificabile; il core scorre in una sola direzione, dal master alle istanze (fase 1, secondo giro)
 
 **Rejected:** Percorso dichiarato per istanza; un MANIFEST per area; push dal master
+
+## ADR-009 — Le regole di comportamento dell'agente (supervisore, skill sempre attiva, riga di trasparenza, voce, modelli, ruolo) stanno nel kernel distribuito; le parti variabili sono opzioni in config/company.yaml sezione assistant
+_2026-12-04 · at b12525c_
+
+**Why:** Un solo testo per tutte le istanze, ognuna si regola dalla config senza toccare il core (fase 2)
+
+**Rejected:** Un file per regola in os/protocols
+
+## ADR-010 — Ogni messaggio lo prende il supervisore dell'istanza, senza eccezioni per le domande semplici; un gancio del core (tools/hooks/supervisor.sh) lo ricorda a ogni messaggio
+_2026-12-04 · at b12525c_
+
+**Why:** Un agente e almeno una skill a ogni interazione; il gancio rende la regola visibile senza bloccare (fase 2)
+
+**Rejected:** Eccezione per le domande pure; regola senza gancio
