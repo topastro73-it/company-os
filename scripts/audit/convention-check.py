@@ -28,7 +28,8 @@ os.chdir(ROOT)
 
 # Fuori perimetro: piano operativo (viene dallo snapshot), storia (registra il
 # passato, non insegna il presente) e scratch locale.
-SKIP_PREFIXES = ("company/", "vault/", "local/", "system/wiki/", ".git/")
+# .astrocode/phases/: piani e criteri delle fasi citano di proposito slug fuori roster come controesempi.
+SKIP_PREFIXES = ("company/", "vault/", "local/", "system/wiki/", ".git/", ".astrocode/phases/")
 SKIP_FILES = {"system/CHANGELOG.md", "system/CHANGELOG.en.md"}
 
 # Prefissi legittimi che non sono agenti: processi automatici e segnaposto
