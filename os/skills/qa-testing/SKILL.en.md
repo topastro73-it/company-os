@@ -1,3 +1,9 @@
+---
+name: qa-testing
+description: "IT: Supporta il CTO nella pianificazione e gestione del testing: genera test plan, test case, test case per le API, suite di regressione e test report con verdetto GO o NO-GO a partire da PRD e specifiche esistenti, più i test di sicurezza di una feature. Non esegue i test: prepara tutto perché il team li esegua. Usala prima di un rilascio o quando una spec è pronta da verificare. EN: Supports the CTO in planning and managing testing: it generates test plans, test cases, API test cases, regression suites and test reports with a GO or NO-GO verdict from existing PRDs and specs, plus security tests for a feature. It does not run the tests: it prepares everything for the team to run them. Use it before a release or when a spec is ready to be verified."
+ambito: prodotto-dati
+---
+
 # QA & Testing Skill
 
 Skill to support the CTO in planning and managing testing.
