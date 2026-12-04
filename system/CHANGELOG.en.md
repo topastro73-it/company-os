@@ -4,6 +4,59 @@ Every change to system files (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tools/`)
 an entry here in the same commit. Categories: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. After merging a system change → `osctl publish` to distribute it to Drive.
 
+## [0.14.0] — feat: one set of agents for both families, base skills and agent rename map
+
+- feat(agents): `os/agents/` has 15 agents, each with `AGENT.md` and `AGENT.en.md`. The seven pairs
+  with the same role are merged by comparison (the company-os version is kept and only missing generic
+  commands are added): `ceo` absorbs the useful commands of the daily operating coach (`pending`,
+  `priorities`, `reflect`, `skip`), `cos` gains `decision-review`, `product` gains `roadmap-review`,
+  `competitive-analysis` and `write-epic`, `cto` gains `tech-debt-review`, `marketing` gains
+  `campaign-brief` and `seo-analysis`, `sales` gains `pricing-quote`, `objection-handler`,
+  `competitive-battlecard` and `pipeline-review`, `finance` gains `burn-analysis`, `scenario-analysis`,
+  `unit-economics`, `financial-model`, `budget-review` and `pricing-model`, `admin` gains `checkpoint`
+  and `rollback`. Three new agents come in: `hr` (organisation, culture, hiring profiles; compensation
+  stays 🔴 in `vault/`), `legal` (privacy, intellectual property, terms of service, legal risk) and
+  `judge` (a number or a status fact goes out only when verified on two independent sources, command
+  `/judge check`).
+- feat(kernel): when a message or an answer touches numbers or status facts, the supervisor asks the
+  person whether to pass them through `/judge check`; the question does not block. Option
+  `assistant.judge` (`ask` by default, `always`, `off`) in `config/company.yaml`; the hook
+  `tools/hooks/supervisor.sh` reminds it in Italian and in English.
+- feat(core): `tools/core/RENAMES-AGENTS` is the old name → new name map for agents
+  (`chief-of-staff` → `cos`, `cfo` → `finance`, `product-manager` → `product`, `ceo-routine` → `ceo`).
+  The pull reads it from the source and moves the non-core files left under the old name into
+  `os/agents/<new>/` (never overwritten or deleted; a collision is reported), reports without editing
+  them the local references to the old names (`--report` included) and is idempotent; `--dry-run` lists
+  the moves without writing. `tools/core/agents-index.py` generates `os/agents/AGENTS.md` and
+  `AGENTS.en.md` from the `AGENT.md` files; the indexes stay out of the MANIFEST and in instances also
+  list local agents.
+- feat(audit): `scripts/audit/agent-check.py` is blocking: every agent has the base line, with
+  `context-search` first, existing skills only and the same list in IT and EN; no reference to the old
+  agent names. The agents index is also checked in CI (`agents-index.py --check`).
+- change(agents): every `AGENT.md` carries `**Skill di base:** context-search, …` under the title (EN
+  `**Base skills:** …`). Boundaries are written between `compliance` (certifications, policies,
+  evidence, `contract-review`) and `legal`, and between `controller` (Org-OS goals) and `judge` (exit
+  gate for numbers). The zone file for the CEO's reminders and promises is `ceo-commitments.md`
+  (formerly `ceo-routine.md`). Onboarding and system-admin become neither agents nor skills: the useful
+  parts are `admin` commands.
+- change(protocols): the handoff map and the cross-cutting rules move from `os/agents/AGENTS.md` to
+  `os/protocols/agent-handoffs.md`, with the rows for `hr`, `legal` and `judge`; `agent-creator`
+  regenerates the index with the script and its template carries the base line.
+- fix(audit): `convention-check.py` skips `.astrocode/phases/`, where phase documents deliberately cite
+  out-of-roster slugs as counterexamples (already in the code, noted here); the commit slug roster
+  includes `hr`, `legal` and `judge`.
+- Migration for instances: 1) the nightly pull already uses the downloaded `sync.py`; a manual pull must
+  use the new `sync.py`, otherwise local files stay under the old names; 2) the pull moves the local
+  commands under `chief-of-staff`, `cfo`, `product-manager` and `ceo-routine` into the `cos`,
+  `finance`, `product` and `ceo` folders, and reports collisions (for example a local `AGENT.md`) and
+  references to the old names to fix by hand (`CLAUDE.md`, `os/local/`, `default_agent` in
+  `config/people.yaml`); 3) rename `ceo-routine.md` to `ceo-commitments.md` in the `direzione` zone;
+  4) regenerate `os/agents/AGENTS.md` with `python3 tools/core/agents-index.py` (the nightly pull does
+  it by itself) and update your copy of `core-sync.yml` (agents index); 5) local agents, such as
+  `moderator`, go in `os/local/agents/` (or stay where they are: the index lists them as local);
+  6) add `assistant.judge` in `config/company.yaml` if you want `always` or `off`; without the key it
+  is `ask`.
+
 ## [0.13.0] — feat: one version per skill, bilingual frontmatter and English names
 
 - feat(skills): `os/skills/` has a single version of each of the 32 skills. The 22 skills shared by
