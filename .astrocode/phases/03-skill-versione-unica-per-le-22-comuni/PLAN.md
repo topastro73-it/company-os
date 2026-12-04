@@ -147,7 +147,7 @@ organizzazione 1). `RENAMES` finale: 19 righe (14 skill di company-os + 5 in ing
   **segnala e non modifica**: file di testo (`.md .yaml .yml .json .txt .sh .py`, ≤ 1 MB) sotto
   `os/local/`, `zones/`, `config/` (esclusi `*.example.yaml`), `CLAUDE.md`, `CLAUDE.en.md`,
   `os/skills/SKILLS*.md`, `os/agents/AGENTS*.md`; corrispondenza `skills/<vecchio>` seguito da un
-  carattere fuori da `[a-z0-9-]` o fine riga per ogni vecchio nome, e il token intero
+  carattere che non sia lettera minuscola, cifra o trattino, oppure fine riga, per ogni vecchio nome, e il token intero
   (`(?<![a-z0-9-])<vecchio>(?![a-z0-9-])`) solo per i vecchi nomi composti con trattino (i nomi di una
   parola come `pricing` sono parole comuni). Output: sezione "Rinomini" (spostamenti, collisioni) e
   sezione "Riferimenti ai vecchi nomi da sistemare a mano" (`file:riga: vecchio → nuovo`) in
