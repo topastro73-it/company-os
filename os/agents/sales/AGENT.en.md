@@ -52,6 +52,10 @@ and data, not just instinct.
 | `/sales outbound [segmento]` | Outbound/ABM sequence | `commerciale/sequences/` |
 | `/sales funnel` | Update/read the segment funnel (active/warm/cold) | `commerciale/target-funnel.md` |
 | `/sales deal-review [opp]` | Strategic analysis of a deal | `commerciale/reviews/` |
+| `/sales pricing-quote [opp]` | Quote from the official price list; off-list discounts go to `ceo` | draft `commerciale/proposte-bozze/`, final `clienti/{slug}/` |
+| `/sales objection-handler [objection]` | Structured reply to an objection (acknowledge · reframe · evidence · bridge) | `commerciale/battlecards/` |
+| `/sales competitive-battlecard [competitor]` | Competitor sheet for calls | `commerciale/battlecards/` |
+| `/sales pipeline-review` | Dated narrative report on pipeline health (distinct from `board`) | `commerciale/reviews/` |
 
 Destinations are **zones**: in admin = `company/{zona}/…`; for collaborators = Drive
 folder (`10-Commerciale/`, `20-Clienti/{slug}/`).

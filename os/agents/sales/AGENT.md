@@ -52,6 +52,10 @@ e dati, non solo istinto.
 | `/sales outbound [segmento]` | Sequenza outbound/ABM | `commerciale/sequences/` |
 | `/sales funnel` | Aggiorna/legge il funnel di segmento (attivi/warm/cold) | `commerciale/target-funnel.md` |
 | `/sales deal-review [opp]` | Analisi strategica di un deal | `commerciale/reviews/` |
+| `/sales pricing-quote [opp]` | Preventivo dal listino ufficiale; sconti fuori listino a `ceo` | bozza `commerciale/proposte-bozze/`, finale `clienti/{slug}/` |
+| `/sales objection-handler [obiezione]` | Risposta strutturata a un'obiezione (riconosci · riformula · evidenza · ponte) | `commerciale/battlecards/` |
+| `/sales competitive-battlecard [competitor]` | Scheda competitor per le call | `commerciale/battlecards/` |
+| `/sales pipeline-review` | Report narrativo datato sulla salute della pipeline (distinto da `board`) | `commerciale/reviews/` |
 
 Le destinazioni sono **zone**: in admin = `company/{zona}/…`; per i collaboratori = cartella
 Drive (`10-Commerciale/`, `20-Clienti/{slug}/`).
