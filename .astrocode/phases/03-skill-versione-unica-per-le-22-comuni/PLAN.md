@@ -542,6 +542,8 @@ organizzazione 1). `RENAMES` finale: 19 righe (14 skill di company-os + 5 in ing
 
 ## Domande per Andrea
 
+> Risposte: tutte confermate come raccomandato, tabelle A e B comprese (Andrea, 2026-12-04, "Tutte come consigli").
+
 > Risposte: da registrare qui prima dell'esecuzione, insieme all'approvazione delle tabelle A e B.
 
 1. **Tre nomi della tabella B corretti rispetto alla proposta.** `fatture-in-cloud-invoicing` contiene il
