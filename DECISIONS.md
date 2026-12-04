@@ -38,3 +38,10 @@ _2026-12-04 · at 5497f49_
 
 **Rejected:** Override: un file del core modificato nell'istanza viene saltato dal sync
 
+## ADR-007 — Le istanze tirano il core da company-os con un workflow GitHub notturno che apre una PR e la unisce da sola a CI verde; --check gira a ogni push
+_2026-12-04 · at 5497f49_
+
+**Why:** L'aggiornamento non deve dipendere dalla memoria di nessuno e il master non deve conoscere le istanze (fase 1, scelta 4 A1)
+
+**Rejected:** Push dal master con sync --to; job launchd sul Mac; gancio a inizio sessione
+
