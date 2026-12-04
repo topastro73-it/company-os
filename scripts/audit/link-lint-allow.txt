@@ -41,3 +41,6 @@ scripts/audit/i18n-parity.py
 
 # Config d'esempio: esistono solo nel template (company-os), qui c'è la config reale
 config/company.example.yaml
+
+# Indice RAG locale: generato da tools/rag e ignorato da git (.gitignore), non esiste in un clone pulito.
+system/rag
