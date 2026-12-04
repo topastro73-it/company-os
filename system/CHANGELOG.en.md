@@ -4,6 +4,15 @@ Every change to system files (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tools/`)
 an entry here in the same commit. Categories: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. After merging a system change → `osctl publish` to distribute it to Drive.
 
+## [0.14.1] — fix: alignments for agents, the compliance zone and core tools
+
+- fix(agents): `legal` no longer treats personal data as 🔴 (kernel rule 2): 🔴 is only the kernel's list in `vault/`, `40-Finance/` and `70-Contratti-Riservati/`; personal data follows the normal privacy rules. The 0.14.0 entry states the final model once.
+- fix(zones): `zones/compliance/CLAUDE.en.md` lists the `legal/` folder (written by the `legal` agent) and no longer says the CEO writes there in the legal role.
+- fix(hooks): the fallback parser in `supervisor.sh` reads `supervisor`, `language` and `judge` only as direct children of `assistant:`, not nested keys (for example `assistant.models.supervisor`).
+- fix(core): the pull restores the exec bit of executable files even when content is unchanged and no longer prints the renamed-agents header when there are no moves.
+- fix(skills): `SKILLS.en.md` links each skill's `SKILL.en.md` (the IT index keeps `SKILL.md`); `link-skills.py` does not link a skill whose frontmatter `name` differs from its folder (warning, exit 0; exit 1 with `--check`).
+- fix(osctl): `export-template` does not use the placeholders of `company.example.yaml` as deny terms when `config/company.yaml` is missing.
+
 ## [0.14.0] — feat: one set of agents for both families, base skills and agent rename map
 
 - feat(agents): `os/agents/` has 15 agents, each with `AGENT.md` and `AGENT.en.md`. The seven pairs
