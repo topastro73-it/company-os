@@ -14,3 +14,8 @@ _2026-12-04 · at ad96dd0_
 
 **Why:** Il template deve girare su qualsiasi macchina senza installazioni; il codice serve solo a sincronizzare e controllare
 
+## ADR-003 — Bilinguismo obbligatorio: file base italiano + gemello .en.md, allineamento controllato da i18n-parity in CI
+_2026-12-04 · at ad96dd0_
+
+**Why:** Il template serve istanze in italiano e in inglese; la lingua operativa si sceglie in config/company.yaml
+
