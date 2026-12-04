@@ -322,6 +322,8 @@ Canone vincolante: CONTEXT.md (decisioni 1–8), CRITERIA.md (C1–C13), ADR-004
 
 ## Domande per Andrea
 
+> Risposte: tutte confermate come raccomandato (Andrea, 2026-12-04, "tutte come consigli").
+
 1. **Workflow fuori dal MANIFEST.** `.github/workflows/core-sync.yml` (e lo step `--check` di
    `audit.yml`) non sono core: il `GITHUB_TOKEN` non può modificare file sotto `.github/workflows/`,
    quindi una PR del sync che li toccasse fallirebbe. Arrivano col template (istanze nuove) o si
