@@ -52,3 +52,10 @@ _2026-12-04 · at 9aa4f6f_
 
 **Rejected:** Percorso dichiarato per istanza; un MANIFEST per area; push dal master
 
+## ADR-009 — Le regole di comportamento dell'agente (supervisore, skill sempre attiva, riga di trasparenza, voce, modelli, ruolo) stanno nel kernel distribuito; le parti variabili sono opzioni in config/company.yaml sezione assistant
+_2026-12-04 · at b12525c_
+
+**Why:** Un solo testo per tutte le istanze, ognuna si regola dalla config senza toccare il core (fase 2)
+
+**Rejected:** Un file per regola in os/protocols
+
