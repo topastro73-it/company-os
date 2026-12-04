@@ -1,8 +1,8 @@
 # MANIFEST del core comune di company-os. Generato da tools/core/sync.py: non editare a mano.
 # Un solo MANIFEST, una sola versione (system/CHANGELOG.md). Vedi ADR-004 e ADR-008.
 # version 0.13.0
-30a84336a487eb4d686a6b45a496e7cc2d84780420fcaec2b52da31a26eadb32  os/agents/admin/AGENT.en.md
-1af9939d898271a105f7fe651afcf5cb83e1e0f13591a6d2a07f813613e9b5f2  os/agents/admin/AGENT.md
+c6c1950509cdd9c359dce13582e2678c86691398ae7a6844005cbe21a54b0229  os/agents/admin/AGENT.en.md
+79b6abde171e9c7f4bbe633bbf7e4c7c9b3b9465f4bbefbd4c4efa6e971ea780  os/agents/admin/AGENT.md
 d71649056df85e7e864d1aca668bdf78c3cc8fba823d296ea571fb176afb316b  os/agents/admin/commands/acl-audit.en.md
 c0daa5b1025750c3ccc844912cc6145b15268e716472d870312a1e4fe3e6f1f5  os/agents/admin/commands/acl-audit.md
 019b2311e72c3899750a09a132ce146d076f2c06a54d58a94140d9975a32dd33  os/agents/admin/commands/changelog.en.md
@@ -19,8 +19,8 @@ c7f5b18e882d2b07659236d3e6674d89c3ecb0cf565fa9946f570da28df01c33  os/agents/admi
 da2cf6a529abe577f7995c5d8ae24c5ec28a1fc9654118953598d86f479e9074  os/agents/admin/commands/setup.md
 8958aad14598f3e40136793ec1e9a38bca57dc095ab3f83c711610e4fcc476b0  os/agents/admin/commands/snapshot.en.md
 52370ad03dd60abf4bb5c0d4e19e405456893acc5d346b666b3aecabbef4ebeb  os/agents/admin/commands/snapshot.md
-6b7db01071622518f46e0d29f9c15b9b0b7d46702ecafc7193170e6fb560a1cb  os/agents/ceo/AGENT.en.md
-a891c3ad12da56806f53b7bd839861beb5118abddc9f2ae817eb82e9c2834120  os/agents/ceo/AGENT.md
+5e8913ec3397f314f11f8c9908adf648ce7fdba33f2772460ff2e43d0f1b00aa  os/agents/ceo/AGENT.en.md
+a522983511b2f1021da9dd3891a7a1de0b4eb7636f02cf0c3016a164134838e8  os/agents/ceo/AGENT.md
 b2da7afcb2f1473305e5f3526acf8d194b6ceb805d5c192b85b08031364af763  os/agents/ceo/commands/close.en.md
 d7343e0f37a29cd7ce47074bd171ef3023689746cad7dff5e7f432b99639568c  os/agents/ceo/commands/close.md
 2ecd843d4cb7940e7bd26286a0d424cd82b71690ae4caea2ddd8d88cc3b00f68  os/agents/ceo/commands/decision.en.md
@@ -31,8 +31,8 @@ e328a620136b803f26540ec3027d58efda3c852412f2949c1f5b4901854c03ec  os/agents/ceo/
 1ab3bea16ee2a005d50526f1f3eeba27b1d205a5c8e0140904ff800d487aa6e8  os/agents/ceo/commands/quarterly-review.md
 ecabd9a3ffba4318d8bf6fd787f9262cf28c593f7f29157fa9271c09dbe24009  os/agents/ceo/commands/start.en.md
 f22a9a4b4a3f90d293e57ab587d53f1e8016c708aee7714bd1abac2e2808310f  os/agents/ceo/commands/start.md
-08f40ee117a9c8489a1f507b36b982f54c224f388967372ff97f3c8ae0cf8cf2  os/agents/compliance/AGENT.en.md
-51e6134b0e66aa25f52a83416713c85d879a86fa7bc5f971b7c38cfc78588830  os/agents/compliance/AGENT.md
+8c33013903590f48638da0da3ca9ef0f042d3f948e531d3686e0b6353bbbe931  os/agents/compliance/AGENT.en.md
+0c68c97be4b4123145177ec0d4343b2d3bb75ba1ba4096d9d442f086394dd030  os/agents/compliance/AGENT.md
 9bab32a854096cf82dc148aa5e2b31a7cda095d337bd52b707cc3ae4a82abee7  os/agents/compliance/commands/contract-review.en.md
 4aee2627fd5f1945f022f9a55ef3800ca266b9b437a9993311ce9cc6d68a2767  os/agents/compliance/commands/contract-review.md
 090c755e0d01007c9647dbb0a8a3292123bd50c9d4e18759a8acdaed2281d51b  os/agents/compliance/commands/evidence-check.en.md
@@ -45,14 +45,14 @@ bb10a3a48142387385d2ec421cd9e34ef88afbde7f282ba76f42aecbb7ad3ddc  os/agents/comp
 8d2b337302811f603ab6cfe78eceda78c0730d1feed029fffc96f37f106ca73a  os/agents/compliance/commands/status.md
 795eedb85d6272fe465b9766683865a77b04c5f826a9bcb85b2755123d8ed7fd  os/agents/compliance/commands/vendor-assessment.en.md
 324a2cecabbdc5663f3aab0a4a4bb6cbd6a36ecc50cdbb3ac653918a9a409403  os/agents/compliance/commands/vendor-assessment.md
-99138433900d357f0d4aa48b2d2f2e48cd0d152da73891bf017341a55a8a47ba  os/agents/controller/AGENT.en.md
-ec74622adac8e4b496d0002e22f291bb489a41933c92d9f0ab23880b7c9432bf  os/agents/controller/AGENT.md
+6993c10a56748a6f9c40d4980f8668400bf7dd6aafc03fa021408287aca97497  os/agents/controller/AGENT.en.md
+c2441709e02bc909b6a7e6e7738a8d2bf542f7511d5f85f0fc03996309f3006c  os/agents/controller/AGENT.md
 0ac12ba5fcc45a33c9a239ee97e24967e9e2671c21b17b1988cb9813d4aa954a  os/agents/controller/commands/criteria.en.md
 bf41f504549d51529ebaded519805811467ffaac28e0a7ed260fe073f27c73ad  os/agents/controller/commands/criteria.md
 3cbba572ad99b0add0cdad9f46d55fb34b5d467fff581ee2e79a046638193b8f  os/agents/controller/commands/verify.en.md
 981af77c8d3bdef9d662a933183df8cb80bcd612c25c17f9991712be2448c784  os/agents/controller/commands/verify.md
-f6d3d26bacc0fe08556dead5c695ab9b2e95aae73e2325c0bdd0f05afbb8790f  os/agents/coo/AGENT.en.md
-a4803201b6175faed07b0c182624fda5c33f897b4bd0c0d0582b7e65f1be0f69  os/agents/coo/AGENT.md
+df78dccaa78e5dd4b67381cc3da96644a30c3785640a3b1a7b671643f6ab3212  os/agents/coo/AGENT.en.md
+3445adf008fc1e96da523f8ca7cb9514900a030213e335e8a7464514684d477c  os/agents/coo/AGENT.md
 0ca7517469b8c7cc231c21ed986b13f61b2797b305e3a9f381611c6c3c11b345  os/agents/coo/commands/checkpoint.en.md
 e36ef3953a94b1e29729a799caaad0b69ebf444002925d9bb009bf5967346ec4  os/agents/coo/commands/checkpoint.md
 860bcce1718ce72001d82ef9999c0e021f4983bd74b00f7435bbfc403120eceb  os/agents/coo/commands/dispatch.en.md
@@ -63,8 +63,8 @@ e4f0fe60ef895eb61a2245754f92da5882f4c1c116730b453e06024a06aa6216  os/agents/coo/
 719c98122e8f91f6e123f46b6580d45154a49c44edd637cd3e52a2854974afb3  os/agents/coo/commands/standup.md
 780528516288312a5129fbbf518bb46c7c3c06ef9721a22e3831d7d5838d73da  os/agents/coo/commands/unblock.en.md
 5be8b541184f55fe30cb7110c6de40b039da4e2bde1c373d403e754cbfa640c7  os/agents/coo/commands/unblock.md
-284e2a678897dc0f1853e2b6f71f3323e64f5aaa7e82091ec6c9b249d1cd98d1  os/agents/cos/AGENT.en.md
-6224d85174ff34234d15b9ed1c91bec82fe38a0b3582d603cfeff11f0c52019a  os/agents/cos/AGENT.md
+66d7a6a8add375294e24a1bfd7817e8d9bdb196ad7b59091534ff41364b1667d  os/agents/cos/AGENT.en.md
+16e9a25ee1254a3e97ed5cfce3d0298ee0da4133a47fb4ea39eba9982e3c165d  os/agents/cos/AGENT.md
 b76eab9f651518695f911a322b72abd9fd5710ddee31aeb5c43c510d24db778d  os/agents/cos/commands/daily-briefing.en.md
 8e793d86f2e7db0f313e3af74ffe00ad281920f2c36639d6afb777199102ef71  os/agents/cos/commands/daily-briefing.md
 dbf31e459f6236fd92aaca241b072cbb0b69c5413bee1be7b2194a3b4bb51258  os/agents/cos/commands/follow-up-tracker.en.md
@@ -75,8 +75,8 @@ d2e47a2b62279ba52e2616bc13269d900f525b09b6df67b46a632d5f27db092f  os/agents/cos/
 6d6f7c4c5d8b35154a628e9795b4282d2bbff0a4cebadca315c3324a50ba0fc9  os/agents/cos/commands/status-check.md
 e56b3a07b8a9c9e57babb7394f677a4a3725db58fd0029b13759fa0cb56585e0  os/agents/cos/commands/weekly-digest.en.md
 253fd6f74a2491478acacc63e25b4f8d5b61deaabb98a7c39e65e9d7bf06b6c6  os/agents/cos/commands/weekly-digest.md
-52f044da279a019e87a75c7917e597ada09a3fd0ad63f396fa46dd18099b8e7c  os/agents/cto/AGENT.en.md
-3c2fc20c4c8dc80e702567e3be086810a67bb72d56a31f6673f0be59440216c2  os/agents/cto/AGENT.md
+09d90cd94843cecf1b787ab3241d95286682525f9a415fc85a558aea9d23f875  os/agents/cto/AGENT.en.md
+e916e1ffda8e84d20624df17a22310a3dd49e4e4a436f01a7aa265bdfa1860ab  os/agents/cto/AGENT.md
 07bed1af10923f0482561c5a85334290037bc215dfe24ff6b564ade1ce370513  os/agents/cto/commands/architecture-review.en.md
 faa8b6cf4e9f0dd7ffd15244d726fe8e4a6147287d7552042deaf10ff2ae81d8  os/agents/cto/commands/architecture-review.md
 fa0c5ff13f8fddec1f848e537dd2829b010cf37a6fc6f1952824363e868f7cc6  os/agents/cto/commands/build-vs-buy.en.md
@@ -87,8 +87,8 @@ ecb44ffeb75c60d12d1fd2f1fbffb2efd8339db3ebec1d3359355d7c255e6bea  os/agents/cto/
 8d05be8203aae4d091f7a314d78ea5da88dc67f62694015863d0fda04e4d2094  os/agents/cto/commands/security-review.md
 1f49c87cd05cc6e63c800500ccb33c336f60a30062178218b64e3716ad87d6cf  os/agents/cto/commands/tech-decision.en.md
 7f7a213f59bb2d4a7945aa07c0a0e62268b0bd5c702d05b2fcaa66eec3fc6340  os/agents/cto/commands/tech-decision.md
-19383516db5a3d02027d54d3492be42db85f0bf91f932de4378d4614db343a24  os/agents/delivery/AGENT.en.md
-cf0de2e2da776a8a14b5455dfb31bffbcdfea0dc8d61fdd85f40d86052c1410d  os/agents/delivery/AGENT.md
+820695ecf2ff9c8fea6d45cd17801aecd708cff72e8181267c3c2c6c5e7cc1e2  os/agents/delivery/AGENT.en.md
+95d645abe0f301083db330f6a6080e564aa17532bc4321533d13b612c68ee62b  os/agents/delivery/AGENT.md
 c73f04f8ddc5313d8c262347e4bb968f26f2e98f8341fd0edde6ba67f10e0880  os/agents/delivery/commands/alert-check.en.md
 b5b7a4e3ceaf606670e0744e1682fa943d3737a27a1f9bd136f9cf8f8102cfb3  os/agents/delivery/commands/alert-check.md
 ede4825b7c66f74353b79e90e7a2fa691c73684280e09a7df97fd7b28452a7b1  os/agents/delivery/commands/churn-analysis.en.md
@@ -101,8 +101,8 @@ ebd937bb7119f0e1dcd5fb190d06cef6b1b39b95cb84dbb809f86c5cb0391e5e  os/agents/deli
 5e72e4f142289ee09f8cd14f136cb74204165c57038f23d10cc6c0c4011f924d  os/agents/delivery/commands/onboarding-status.md
 667cfb73b4219af3d3b3c47bf99fd071f63bfc5d904a2df40fa149d31f360f7b  os/agents/delivery/commands/qbr.en.md
 c07a37425c4a8e7f7d085448f276e501d5558eca7b90888e7af13546931cecf8  os/agents/delivery/commands/qbr.md
-128d1f3d69a8929543fa8b2706c8fab66888a0ecbf900aba0caea2c704328cf2  os/agents/finance/AGENT.en.md
-28f6e4b93402c88a1d85674b4aa73909fee1cb11838ec6f29c7c162b8063e818  os/agents/finance/AGENT.md
+53d913983d2ab9fec6eea807a20a45f691f3d5dfd6bfec46baf33e54c6391fc8  os/agents/finance/AGENT.en.md
+dd58bd4550838244693b2d072535fdfed219661801a6a54d0f818159ed3c989f  os/agents/finance/AGENT.md
 4b3e060fa39f86e2a7bb92aa2a287f33a6896a7ea4b8c0a140a4d1f95a6a840e  os/agents/finance/commands/bandi-status.en.md
 932ad8b22581ab7d6fde95d184980a230a69c550fe26842c99c0d494b7c232d9  os/agents/finance/commands/bandi-status.md
 8b651cd5be13f6eed46be2bad41dded07fef9919b1e2f1ff1d594c26b416175a  os/agents/finance/commands/cashflow.en.md
@@ -119,8 +119,8 @@ c0e859b1fd923c6d4c15e164b0204b8dd29c41d5517fa06ad0e3fd3d5b7e6817  os/agents/fina
 d9aac43d2e355ff7a52e56274d27ab9f9ca838680e8491e5ab5a47d39cecee74  os/agents/finance/commands/scadenzario.md
 d4b12e318c8f4052a5e6edcd478ad73dc3b795c70f350816926337340bd418dc  os/agents/finance/commands/sync-settimanale.en.md
 9164acdc3ac7e192dc319602ca2d2a021c8273fc537431e9d2796b9646ab90d1  os/agents/finance/commands/sync-settimanale.md
-444fbcdce2fab3f30908ca0f0fd6778da3bd18483e68d6a76c42811743dbc701  os/agents/marketing/AGENT.en.md
-7a54eae46b2bfd41e13d0aca9a6e701ffad9d9c03c3a4813c1bb3cbafd894545  os/agents/marketing/AGENT.md
+d9cad5f68195b6bfa7e8d9f154a4c25b6ed4ede8d2984878736f0b5baf27c7a5  os/agents/marketing/AGENT.en.md
+2feca0014d6c7a6ef081a5214ae10ee9633f44c1b3352a9f99b90b83bacceafc  os/agents/marketing/AGENT.md
 0d1d2baac9214a44d3c8aa062b4289b2e1a3d7a4e49db6e8c49342aa44b94666  os/agents/marketing/commands/competitor-messaging.en.md
 e30f5a756450635f48d8e1e5861bfef0b1b5274a2eb836fd59f72faaf948245e  os/agents/marketing/commands/competitor-messaging.md
 9de2bc022d5cb11cb468c6197fa9051b7f66cf630838490cb0864d2b0d409a82  os/agents/marketing/commands/content-plan.en.md
@@ -131,8 +131,8 @@ f6fee30cb82b01fe8b498b489d2b1ad407aff4ae64ea0e0d38663053e3d48299  os/agents/mark
 53d5ef50831608404770adedf254dd61104b7f5bada51012343986d3ca245d0d  os/agents/marketing/commands/sequence.md
 699a286a0382e64eb1f2566e9db86ae46fec21c906e3aee266e11af9449ec46e  os/agents/marketing/commands/write-post.en.md
 ce6ae6cd7eed551b81b1f65604ab80bcaa93e679c72252123ffb75ac28faeb72  os/agents/marketing/commands/write-post.md
-f181533e78a41e7cd54ee66cf63f4632b77f079de267f6016cc42081a0240428  os/agents/product/AGENT.en.md
-39054af9f52231a974ec6f71dd6eda49164d08f1e641298b938547d5137198f9  os/agents/product/AGENT.md
+449b3a2f3d1e6d61ca6565fc1b30c0b64bf1c15eb5f61a3c4549909c7a17c1fc  os/agents/product/AGENT.en.md
+f56bef9152bfa29d25d50e6769d11a83a8746d2cfd280cd5fc90e10c2be0aea7  os/agents/product/AGENT.md
 a62bc7770995dee630c4416c0e2408557dacd357593bf74552540d59ea7e24da  os/agents/product/commands/evaluate-request.en.md
 3da355858f923e251d78277940e3546761a10eaa9124267888d45403b78ce296  os/agents/product/commands/evaluate-request.md
 2e8dbd46e4ef8ee572405d3678e6da32e9713b54397010acc0fde71391c9f603  os/agents/product/commands/prioritize.en.md
@@ -145,8 +145,8 @@ b84832de2f976eb504501b84f230d06f491a45a452b519aa713bd9c50edd1b5c  os/agents/prod
 3b5df8db24611ebe34f7b381d249e21cab8e6b0466f16e49ea0c47097beee245  os/agents/product/commands/uat.md
 01fcde5ff75fed813fc8a6635806c3077b4f6f2e0e6914bf4f1679894bfda9b2  os/agents/product/commands/write-spec.en.md
 887f2182ecd01f615c0c52c9cbf2e7be6d84fdb6af67fa9252d87a1e2ca5a52a  os/agents/product/commands/write-spec.md
-ce1f22f70c17b9787b48af03ce091e3952cb9fb947a5dc74d87147aff35fab40  os/agents/sales/AGENT.en.md
-91d40d553c863638a93ddf8f4b7a39471e8d628c08298580d52584b5226cd17c  os/agents/sales/AGENT.md
+344d5ed611ff3706c66607d3b1adc9317104d31f74fa510aff9bb53967250353  os/agents/sales/AGENT.en.md
+8238e0ce5d4cc429772e58f79222b6a3af98ac3c51088117eafca47ff14e38bb  os/agents/sales/AGENT.md
 0829d8cf2f3a2c51d34c8b8fceccceaf8b32fafd57b493753f7926b4fca26260  os/agents/sales/commands/board.en.md
 aa7c9c47605dc3dbfbe2b8a64dcdac0bc1d611e9c4eed18e855005cbaf87f840  os/agents/sales/commands/board.md
 e66db8dfe582f5c709ae5e84c9dda2ce9f875e94c9fbf5dee782253955e8b10f  os/agents/sales/commands/deal-review.en.md
@@ -325,6 +325,7 @@ d7569661ca70ff58c93c14e08a954b59676af7b806886ca3631518c32e800e79  os/skills/stri
 2a31fcec8efeeced2941c99f3a1e6e6bbb2716194dfce6e53ad2987403961e3a  os/skills/stripe-payments/SKILL.md
 418e01caeaca8b3b82b0d3ffd8cc83835deb1c0f67c0872f46f7d2a122f7adfc  tools/core/RENAMES
 43610f3b533fd91b11afbd076a84a5a2da062ac4cffb555f31be061f36ab3f8b  tools/core/RENAMES-AGENTS
+6a65b54581868dd8bcaebdad9c5e1ccda238e7a8b4d26a062fb0a7252ef2ea7a  tools/core/agents-index.py
 03415f2b8384ed9210e90f400ccc13a1a7a37601e58a6e1e62af4834e7044e4e  tools/core/skills-index.py
 d7014f780e3db954a32f04dbe0fbc6601811bdb7c222c3fbe3f9dc45a504dfb1  tools/core/sync.py
 25a1c4b91d60703fc250875a38aa85f065ce5cdedae4191b485602c449a17805  tools/hooks/link-hook.py
