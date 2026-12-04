@@ -1,3 +1,9 @@
+---
+name: gmail-reading
+description: "IT: Dà a tutti gli agenti accesso contestuale in sola lettura alle email aziendali tramite Gmail MCP: query utili per ruolo (briefing del Chief of Staff, investitori, clienti, fornitori, legale), scansione delle email recenti e raccolta del contesto su una persona o un tema. Le email restano solo contesto: non si archiviano nel repo né si inoltrano per intero. Usala per capire cosa è arrivato prima di rispondere o decidere. EN: Gives all agents read-only contextual access to company email through Gmail MCP: useful queries per role (Chief of Staff briefing, investors, customers, vendors, legal), scanning of recent emails and gathering context on a person or topic. Emails stay context only: they are not archived in the repo or forwarded whole. Use it to understand what has arrived before replying or deciding."
+ambito: strumenti
+---
+
 # Skill: Gmail Reading
 
 ## Scopo

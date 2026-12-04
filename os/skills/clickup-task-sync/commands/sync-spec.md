@@ -74,13 +74,13 @@ Se il task ha bisogno di dati specifici per essere completato (es. pesi di uno s
 
 ```markdown
 ## Contesto
-[Spiega perché questa feature esiste nel prodotto: quale problema risolve, per quale utente, in quale parte del flywheel si inserisce (ATTRACT/ENGAGE/MANAGE/GROW)]
+[Spiega perché questa feature esiste nel prodotto: quale problema risolve, per quale utente, in quale parte del flywheel si inserisce (opzionale: la fase del tuo funnel/flywheel, se ne usi uno)]
 
 ## Obiettivo
 [Cosa deve essere vero quando questa epic è completata — da punto di vista utente e business]
 
 ## Utenti coinvolti
-[Chi usa questa feature: i ruoli utente del tuo prodotto — es. Partner / Venditore del partner / Cliente finale]
+[Chi usa questa feature: es. utente finale, operatore interno, partner / rivenditore]
 
 ## Scope
 [Cosa è IN scope. Cosa è esplicitamente OUT scope.]
@@ -229,7 +229,7 @@ Stampa a schermo ogni azione:
    - Se la sezione Implementation Status non esiste nella spec, creala seguendo il template in `os/agents/product/templates/prd.md`
 5. **Pubblica/aggiorna la spec su ClickUp Docs**:
    - Ogni spec ha un **Doc dedicato** nel Folder "Product Specs" (ID: `<folder-id-specs>`)
-   - Il nome del Doc DEVE essere il titolo della spec (es. `PRD — Assessment Report: Gap Analysis & Remediation Plan`), NON un nome generico
+   - Il nome del Doc DEVE essere il titolo della spec (es. `PRD — Feature A`), NON un nome generico
    - Se la spec non ha ancora un Doc (campo `clickup-doc:` vuoto nel frontmatter) → crea con `clickup_create_document` (name = titolo spec, parent = `{"id": "<folder-id-specs>", "type": "5"}`, visibility = `PUBLIC`, create_page = `true`), poi aggiorna la pagina con il contenuto markdown senza frontmatter
    - Se la spec ha già un Doc (`clickup-doc:` nel frontmatter) → aggiorna la pagina esistente con `clickup_update_document_page` (content replace completo)
    - Aggiorna il frontmatter della spec con `clickup-doc: "[{doc_id}](https://app.clickup.com/<workspace-id>/v/dc/{doc_id})"`

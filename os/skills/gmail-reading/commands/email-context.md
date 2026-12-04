@@ -109,12 +109,12 @@ email-context topic="fattura Q1" from="fornitore.com" days=90
 
 **Legal**
 ```
-email-context topic="NDA Acme" from="legal@acme.com" days=30
+email-context topic="NDA Acme" from="legal@example.com" days=30
 ```
 → Trovare l'ultimo draft scambiato prima di finalizzare
 
 **HR**
 ```
-email-context topic="colloquio" from="candidato@email.com" days=14
+email-context topic="colloquio" from="candidato@example.com" days=14
 ```
 → Recuperare contesto colloquio prima di fare un'offerta

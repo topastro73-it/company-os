@@ -1,3 +1,9 @@
+---
+name: clickup-task-sync
+description: "IT: Integra ClickUp tramite MCP per PM, CTO e Chief of Staff: legge la Delivery Board e la roadmap, trasforma spec e roadmap in epic e task, aggiorna i task e sincronizza le azioni del CEO, sempre con un file di approvazione da rivedere prima di scrivere. Usala quando una spec o la roadmap devono diventare task su ClickUp, o quando serve lo stato della board; i task sono in inglese e portano il tag di tracciabilità. EN: Integrates ClickUp through MCP for PM, CTO and Chief of Staff: it reads the Delivery Board and the roadmap, turns specs and roadmap items into epics and tasks, updates tasks and syncs the CEO's actions, always with an approval file to review before anything is written. Use it when a spec or the roadmap must become ClickUp tasks, or when you need the board status; tasks are in English and carry the tracking tag."
+ambito: strumenti
+---
+
 # ClickUp Skill
 
 Integrazione con ClickUp via MCP (Model Context Protocol). Disponibile per agenti: PM, CTO, Chief of Staff.
@@ -39,15 +45,15 @@ folder_name: "Product Specs"
 location: Space Product Engineering (<space-id>) → Product Specs (<folder-id-specs>)
 ```
 
-**Naming convention**: ogni Doc ha il nome esplicativo della spec (es. `PRD — Assessment Report: Gap Analysis & Remediation Plan`), NON un nome generico. Il nome del Doc DEVE corrispondere al titolo `# ...` della spec.
+**Naming convention**: ogni Doc ha il nome esplicativo della spec (es. `PRD — Feature A`), NON un nome generico. Il nome del Doc DEVE corrispondere al titolo `# ...` della spec.
 
 **Struttura**:
 ```
 Product Engineering (Space)
 ├── Product Specs (Folder <folder-id-specs>)
-│   ├── Doc: "PRD — Assessment Report: Gap Analysis & Remediation Plan"
-│   ├── Doc: "PRD — AI Sales Assistant"
-│   ├── Doc: "PRD — Offer Generation"
+│   ├── Doc: "PRD — Feature A"
+│   ├── Doc: "PRD — Feature B"
+│   ├── Doc: "PRD — Feature C"
 │   └── ...
 ├── Delivery Board (Folder)
 └── Product Roadmap (Folder)

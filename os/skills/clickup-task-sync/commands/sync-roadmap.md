@@ -107,13 +107,13 @@ La `markdown_description` di ogni Epic deve essere **autoconsistente**: il dev d
 
 ```
 ## Contesto
-[Perché questa feature esiste, problema che risolve, pillar flywheel (ATTRACT/ENGAGE/MANAGE/GROW)]
+[Perché questa feature esiste, problema che risolve, obiettivo di business]
 
 ## Obiettivo
 [Cosa deve essere vero quando l'epic è completata]
 
 ## Utenti coinvolti
-[I ruoli utente del tuo prodotto — es. Partner / Venditore del partner / Cliente finale]
+[Es. clienti diretti / partner / utenti finali — adatta al tuo modello]
 
 ## Scope
 [IN scope. OUT scope.]

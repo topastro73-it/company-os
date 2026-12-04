@@ -74,13 +74,13 @@ If the task needs specific data to be completed (e.g. scoring weights, calculati
 
 ```markdown
 ## Context
-[Explain why this feature exists in the product: which problem it solves, for which user, where it fits in the flywheel (ATTRACT/ENGAGE/MANAGE/GROW)]
+[Explain why this feature exists in the product: which problem it solves, for which user, where it fits in the flywheel (optional: the stage of your funnel/flywheel, if you use one)]
 
 ## Objective
 [What must be true when this epic is completed — from the user's and the business's point of view]
 
 ## Users involved
-[Who uses this feature: your product's user roles — e.g. Partner / Partner's salesperson / End customer]
+[Who uses this feature: e.g. end user, internal operator, partner / reseller]
 
 ## Scope
 [What is IN scope. What is explicitly OUT of scope.]
@@ -229,7 +229,7 @@ Print each action to screen:
    - If the Implementation Status section does not exist in the spec, create it following the template in `os/agents/product/templates/prd.md`
 5. **Publish/update the spec on ClickUp Docs**:
    - Every spec has a **dedicated Doc** in the "Product Specs" Folder (ID: `<folder-id-specs>`)
-   - The Doc name MUST be the spec title (e.g. `PRD — Assessment Report: Gap Analysis & Remediation Plan`), NOT a generic name
+   - The Doc name MUST be the spec title (e.g. `PRD — Feature A`), NOT a generic name
    - If the spec does not yet have a Doc (empty `clickup-doc:` field in the frontmatter) → create it with `clickup_create_document` (name = spec title, parent = `{"id": "<folder-id-specs>", "type": "5"}`, visibility = `PUBLIC`, create_page = `true`), then update the page with the markdown content without frontmatter
    - If the spec already has a Doc (`clickup-doc:` in the frontmatter) → update the existing page with `clickup_update_document_page` (full content replace)
    - Update the spec frontmatter with `clickup-doc: "[{doc_id}](https://app.clickup.com/<workspace-id>/v/dc/{doc_id})"`

@@ -107,13 +107,13 @@ The `markdown_description` of each Epic must be **self-consistent**: the dev mus
 
 ```
 ## Context
-[Why this feature exists, problem it solves, flywheel pillar (ATTRACT/ENGAGE/MANAGE/GROW)]
+[Why this feature exists, problem it solves, business goal]
 
 ## Objective
 [What must be true when the epic is completed]
 
 ## Users involved
-[Your product's user roles — e.g. Partner / Partner's salesperson / End customer]
+[E.g. direct customers / partners / end users — adapt to your model]
 
 ## Scope
 [IN scope. OUT scope.]

@@ -72,7 +72,7 @@ Per task con molti subtask, usare `detail_level: "summary"` per evitare risposte
 
 | ID | Summary | Assignee | Priority | Status | Due Date |
 |----|---------|----------|----------|--------|----------|
-| abc123 | SPF, DKIM, DMARC | mario | urgent | to test | 2026-03-25 |
+| abc123 | Autenticazione SSO | mario | urgent | to test | 2026-03-25 |
 | def456 | Custom domain setup | Mario Rossi | high | in progress | — |
 
 **Totale**: N task | Per stato: To Do: X, In Progress: Y, In Review: Z, Done: W

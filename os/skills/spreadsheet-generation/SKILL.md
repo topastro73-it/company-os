@@ -1,3 +1,9 @@
+---
+name: spreadsheet-generation
+description: "IT: Fornisce il framework per creare file Excel di lavoro: modello finanziario e P&L, calcolatore di pricing con sconti validati e dashboard dei KPI, con convenzioni di colore per input e formule e assunzioni sempre in celle dedicate. Usala quando il CFO, il PM o le vendite chiedono un foglio di calcolo da generare come file .xlsx reale a partire da uno di questi tipi. EN: Provides the framework for building working Excel files: financial model and P&L, pricing calculator with validated discounts and KPI dashboard, with colour conventions for inputs and formulas and assumptions always kept in dedicated cells. Use it when the CFO, PM or sales ask for a spreadsheet to be generated as a real .xlsx file from one of these types."
+ambito: strumenti
+---
+
 # Spreadsheets Skill
 
 Framework per la creazione di file Excel. Usato da CFO, PM, Sales.
