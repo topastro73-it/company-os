@@ -38,6 +38,16 @@
       "branch": "claude/astro-adopt-dec040",
       "claimed_at": "2026-12-04T09:19:06.312Z",
       "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 3,
+      "milestone": 2,
+      "name": "Skill: versione unica per le 22 comuni con founder-os, piu le generiche di founder-os e publish-to-drive, frontmatter name/description/ambito",
+      "owner": "andrea.toponi@icloud.com",
+      "branch": "claude/astro-adopt-dec040",
+      "claimed_at": "2026-12-04T09:19:09.599Z",
+      "status": "active"
     }
   ]
 }
