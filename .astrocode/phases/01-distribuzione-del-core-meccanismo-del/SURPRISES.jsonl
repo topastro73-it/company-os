@@ -1,0 +1,1 @@
+{"at":"2026-12-04T10:38:01.358Z","phase":"01-distribuzione-del-core-meccanismo-del","signals":["remediation"],"note":"first verify caught .gitattributes eol=lf normalizing binary PNGs in the core, export relying on the instance MANIFEST, and an old private name in the changelog"}
