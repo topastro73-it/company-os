@@ -48,6 +48,10 @@ jobs:
         if: hashFiles('scripts/audit/i18n-parity.py') != ''
         run: python3 scripts/audit/i18n-parity.py --strict
 
+      - name: Core check (blocca se il MANIFEST del core non coincide con i file)
+        if: hashFiles('tools/core/sync.py') != ''
+        run: python3 tools/core/sync.py --check
+
       - name: Frontmatter check (report — non blocca)
         run: python3 scripts/audit/frontmatter-check.py || true
 

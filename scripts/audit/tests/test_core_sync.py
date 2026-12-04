@@ -440,5 +440,61 @@ class TestUrl(SyncCase):
             self.assertFalse(os.path.exists(os.path.join(self.tmp, "evil.txt")))
 
 
+class TestRealRepo(unittest.TestCase):
+    """Controlli sul repo vero: il MANIFEST generato da t7 e la parità con export-template."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.entries = manifest_entries(ROOT)
+        with open(os.path.join(ROOT, "tools/core/MANIFEST"), encoding="utf-8") as f:
+            cls.version = next(l.split()[2] for l in f if l.startswith("# version "))
+
+    @staticmethod
+    def changelog_version(name):
+        import re
+        with open(os.path.join(ROOT, "system", name), encoding="utf-8") as f:
+            m = re.search(r"^## \[(\d+\.\d+\.\d+)\]", f.read(), re.M)
+        return m.group(1)
+
+    def test_check_passes(self):
+        r = run(ROOT, "--check")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_version_matches_both_changelogs(self):
+        self.assertEqual(self.version, self.changelog_version("CHANGELOG.md"))
+        self.assertEqual(self.version, self.changelog_version("CHANGELOG.en.md"))
+
+    def test_entries_tracked_and_not_ignored(self):
+        tracked = set(subprocess.run(["git", "-C", ROOT, "ls-files"], capture_output=True, text=True).stdout.split("\n"))
+        for rel in self.entries:
+            self.assertIn(rel, tracked, rel)
+        r = subprocess.run(["git", "check-ignore", "--stdin"], cwd=ROOT, input="\n".join(self.entries),
+                           capture_output=True, text=True)
+        self.assertEqual(r.stdout.strip(), "", "voci ignorate da git")
+
+    def test_no_forbidden_paths_or_personal_paths(self):
+        for rel in self.entries:
+            for bad in ("config/", "os/local/", ".github/"):
+                self.assertFalse(rel.startswith(bad), rel)
+        with open(os.path.join(ROOT, "tools/core/MANIFEST"), encoding="utf-8") as f:
+            text = f.read()
+        for bad in ("/Users/", "/home/", "C:\\Users"):
+            self.assertNotIn(bad, text)
+
+    def test_every_entry_is_template_owned_for_export(self):
+        sys.path.insert(0, os.path.join(ROOT, "tools", "osctl"))
+        from lib.export_template import CORE_OWNED, _match, core_paths  # noqa: E402
+        paths = core_paths(ROOT)
+        self.assertEqual(paths, set(self.entries))
+        owned = CORE_OWNED + sorted(paths)
+        for rel in self.entries:
+            self.assertTrue(_match(rel, owned), rel)
+
+    def test_core_areas_present(self):
+        for area in ("tools/rag/", "os/agents/", "os/skills/", "os/protocols/", "os/kernel/core.md",
+                     "tools/core/sync.py"):
+            self.assertTrue(any(r.startswith(area) for r in self.entries), area)
+
+
 if __name__ == "__main__":
     unittest.main()
