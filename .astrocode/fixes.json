@@ -14,6 +14,13 @@
         "test": null,
         "command": ".github/workflows/audit.yml",
         "tip": "fb720ffdc34bad9bfa5b500af7cd6d23a969b1cd"
+      },
+      "repair_attempts": 1,
+      "last_repair": {
+        "attempt": 1,
+        "commit": "8af56e8b1916212342adb80a0a455e2a54c8ac36",
+        "passed": false,
+        "at": "2026-12-04T16:57:38.967Z"
       }
     }
   ]
