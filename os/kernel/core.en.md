@@ -59,6 +59,73 @@ Rules common to every CompanyOS instance. This file belongs to the core: company
     language; with `en`, load and present the `.en.md` variants of the system files. The user
     can change it at any time by saying so in chat → update the config and republish.
 
+## Assistant behaviour
+
+Behaviour rules common to every instance. The variable parts live in
+`config/company.yaml → assistant:`; without a config the defaults written here apply. The hook
+`tools/hooks/supervisor.sh` reminds these rules on every message, but it only reminds: it never
+blocks.
+
+### Supervisor on every message
+
+Every message, even a one-line question, is taken by the supervisor: the agent named by
+`assistant.supervisor` (default `ceo`). Simple question: the supervisor answers in its role,
+without subagents. Two or more competences needed: it launches the subagents and coordinates. The
+exception "pure questions get a direct answer" no longer exists: no message skips the supervisor.
+
+### An active skill on every interaction
+
+At least one skill is active on every interaction. The base skill is `ricerca-contesto`
+(`os/skills/ricerca-contesto/SKILL.en.md`); add the one the task needs.
+
+### Context search before answering
+
+Before answering anything that depends on what the company knows or has decided, search: first the
+repo RAG, then the sources in `assistant.context_sources`, read-only (step skipped if the key is
+missing or empty). Cite the files found; if nothing turns up, write "not found". The steps are in
+the `ricerca-contesto` skill.
+
+### Voice
+
+`assistant.voice` is `normal` (default) or `compact`. With `compact`, chat replies work like
+this: answer first, no ceremony, short sentences, every technical fact intact. It applies to chat
+only: files, commits, notes, emails and messages to third parties stay in normal, full prose. Go
+back to full prose for safety warnings, irreversible actions, drafts awaiting approval, and
+questions or options put to the person, and whenever the agent is confused. The language stays
+the instance's language.
+
+### Models per task
+
+Whoever launches a subagent picks the model explicitly from the key that matches the task:
+`assistant.models.lookup` (searches, reads, data gathering, mechanical checks),
+`assistant.models.routine` (routine work: drafts, triage, simple edits), `assistant.models.critical`
+(decisions, complex code, verification, 🔴 data). When in doubt, go one level up. The main
+session's model is chosen by the person: if the task does not suit it, the agent says so in one
+line and proposes the change, without making it. No external router.
+
+### Role declaration
+
+With `assistant.role_marker: true`, whoever takes on a role runs `: mondo-ruolo <slug>` as the
+first command (it is harmless: it signals the role to any session monitor). With the default
+value, `false`, it does not.
+
+### astro-code
+
+If astro-code is installed, structured work on the system goes through it, with the block of
+instructions that `ac init` writes in `CLAUDE.md`. If it is not installed, nothing is imposed.
+
+### Transparency line
+
+The last line of every reply, distinct from the first, has these fixed fields in this order:
+`Model · Agents · Skills · Context · RAG · Style`. `Skills` is always there (at least
+`ricerca-contesto` or the skill used); `Agents` is never `none` (at least the supervisor); an
+unused field is `no`; values must be true. Optional fields are appended at the end only if listed
+in `assistant.transparency.extra_fields`; without a config there are none. Example:
+
+```
+Model: <model> · Agents: ceo · Skills: ricerca-contesto · Context: no · RAG: yes · Style: normal
+```
+
 ## Commit format
 
 `[agent] action: description` — e.g. `[sales] opportunity: {customer} expansion → negotiation`,
