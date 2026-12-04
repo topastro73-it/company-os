@@ -4,6 +4,15 @@ Every change to system files (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tools/`)
 an entry here in the same commit. Categories: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. After merging a system change → `osctl publish` to distribute it to Drive.
 
+## [0.14.1] — fix: alignments for agents, the compliance zone and core tools
+
+- fix(agents): `legal` no longer treats personal data as 🔴 (kernel rule 2): 🔴 is only the kernel's list in `vault/`, `40-Finance/` and `70-Contratti-Riservati/`; personal data follows the normal privacy rules. The 0.14.0 entry states the final model once.
+- fix(zones): `zones/compliance/CLAUDE.en.md` lists the `legal/` folder (written by the `legal` agent) and no longer says the CEO writes there in the legal role.
+- fix(hooks): the fallback parser in `supervisor.sh` reads `supervisor`, `language` and `judge` only as direct children of `assistant:`, not nested keys (for example `assistant.models.supervisor`).
+- fix(core): the pull restores the exec bit of executable files even when content is unchanged and no longer prints the renamed-agents header when there are no moves.
+- fix(skills): `SKILLS.en.md` links each skill's `SKILL.en.md` (the IT index keeps `SKILL.md`); `link-skills.py` does not link a skill whose frontmatter `name` differs from its folder (warning, exit 0; exit 1 with `--check`).
+- fix(osctl): `export-template` does not use the placeholders of `company.example.yaml` as deny terms when `config/company.yaml` is missing.
+
 ## [0.14.0] — feat: one set of agents for both families, base skills and agent rename map
 
 - feat(agents): `os/agents/` has 15 agents, each with `AGENT.md` and `AGENT.en.md`. The seven pairs
@@ -56,8 +65,8 @@ Semver. After merging a system change → `osctl publish` to distribute it to Dr
   `moderator`, go in `os/local/agents/` (or stay where they are: the index lists them as local);
   6) add `assistant.judge` in `config/company.yaml` if you want `always` or `off`; without the key it
   is `ask`.
-- fix(agents): the `compliance` and `legal` boundary is no longer circular: `compliance` owns contracts (commercial, partner, employment, vendor) via `contract-review`, `legal` owns privacy, intellectual property, terms of service and legal risk; `legal` keeps 🔴 data in `vault/` and `40-Finance/`. `/ceo pending` no longer lists proposed decisions: they are in `operating-rhythm` `approvals`.
-- fix(agents): `legal` no longer hands `hr` outcomes on contracts (those belong to `compliance`) but opinions on people matters; privacy is split: `compliance` keeps DPAs, vendor assessment and GDPR evidence for certifications, `legal` legal bases and privacy audit. Kernel rule 2: 🔴 data lives only in `vault/` (signed contracts in `vault/contratti/{slug}/`), `40-Finance/` and `70-Contratti-Riservati/`; `20-Clienti/{slug}/contratti/` holds only a README pointer.
+- fix(agents): the `compliance` and `legal` boundary is no longer circular: `compliance` owns contracts (commercial, partner, employment, vendor) via `contract-review`, `legal` owns privacy, intellectual property, terms of service and legal risk. `/ceo pending` no longer lists proposed decisions: they are in `operating-rhythm` `approvals`.
+- fix(agents): `legal` no longer hands `hr` outcomes on contracts (those belong to `compliance`) but opinions on people matters; privacy is split: `compliance` keeps DPAs, vendor assessment and GDPR evidence for certifications, `legal` legal bases and privacy audit. Kernel rule 2: 🔴 data lives only in `vault/` (signed contracts in `vault/contratti/{slug}/`), `40-Finance/` and `70-Contratti-Riservati/`; `20-Clienti/{slug}/contratti/` holds only a README pointer. Personal data is not 🔴: it follows the normal privacy rules (never PII in the wiki, learnings, commit messages or briefings), `legal` included.
 - fix(agents): signed 🔴 contracts no longer live in the client's contracts folder but only in `vault/`, `40-Finance/` and `70-Contratti-Riservati/`; people onboarding and offboarding (security training, access revocation) stay with `hr` only; GDPR in `gap-analysis` is only a certification framework, the privacy audit is `/legal privacy-audit`; added the `hr`↔`legal` and `sales`→`legal` handoffs. fix(audit): `secret-scan` allows 🔴 files only under `vault/`.
 - fix(core): the agents index no longer cuts the mission at abbreviations (`es.`, `e.g.`, `i.e.`, `ecc.`, `etc.`); `/admin rollback` lists in PREPARE the system files added after the tag and removes them with `git rm` (with approval) in the same commit, never `reset --hard`.
 

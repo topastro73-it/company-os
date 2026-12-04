@@ -137,6 +137,22 @@ class SupervisorHookTest(unittest.TestCase):
                     out = self.run_hook(env=env)
                     self.assertIn('"%s"' % want, out)
 
+    def test_fallback_ignores_nested_keys(self):
+        # solo i figli diretti di assistant: valgono; assistant.models.supervisor no
+        env = self._no_yaml_env()
+        cases = [
+            ("nested supervisor", "assistant:\n  models:\n    supervisor: coo\n    judge: always\n", "ceo", False),
+            ("nested after direct", "assistant:\n  supervisor: cfo\n  models:\n    supervisor: coo\n", "cfo", False),
+            ("nested before direct", "assistant:\n  models:\n    supervisor: coo\n  supervisor: cfo\n", "cfo", False),
+            ("four-space direct", "assistant:\n    supervisor: cfo\n    models:\n        supervisor: coo\n", "cfo", False),
+        ]
+        for name, content, want, _ in cases:
+            with self.subTest(case=name):
+                self.cfg(content)
+                out = self.run_hook(env=env)
+                self.assertIn('"%s"' % want, out)
+                self.assertNotIn("always run them", out)
+
     def test_language_syntax_both_parsers(self):
         cases = ["# c\nlanguage: en # nota\n", 'language: "en"\n', "language: >-\n  en\n"]
         for mode, env in (("yaml", None), ("fallback", self._no_yaml_env())):

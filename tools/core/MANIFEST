@@ -1,6 +1,6 @@
 # MANIFEST del core comune di company-os. Generato da tools/core/sync.py: non editare a mano.
 # Un solo MANIFEST, una sola versione (system/CHANGELOG.md). Vedi ADR-004 e ADR-008.
-# version 0.14.0
+# version 0.14.1
 8f36f7b52a8b8d79a6b232540baed3f4ea0b54b2344f6eb7e29f38f4a21b645d  os/agents/admin/AGENT.en.md
 6a9d1ce550501aa622450e70269673f3fec348545748c394fb395be6a4dd7929  os/agents/admin/AGENT.md
 d71649056df85e7e864d1aca668bdf78c3cc8fba823d296ea571fb176afb316b  os/agents/admin/commands/acl-audit.en.md
@@ -165,8 +165,8 @@ ca5d29506ca2fdcf25ae6a9ac903c936e08bef41db1b02c648da2e7a03e6392d  os/agents/hr/c
 3393dd708bb6e44ec73e7b363362edce049d54542a59d364f7349933b5d805b2  os/agents/judge/AGENT.md
 732f50dd001ed826d537693eaa96bedfdaaf1ab7fdf2ad2ad9dc0df226a6d02f  os/agents/judge/commands/check.en.md
 3a146cf23827aba69a2311229a1da853af921aa8bf99bb7605a975f14ea67344  os/agents/judge/commands/check.md
-9d5954385ca924cc62f7712f4a98cac06b329975acbdc74bbc2a723485ad3abc  os/agents/legal/AGENT.en.md
-1ef0c460e46189122198e04174d67c5eafbac4aca733edff93e96487e5d9640b  os/agents/legal/AGENT.md
+da7a70fe2b72af5cc41ba158cf23e30375c42d6bd04a838bba1767d8e0c72f66  os/agents/legal/AGENT.en.md
+12c90b0dcb8a63fd4fd5529309e6063fe7449d375e04c5673c9b4a3938e1657a  os/agents/legal/AGENT.md
 2822a2f1f5bac5bfa263c3b3d614c3eed7ae682bf3e8e43680bb2fbbf6188486  os/agents/legal/commands/ip-review.en.md
 ed753435d749672942d92016292ba2acf42e107f40591744e6752c6733984521  os/agents/legal/commands/ip-review.md
 3caaff9d9b1871989949cc3dd21c40f4a029f7d7dcc2f8017e5e799e8c7d9630  os/agents/legal/commands/privacy-audit.en.md
@@ -402,11 +402,11 @@ d7569661ca70ff58c93c14e08a954b59676af7b806886ca3631518c32e800e79  os/skills/stri
 418e01caeaca8b3b82b0d3ffd8cc83835deb1c0f67c0872f46f7d2a122f7adfc  tools/core/RENAMES
 43610f3b533fd91b11afbd076a84a5a2da062ac4cffb555f31be061f36ab3f8b  tools/core/RENAMES-AGENTS
 e3e334ec54c160199a37091daaf7dba72b75a24ceea5f7dd92eec6775fb7e8f7  tools/core/agents-index.py
-03415f2b8384ed9210e90f400ccc13a1a7a37601e58a6e1e62af4834e7044e4e  tools/core/skills-index.py
-d7014f780e3db954a32f04dbe0fbc6601811bdb7c222c3fbe3f9dc45a504dfb1  tools/core/sync.py
+73b5a4753179b2a76a79f30ff37255dd371436b067b509cc162a2eb7b7202d51  tools/core/skills-index.py
+7d67dfc17c62e7820bc30eedb70387b6b3585efc567626244e727a57025c8212  tools/core/sync.py
 25a1c4b91d60703fc250875a38aa85f065ce5cdedae4191b485602c449a17805  tools/hooks/link-hook.py
-21ae22015715532cf843fa466bcfb6116edb14c87de2cec5fa200ed6e506011c  tools/hooks/link-skills.py
-4f52095bd8b394ec90fb7fd9cc0319374ddfc83b9508a5dfd0fe09223501b385  tools/hooks/supervisor.sh
+04659cd6182848915e2c8c808853bb9a65f687bed47c7eab7aa54b0be32ba3fa  tools/hooks/link-skills.py
+ae4fb6af6127d9a8077f5fb36f49a627d5e371e617f863f4a1eb5535a6674215  tools/hooks/supervisor.sh
 8422a1880056dc2deebdd707f887d35a080dd70ed46efc32b2c56e5e4ee215b0  tools/rag/README.it.md
 7be5f41ad77e18755a96ba06f9fefc8333652fa25fdd8eafda8f51418effbfa2  tools/rag/README.md
 bbbe0a0b1c7906063653f65542d3f1aada5e3282402aabefc9db1d094a4ae10b  tools/rag/__init__.py

@@ -101,11 +101,15 @@ class TestLinks(LinkCase):
         self.assertTrue(os.path.islink(os.path.join(self.dest, "rotto")))
         self.assertIn(".claude/skills/a", r.stdout)
 
-    def test_name_mismatch_warns_and_check_fails(self):
+    def test_name_mismatch_is_not_linked_warns_and_check_fails(self):
         skill(self.tmp, "os/skills", "d", fm_name="altro")
         r = run(self.tmp)
         self.assertEqual(r.returncode, 0)
         self.assertIn("altro", r.stdout)
+        self.assertIn("os/skills/d", r.stdout)
+        self.assertNotIn("d", self.listing())
+        self.assertFalse(os.path.lexists(os.path.join(self.dest, "d")))
+        self.assertFalse(os.path.lexists(os.path.join(self.dest, "altro")))
         r = run(self.tmp, "--check")
         self.assertEqual(r.returncode, 1)
         self.assertIn("os/skills/d", r.stderr)

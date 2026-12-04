@@ -27,7 +27,14 @@
     "enabled": false,
     "main": "main",
     "develop": "develop",
-    "prefixes": { "feature": "feature", "release": "release", "hotfix": "hotfix" },
+    "prefixes": {
+      "feature": "feature",
+      "release": "release",
+      "hotfix": "hotfix"
+    },
     "pr": "none"
+  },
+  "verify": {
+    "suite_command": "bash scripts/audit/secret-scan.sh && python3 scripts/audit/link-lint.py --strict && python3 scripts/audit/ledger-check.py && python3 -m unittest discover -s scripts/audit/tests && python3 scripts/audit/convention-check.py --strict && python3 scripts/audit/i18n-parity.py --strict && python3 scripts/audit/skill-check.py && python3 tools/core/skills-index.py --check && python3 scripts/audit/agent-check.py && python3 tools/core/agents-index.py --check && python3 tools/core/sync.py --check"
   }
 }

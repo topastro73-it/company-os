@@ -15,7 +15,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")
 OSCTL = os.path.join(ROOT, "tools", "osctl", "osctl.py")
 sys.path.insert(0, os.path.join(ROOT, "tools", "osctl"))
 
-from lib.export_template import strip_instance  # noqa: E402
+from lib.export_template import _deny_terms, strip_instance  # noqa: E402
 
 EXPORT_YAML = """target: "../tpl"
 include:
@@ -104,6 +104,30 @@ class ExportRun(unittest.TestCase):
         r = self._run()
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn("os/b.md", r.stdout)
+
+
+class DenyTermsFallback(unittest.TestCase):
+    """company.yaml assente: il loader ripiega su company.example.yaml, i segnaposto non sono termini."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        _write(os.path.join(self.tmp, "config", "company.example.yaml"),
+               'company:\n  legal_name: "<Ragione sociale S.r.l.>"\n  short_name: "<Company>"\n'
+               '  website: "<dominio>"\n')
+        _write(os.path.join(self.tmp, "config", "people.example.yaml"),
+               'people:\n  p1:\n    name: "<Nome Cognome>"\n    emails: ["nome@example.com"]\n')
+
+    def test_example_placeholders_are_not_deny_terms(self):
+        terms = _deny_terms(self.tmp, {"deny_terms": ["Acmecorp"]})
+        self.assertEqual(terms, ["Acmecorp"])
+
+    def test_real_company_values_still_deny(self):
+        _write(os.path.join(self.tmp, "config", "company.yaml"),
+               "company:\n  short_name: Zetaco\n  website: zetaco.example\n")
+        terms = _deny_terms(self.tmp, {})
+        self.assertIn("Zetaco", terms)
+        self.assertIn("zetaco", terms)
 
 
 CORE_YAML = """target: "../tpl"

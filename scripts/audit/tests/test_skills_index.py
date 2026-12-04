@@ -65,6 +65,15 @@ class TestIndex(unittest.TestCase):
         self.assertNotIn("Soldi", en)
         self.assertIn("**mia** (locale) — `os/local/skills/mia/SKILL.md`", it)
         self.assertIn("**mia** (local)", en)
+
+    def test_en_index_links_english_twin(self):
+        run(self.tmp)
+        it, en = read(self.tmp, "os/skills/SKILLS.md"), read(self.tmp, "os/skills/SKILLS.en.md")
+        self.assertIn("`os/skills/alfa/SKILL.md`", it)
+        self.assertNotIn("SKILL.en.md", it)
+        self.assertIn("`os/skills/alfa/SKILL.en.md`", en)
+        self.assertIn("`os/local/skills/mia/SKILL.en.md`", en)
+        self.assertNotIn("/SKILL.md`", en)
         self.assertIn("non editare a mano", it)
         self.assertIn("do not edit by hand", en)
 

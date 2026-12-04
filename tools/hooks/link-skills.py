@@ -12,6 +12,7 @@ Uso:
     --copy       copia le cartelle invece di creare link (default su Windows, o se il link fallisce)
     --check      non scrive: elenca cosa farebbe; exit 1 se una skill non ha un SKILL.md leggibile
                  o ha `name` nel frontmatter diverso dalla cartella
+                 (una skill con `name` diverso dalla cartella non è mai collegata: avviso, exit 0)
     --quiet      non stampa nulla se non cambia nulla; altrimenti una riga di sintesi e gli avvisi
 
 Gestisce solo le voci sue: link che puntano dentro `os/skills/` o `os/local/skills/` e copie con il
@@ -70,7 +71,9 @@ def discover(root):
                 continue
             name = frontmatter_name(skill_md)
             if name is not None and name != p.name:
-                errors.append(f"{rel}: `name` del frontmatter (`{name}`) diverso dalla cartella")
+                errors.append(f"{rel}: `name` del frontmatter (`{name}`) diverso dalla cartella, "
+                              "skill non collegata")
+                continue
             if p.name in found:
                 warnings.append(f"`{p.name}` esiste in {found[p.name][0]} e in {rel}: vince la locale")
             found[p.name] = (rel, local)

@@ -4,6 +4,15 @@ Ogni modifica ai file di sistema (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tool
 una entry qui nello stesso commit. Categorie: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distribuirla su Drive.
 
+## [0.14.1] — fix: allineamenti di agenti, zona compliance e strumenti del core
+
+- fix(agents): `legal` non tratta più i dati personali come 🔴 (regola 2 del kernel): 🔴 è solo l'elenco del kernel in `vault/`, `40-Finance/` e `70-Contratti-Riservati/`; i dati personali seguono le regole normali di privacy. La voce 0.14.0 dice il modello finale una sola volta.
+- fix(zones): `zones/compliance/CLAUDE.md` elenca la cartella `legal/` (scritta dall'agente `legal`) e non dice più che il CEO scrive lì nel ruolo legal.
+- fix(hooks): il parser di ripiego di `supervisor.sh` legge `supervisor`, `language` e `judge` solo come figli diretti di `assistant:`, non chiavi annidate (per esempio `assistant.models.supervisor`).
+- fix(core): il pull ripristina il bit eseguibile dei file eseguibili anche a contenuto invariato e non stampa più l'intestazione degli agenti rinominati quando non ci sono spostamenti.
+- fix(skills): `SKILLS.en.md` rimanda a `SKILL.en.md` di ogni skill (l'indice IT resta su `SKILL.md`); `link-skills.py` non collega una skill il cui `name` nel frontmatter differisce dalla cartella (avviso, exit 0; con `--check` exit 1).
+- fix(osctl): `export-template` non usa i segnaposto di `company.example.yaml` come termini vietati quando manca `config/company.yaml`.
+
 ## [0.14.0] — feat: un solo insieme di agenti per le due famiglie, skill di base e mappa dei rinomini
 
 - feat(agents): `os/agents/` ha 15 agenti, ognuno con `AGENT.md` e `AGENT.en.md`. Le sette coppie con lo
@@ -56,8 +65,8 @@ Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distrib
   aggiorna la tua copia di `core-sync.yml` (indice degli agenti); 5) gli agenti locali, come `moderator`,
   vanno in `os/local/agents/` (o restano dove sono: l'indice li elenca come locali); 6) aggiungi
   `assistant.judge` in `config/company.yaml` se vuoi `always` o `off`; senza la chiave vale `ask`.
-- fix(agents): il confine tra `compliance` e `legal` è senza giri: `compliance` possiede i contratti (commerciali, partner, di lavoro, fornitori) con `contract-review`, `legal` privacy, proprietà intellettuale, termini di servizio e rischio legale; i dati 🔴 di `legal` stanno in `vault/` e `40-Finance/`. `/ceo pending` non elenca più le decisioni proposte: sono in `operating-rhythm` `approvals`.
-- fix(agents): `legal` non assegna più a `hr` esiti su contratti (sono di `compliance`) ma pareri su questioni di persone; la privacy è divisa: `compliance` tiene DPA, vendor assessment ed evidenze GDPR per le certificazioni, `legal` basi giuridiche e audit privacy. Regola 2 del kernel: i dati 🔴 stanno solo in `vault/` (contratti firmati in `vault/contratti/{slug}/`), `40-Finance/` e `70-Contratti-Riservati/`; `20-Clienti/{slug}/contratti/` ha solo un README puntatore.
+- fix(agents): il confine tra `compliance` e `legal` è senza giri: `compliance` possiede i contratti (commerciali, partner, di lavoro, fornitori) con `contract-review`, `legal` privacy, proprietà intellettuale, termini di servizio e rischio legale. `/ceo pending` non elenca più le decisioni proposte: sono in `operating-rhythm` `approvals`.
+- fix(agents): `legal` non assegna più a `hr` esiti su contratti (sono di `compliance`) ma pareri su questioni di persone; la privacy è divisa: `compliance` tiene DPA, vendor assessment ed evidenze GDPR per le certificazioni, `legal` basi giuridiche e audit privacy. Regola 2 del kernel: i dati 🔴 stanno solo in `vault/` (contratti firmati in `vault/contratti/{slug}/`), `40-Finance/` e `70-Contratti-Riservati/`; `20-Clienti/{slug}/contratti/` ha solo un README puntatore. I dati personali non sono 🔴: seguono le regole normali di privacy (mai PII in wiki, learnings, commit message e briefing), anche per `legal`.
 - fix(agents): i contratti firmati 🔴 non stanno più nella cartella contratti del cliente ma solo in `vault/`, `40-Finance/` e `70-Contratti-Riservati/`; onboarding e offboarding di persone (formazione sulla sicurezza, revoca accessi) restano solo di `hr`; il GDPR in `gap-analysis` è solo framework di certificazione, l'audit privacy è `/legal privacy-audit`; aggiunti i passaggi `hr`↔`legal` e `sales`→`legal`. fix(audit): `secret-scan` ammette i file 🔴 solo sotto `vault/`.
 - fix(core): l'indice degli agenti non tronca più la missione alle abbreviazioni (`es.`, `e.g.`, `i.e.`, `ecc.`, `etc.`); `/admin rollback` elenca in PREPARE i file di sistema aggiunti dopo il tag e li rimuove con `git rm` (con approvazione) nello stesso commit, senza mai `reset --hard`.
 

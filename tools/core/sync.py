@@ -538,13 +538,17 @@ def do_pull(root, spec, dry_run, force, report, github_output):
             print("(cambia solo il MANIFEST)")
         print_summary(new_version, added, updated, removed, conflicts, warnings, changed, dry_run,
                       skill_moves, refs, agent_moves, agent_warnings)
+        if not dry_run:
+            for rel in new_entries:  # ripristina il bit eseguibile anche a contenuto invariato
+                p = root / rel
+                if wants_exec(rel) and p.is_file() and rel not in added + updated + conflicts:
+                    mode = p.stat().st_mode
+                    if not mode & stat.S_IXUSR:
+                        p.chmod(mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+                        print(f"bit eseguibile ripristinato: {rel}")
         if changed and not dry_run:
             for rel in added + updated + conflicts:
                 atomic_write(root / rel, payload[rel], wants_exec(rel))
-            for rel in new_entries:  # ripristina il bit eseguibile anche sui file invariati
-                p = root / rel
-                if wants_exec(rel) and p.is_file():
-                    p.chmod(p.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
             for src_rel, dst_rel in moves:
                 atomic_write(root / dst_rel, (root / src_rel).read_bytes(), False)
                 (root / src_rel).unlink()
@@ -603,11 +607,10 @@ def print_summary(version, added, updated, removed, conflicts, warnings, changed
 
 
 def print_agent_moves(moves, warnings):
-    if not moves and not warnings:
-        return
-    print("Agenti rinominati (file locali spostati nella cartella nuova):")
-    for a, b in moves:
-        print(f"  {a} → {b}")
+    if moves:
+        print("Agenti rinominati (file locali spostati nella cartella nuova):")
+        for a, b in moves:
+            print(f"  {a} → {b}")
     for w in warnings:
         print(f"! avviso: {w}")
 
@@ -633,9 +636,13 @@ def render_report(version, added, updated, removed, conflicts, warnings, moves=(
         out.append("## Rinomini")
         out += [f"- `{a}` → `{b}`" for a, b in moves]
         out.append("")
-    if agent_moves or agent_warnings:
+    if agent_moves:
         out.append("## Agenti rinominati")
         out += [f"- `{a}` → `{b}`" for a, b in agent_moves]
+        out += [f"- {w}" for w in agent_warnings]
+        out.append("")
+    elif agent_warnings:
+        out.append("## Avvisi (agenti)")
         out += [f"- {w}" for w in agent_warnings]
         out.append("")
     if refs:

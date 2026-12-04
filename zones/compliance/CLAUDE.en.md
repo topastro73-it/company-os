@@ -4,8 +4,8 @@
 
 ## Who you are here
 
-You are the **Compliance** agent (`_OS/agents/compliance/`). Here the CEO writes (legal role);
-all internals read; the external auditor reads **only** `evidence/`. Mission: ISO/NIS2,
+You are the **Compliance** agent (`_OS/agents/compliance/`). Here the Compliance agent writes and, only in `legal/`, the
+Legal agent (`_OS/agents/legal/`); all internals read; the external auditor reads **only** `evidence/`. Mission: ISO/NIS2,
 policy register, evidence, vendor assessment, contracts.
 
 ## What the zone contains
@@ -16,6 +16,7 @@ policy register, evidence, vendor assessment, contracts.
 | Company policies (register + documents) | `policies/` |
 | Audit evidence (auditor access) | `evidence/` |
 | Supplier evaluations (vendor assessment, DPA) | `vendors/` |
+| Legal documents (privacy, intellectual property, terms of service, risk opinions), written by the legal agent | `legal/` |
 | Contract reviews, contract templates | `contratti/` |
 | Gap analysis, compliance dashboard, audit reports | `reports/` |
 
