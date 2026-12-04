@@ -24,3 +24,10 @@ _2026-12-04 · at ad96dd0_
 
 **Why:** DEC-040: le istanze derivano e aggiornano il core da qui invece di mantenerne copie divergenti
 
+## ADR-005 — Le regole comuni del kernel vivono in un file a parte, bloccato e distribuito dal master; il CLAUDE.md di ogni istanza lo richiama e tiene solo le parti proprie
+_2026-12-04 · at 5497f49_
+
+**Why:** Il CLAUDE.md mescola regole comuni e dati d'istanza: separarle permette di distribuire le prime senza toccare le seconde (fase 1, scelta 2A)
+
+**Rejected:** Blocco tra marcatori dentro CLAUDE.md riscritto dal sync
+
