@@ -23,3 +23,24 @@ _2026-12-04 · at ad96dd0_
 _2026-12-04 · at ad96dd0_
 
 **Why:** DEC-040: le istanze derivano e aggiornano il core da qui invece di mantenerne copie divergenti
+
+## ADR-005 — Le regole comuni del kernel vivono in un file a parte, bloccato e distribuito dal master; il CLAUDE.md di ogni istanza lo richiama e tiene solo le parti proprie
+_2026-12-04 · at 5497f49_
+
+**Why:** Il CLAUDE.md mescola regole comuni e dati d'istanza: separarle permette di distribuire le prime senza toccare le seconde (fase 1, scelta 2A)
+
+**Rejected:** Blocco tra marcatori dentro CLAUDE.md riscritto dal sync
+
+## ADR-006 — I file del core sono bloccati nelle istanze; le varianti vivono in file locali fuori dal MANIFEST
+_2026-12-04 · at 5497f49_
+
+**Why:** Una copia modificata a mano diverge in silenzio; --check la rende visibile e le varianti restano esplicite (fase 1, scelta 3A)
+
+**Rejected:** Override: un file del core modificato nell'istanza viene saltato dal sync
+
+## ADR-007 — Le istanze tirano il core da company-os con un workflow GitHub notturno che apre una PR e la unisce da sola a CI verde; --check gira a ogni push
+_2026-12-04 · at 5497f49_
+
+**Why:** L'aggiornamento non deve dipendere dalla memoria di nessuno e il master non deve conoscere le istanze (fase 1, scelta 4 A1)
+
+**Rejected:** Push dal master con sync --to; job launchd sul Mac; gancio a inizio sessione
