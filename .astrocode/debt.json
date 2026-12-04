@@ -2,6 +2,16 @@
   "version": 1,
   "debt": [
     {
+      "id": "2026-12-04-compliance-zone-claude-md-does-not-list",
+      "title": "Compliance zone CLAUDE.md does not list the legal/ folder and still says the CEO writes there in the legal role",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-04T16:50:19.357Z",
+      "why": "The legal agent writes to compliance/legal/ but the zone output table has no legal/ row and its header predates the legal agent",
+      "phase": "4",
+      "file": "zones/compliance/CLAUDE.md"
+    },
+    {
       "id": "2026-12-04-export-leak-scan-treats-example-config",
       "title": "export leak-scan treats example-config placeholders as deny terms",
       "status": "open",
@@ -20,6 +30,16 @@
       "why": "Without PyYAML, assistant:{supervisor: coo, models:{supervisor: cfo}} prints cfo while PyYAML prints coo; no schema key is nested like that",
       "phase": "2",
       "file": "tools/hooks/supervisor.sh"
+    },
+    {
+      "id": "2026-12-04-legal-guardrail-classifies-personal",
+      "title": "legal guardrail classifies personal data as red tier, unlike the kernel",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-04T16:50:19.461Z",
+      "why": "Read literally it forbids contacts and people data in ordinary zones; stricter than kernel rule 2, not a leak",
+      "phase": "4",
+      "file": "os/agents/legal/AGENT.md"
     },
     {
       "id": "2026-12-04-link-skills-links-a-skill-whose-name",
@@ -52,6 +72,16 @@
       "file": "tools/core/sync.py"
     },
     {
+      "id": "2026-12-04-sector-specific-wording-pre-existing-in",
+      "title": "Sector-specific wording pre-existing in company-os agents (Italian SRL and grant programmes in finance, B2B2B/PMI in product, delivery, marketing)",
+      "status": "open",
+      "cost": "medium",
+      "found_at": "2026-12-04T16:50:19.770Z",
+      "why": "Phase 4 neutralized only lines touched by merges (answer 8); the rest stays vertical-specific in a generic template",
+      "phase": "4",
+      "file": "os/agents/finance/AGENT.md"
+    },
+    {
       "id": "2026-12-04-skills-en-md-links-skill-md-instead-of",
       "title": "SKILLS.en.md links SKILL.md instead of SKILL.en.md",
       "status": "open",
@@ -60,6 +90,26 @@
       "why": "The English index points each skill to its Italian file, so an English instance opens the Italian version",
       "phase": "3",
       "file": "tools/core/skills-index.py"
+    },
+    {
+      "id": "2026-12-04-the-0-14-0-changelog-entry-contradicts",
+      "title": "The 0.14.0 changelog entry contradicts itself on where red-tier data lives",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-04T16:50:19.562Z",
+      "why": "One fix bullet lists vault/ and 40-Finance/ only, a later bullet adds 70-Contratti-Riservati/",
+      "phase": "4",
+      "file": "system/CHANGELOG.md"
+    },
+    {
+      "id": "2026-12-04-the-pull-prints-the-renamed-agents",
+      "title": "The pull prints the renamed-agents header with no moves",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-04T16:50:19.665Z",
+      "why": "An idempotent second pull prints an empty 'Agenti rinominati' header, which reads as if something moved",
+      "phase": "4",
+      "file": "tools/core/sync.py"
     }
   ]
 }
