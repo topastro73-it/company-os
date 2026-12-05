@@ -89,7 +89,8 @@ down, model missing, failure halfway) becomes a warning on stderr and the exit c
 
 ## Privacy
 
-- 🔴 in every repo, cannot be removed: `vault/`, `local/`, `private/` folders, files with
+- 🔴 in every repo, cannot be removed: `vault/` and `private/` folders at any depth, `local/` at the
+  repo root only (a deeper `local/`, such as `os/local/`, is indexed), files with
   `-signed-`, `iban-`, `cf-`, `cap-table` in the name, frontmatter with `RESTRICTED` or 🔴 (keys
   `tier`, `privacy`, `privacy_tier`, `privacy-tier`, any case, lists and BOM included).
 - 🔴 for one repo: `restricted_prefixes` and `restricted_patterns` in `config/rag-profile.json`.

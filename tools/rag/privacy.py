@@ -4,7 +4,7 @@ L'indice resta sulla macchina (system/rag/ è gitignored), quindi i file 🔴 PO
 nella ricerca locale, ma solo con `rag.include_restricted: true` nel file di config del repo.
 Default: false. `local/` (scratch personale, gitignored) resta fuori in ogni caso.
 
-Regole fisse: `vault/` e `local/`. Le regole del repo (prefissi e pattern) vengono da
+Regole fisse: `vault/` a ogni profondità e `local/` alla radice (non `os/local/`). Le regole del repo (prefissi e pattern) vengono da
 `config/rag-profile.json` (vedi profile.py). Ogni funzione accetta `root` per leggere il
 profilo del repo giusto; senza `root` vale il repo che contiene questo modulo.
 """

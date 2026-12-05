@@ -12,8 +12,11 @@ specifico del repo vive in `config/rag-profile.json`, fuori dal modulo:
       "env_include_restricted": false        # true = vale anche RAG_INCLUDE_RESTRICTED=1|0
     }
 
-`vault/`, `local/` e i pattern di BASE_RESTRICTED_PATTERNS (private/, -signed-, iban-, cf-,
-cap-table) sono 🔴 in ogni repo e non si possono togliere: il profilo può solo aggiungerne. Prefissi e pattern valgono senza distinzione di maiuscole.
+Sono 🔴 in ogni repo e non si possono togliere (il profilo può solo aggiungerne): ogni cartella
+`vault/` a qualunque profondità, `local/` solo alla radice del repo (lo scratch personale,
+gitignorato) e gli altri pattern di BASE_RESTRICTED_PATTERNS (private/, -signed-, iban-, cf-,
+cap-table). Una cartella `local/` più in basso, per esempio `os/local/` (varianti d'istanza:
+regole e agenti), non è 🔴 e si indicizza. Prefissi e pattern valgono senza distinzione di maiuscole.
 """
 import json
 import re
@@ -24,7 +27,8 @@ PROFILE_FILE = Path("config") / "rag-profile.json"
 # Fissi, non sovrascrivibili dal profilo.
 BASE_RESTRICTED_PREFIXES = ("vault/", "local/")
 BASE_RESTRICTED_PATTERNS = (
-    r"(^|/)(vault|local)(/|$)",
+    r"(^|/)vault(/|$)",         # vault/ a qualunque profondità
+    r"^local(/|$)",             # local/ solo alla radice (scratch personale); os/local/ si indicizza
     r"(^|/)private(/|$)",       # cartelle private (es. partners/*/private/)
     r"-signed-",                # documenti firmati
     r"(^|/)iban-",
@@ -60,7 +64,7 @@ class Profile:
 
 
 def load_profile(root):
-    """Profilo del repo in `root`. File assente → solo le regole fisse (vault/, local/)."""
+    """Profilo del repo in `root`. File assente → solo le regole fisse (vault/, local/ alla radice)."""
     path = Path(root) / PROFILE_FILE
     try:
         key = (str(path.resolve()), path.stat().st_mtime_ns)

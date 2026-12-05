@@ -1,6 +1,6 @@
 # MANIFEST del core comune di company-os. Generato da tools/core/sync.py: non editare a mano.
 # Un solo MANIFEST, una sola versione (system/CHANGELOG.md). Vedi ADR-004 e ADR-008.
-# version 0.14.1
+# version 0.14.2
 8f36f7b52a8b8d79a6b232540baed3f4ea0b54b2344f6eb7e29f38f4a21b645d  os/agents/admin/AGENT.en.md
 6a9d1ce550501aa622450e70269673f3fec348545748c394fb395be6a4dd7929  os/agents/admin/AGENT.md
 d71649056df85e7e864d1aca668bdf78c3cc8fba823d296ea571fb176afb316b  os/agents/admin/commands/acl-audit.en.md
@@ -407,8 +407,8 @@ e3e334ec54c160199a37091daaf7dba72b75a24ceea5f7dd92eec6775fb7e8f7  tools/core/age
 25a1c4b91d60703fc250875a38aa85f065ce5cdedae4191b485602c449a17805  tools/hooks/link-hook.py
 04659cd6182848915e2c8c808853bb9a65f687bed47c7eab7aa54b0be32ba3fa  tools/hooks/link-skills.py
 ae4fb6af6127d9a8077f5fb36f49a627d5e371e617f863f4a1eb5535a6674215  tools/hooks/supervisor.sh
-8422a1880056dc2deebdd707f887d35a080dd70ed46efc32b2c56e5e4ee215b0  tools/rag/README.it.md
-7be5f41ad77e18755a96ba06f9fefc8333652fa25fdd8eafda8f51418effbfa2  tools/rag/README.md
+4a5b8c3e02a303fdd11543f5224b1c96aa881e0983862f00cbea649156820d70  tools/rag/README.it.md
+fbf664ce7f23f700336163814f6d0842b3d5b44b840ef28c87463845abbaad22  tools/rag/README.md
 bbbe0a0b1c7906063653f65542d3f1aada5e3282402aabefc9db1d094a4ae10b  tools/rag/__init__.py
 4033f059f0c501b7b2ab76381e72630a3f1951bc57ead556be44761a251c1dc0  tools/rag/chunker.py
 b52711884f2be3c34e5457a07b62c48cf5bea26e72b360cceb4b978b7daffbc1  tools/rag/cli.py
@@ -417,12 +417,12 @@ b52711884f2be3c34e5457a07b62c48cf5bea26e72b360cceb4b978b7daffbc1  tools/rag/cli.
 4b046a6acf584cc9f7e7cd8f44d53c4a57b7dc01df5e0fbadce954243a31af57  tools/rag/embedder.py
 991465d6165dd5418c42adcc5593cfb5b75ef2269d973c24fd869cc95d507b0f  tools/rag/hybrid.py
 360806010f6d7b810f3dcdd808d208c6ade0d340ae94b696595ac2f3463a48d8  tools/rag/keywords.py
-df40a00df5aab01b708328850f3a91f06decd8b5435055fccd1d0b4eadf19fa2  tools/rag/privacy.py
-fa5caf2e36cbf3d4fdfba2a32c33f6981e7d9db6953a4cef7e670c06d47563f9  tools/rag/profile.py
+36287c8c35dce6793df38aefa27be596eac016f31402e8ff81f18c28c87f3fee  tools/rag/privacy.py
+def64e4bd6502ed26cd53673b8479aa695d353ad3060c967865366334396249b  tools/rag/profile.py
 6b107fa6f29ba2d2c3603db3b05b3bcc14da6fa455bcc185e0488022b5da37c8  tools/rag/rag-embed.py
 aaa6cef6f7a1a3b1637cfa065ed11e6c582d79a04fcdd7f414b986c1d489c7c5  tools/rag/rag-index.py
 84250b963cee93252e251eda02564d92f83fcaf34dc9a8d8a2a82d276bb2113d  tools/rag/rag-refresh.py
 6a006b2c9f1a933a61187092ceb844bd7f73cfbcf920953d1a8552e8d9f17468  tools/rag/rag-search.py
 bf69776760343cc488054a2a77f17187da3aeb317276c54c48fede25046b0102  tools/rag/store.py
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  tools/rag/tests/__init__.py
-fcfed2bdeba598fded7422f2a0391cf348485d305fa738ed033686b31d97f9ce  tools/rag/tests/test_rag.py
+59fc906f9cc518d344093f160d254e6e7695d4ae6aa5113c3ba6e3be7284cc54  tools/rag/tests/test_rag.py
