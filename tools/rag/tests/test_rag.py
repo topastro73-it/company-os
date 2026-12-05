@@ -154,6 +154,8 @@ class ProfileTest(unittest.TestCase):
                 json.dump({"repo": "x", "restricted_prefixes": [], "restricted_patterns": []}, fh)
             for p in ("vault/a.md", "local/a.md", "x/private/a.md", "x/a-signed-1.md", "iban-a.md", "cap-table.md"):
                 self.assertTrue(privacy.is_restricted(p, None, tmp), p)
+            for p in ("os/local/CLAUDE.local.md", "os/local/agents/ceo/AGENT.md"):
+                self.assertFalse(privacy.is_restricted(p, None, tmp), p)
             with open(os.path.join(tmp, PROFILE_FILE), "w", encoding="utf-8") as fh:
                 json.dump({"repo": "x", "include_everything": True}, fh)
             with self.assertRaises(ValueError):
@@ -183,6 +185,16 @@ class PrivacyTest(unittest.TestCase):
         self.assertFalse(privacy.is_indexable("local/x.md", None, include_restricted=True))
         self.assertTrue(privacy.is_indexable("vault/x.md", None, include_restricted=True))
         self.assertFalse(privacy.is_indexable("vault/x.md", None, include_restricted=False))
+
+    def test_only_root_local_is_restricted(self):
+        # os/local/ (varianti d'istanza: regole e agenti) entra nell'indice; local/ alla radice no.
+        for p in ("os/local/CLAUDE.local.md", "os/local/agents/ceo/AGENT.md"):
+            self.assertFalse(privacy.is_restricted(p), p)
+            self.assertTrue(privacy.is_indexable(p, None, include_restricted=False), p)
+        for p in ("local/x.md", "vault/x.md", "a/vault/x.md"):
+            self.assertTrue(privacy.is_restricted(p), p)
+            self.assertFalse(privacy.is_indexable(p, None, include_restricted=False), p)
+        self.assertFalse(privacy.is_indexable("local/x.md", None, include_restricted=True))
 
 
 class ConfigTest(RagTestBase):

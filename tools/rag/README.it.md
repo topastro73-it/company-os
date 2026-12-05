@@ -89,7 +89,8 @@ che aggiorna prima anche l'indice a parole chiave): ricalcola solo i file cambia
 
 ## Privacy
 
-- 🔴 in ogni repo, non si possono togliere: `vault/`, `local/`, cartelle `private/`, file con
+- 🔴 in ogni repo, non si possono togliere: cartelle `vault/` e `private/` a ogni profondità,
+  `local/` solo alla radice (un `local/` più in basso, come `os/local/`, si indicizza), file con
   `-signed-`, `iban-`, `cf-`, `cap-table` nel nome, frontmatter con `RESTRICTED` o 🔴 (chiavi
   `tier`, `privacy`, `privacy_tier`, `privacy-tier`, maiuscole e liste comprese, BOM compreso).
 - 🔴 del singolo repo: `restricted_prefixes` e `restricted_patterns` in `config/rag-profile.json`.

@@ -4,6 +4,10 @@ Every change to system files (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tools/`)
 an entry here in the same commit. Categories: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. After merging a system change → `osctl publish` to distribute it to Drive.
 
+## [0.14.2] — fix: the RAG treats only root `local/` as 🔴, `os/local/` is indexed
+
+- fix(rag): the fixed pattern in `tools/rag/profile.py` marked every `local/` folder at any depth as 🔴, so `os/local/` (instance variants: rules and agents, not restricted data) stayed out of every instance's index and the profile could not undo it. Now `local/` is 🔴 (and always excluded) only at the repo root, where the gitignored personal scratch lives; `vault/` stays 🔴 at any depth. Docstrings of `profile.py` and `privacy.py` and the RAG README updated; new tests for `os/local/`.
+
 ## [0.14.1] — fix: alignments for agents, the compliance zone and core tools
 
 - fix(agents): `legal` no longer treats personal data as 🔴 (kernel rule 2): 🔴 is only the kernel's list in `vault/`, `40-Finance/` and `70-Contratti-Riservati/`; personal data follows the normal privacy rules. The 0.14.0 entry states the final model once.
