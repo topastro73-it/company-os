@@ -4,6 +4,10 @@ Every change to system files (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tools/`)
 an entry here in the same commit. Categories: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. After merging a system change → `osctl publish` to distribute it to Drive.
 
+## [0.14.3] — change: context search looks everywhere before asking for a fact
+
+- change(skills): `context-search` (IT/EN) extends step 1 and the answer. If the question is about a fact of the person you work with (link, name, number, date, where a file is, who someone is, what was decided) and the RAG does not find it, grep all the nearby portfolio repos, including the parts that copies and snapshots do not carry, then the external sources. A command that fails or comes back empty because of an error does not count as "not there". Ask only after that, and the question says where you searched; this also holds for facts missing mid-task. It comes from a real case: a link asked of the user that appeared hundreds of times in a nearby repo's marketing. Instances get it with the next core pull.
+
 ## [0.14.2] — fix: the RAG treats only root `local/` as 🔴, `os/local/` is indexed
 
 - fix(rag): the fixed pattern in `tools/rag/profile.py` marked every `local/` folder at any depth as 🔴, so `os/local/` (instance variants: rules and agents, not restricted data) stayed out of every instance's index and the profile could not undo it. Now `local/` is 🔴 (and always excluded) only at the repo root, where the gitignored personal scratch lives; `vault/` stays 🔴 at any depth. Docstrings of `profile.py` and `privacy.py` and the RAG README updated; new tests for `os/local/`.

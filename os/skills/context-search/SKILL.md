@@ -21,11 +21,22 @@ la carica a ogni messaggio.
    Il wrapper aggiorna da solo l'indice incrementale prima di cercare. Aggiungi `--semantic` solo
    se esiste un indice semantico (vedi `tools/rag/README.md`). I contenuti 🔴 restano fuori dalla
    ricerca e dal prompt secondo `llm.restricted` in `config/company.yaml`.
+
+   **Se la domanda riguarda un fatto della persona con cui lavori** (un link, un nome, un numero,
+   una data, dove sta un file, chi è una persona, cosa si è deciso) e il RAG non lo trova, il passo 1
+   non è finito: fai un grep su tutti i repo vicini del portfolio (le cartelle accanto a questo repo),
+   comprese le parti che le copie e gli snapshot non portano (marketing, commerciale, delivery). Poi
+   il passo 2. Un comando che fallisce o esce vuoto per un errore non vale come "non c'è": leggi
+   l'output e rilancialo corretto.
 2. **Cerca nelle fonti esterne**, solo se `assistant.context_sources` in `config/company.yaml` è
    presente e non vuota: interroga ogni fonte elencata **in sola lettura**. Se la chiave manca o è
    vuota, salta questo passo senza segnalarlo come errore. Non scrivere mai in queste fonti.
 3. **Cita i file trovati.** Nella risposta nomina i percorsi dei file da cui viene ogni fatto
    (`percorso/file.md`). Un fatto senza fonte si dichiara tale.
+   Prima di chiedere alla persona un fatto suo, i passi 1 e 2 vanno fatti tutti: quello che il
+   sistema sa non si chiede. Se alla fine chiedi, la domanda dice dove hai cercato e perché non
+   basta. Vale anche a metà lavoro: un dato mancante in una slide, in una mail o in un documento si
+   cerca, non resta come segnaposto.
 4. **Dichiara la ricerca nella riga finale.** Il campo `RAG` della riga di trasparenza vale
    `yes` solo se la ricerca del passo 1 è stata fatta davvero in questo messaggio, altrimenti `no`.
    Se non trovi nulla, scrivi "non trovato": non inventare.
