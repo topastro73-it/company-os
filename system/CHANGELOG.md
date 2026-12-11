@@ -4,6 +4,10 @@ Ogni modifica ai file di sistema (`os/`, `zones/`, `config/`, `CLAUDE.md`, `tool
 una entry qui nello stesso commit. Categorie: `feat` / `change` / `fix` / `breaking` / `refactor`.
 Semver. Dopo il merge di una modifica di sistema → `osctl publish` per distribuirla su Drive.
 
+## [0.14.3] — change: la ricerca nel contesto cerca ovunque prima di chiedere un fatto
+
+- change(skills): `context-search` (IT/EN) estende il passo 1 e la risposta. Se la domanda riguarda un fatto della persona con cui si lavora (link, nome, numero, data, dove sta un file, chi è una persona, cosa si è deciso) e il RAG non lo trova, si fa un grep su tutti i repo vicini del portfolio, comprese le parti che copie e snapshot non portano, poi le fonti esterne. Un comando che fallisce o esce vuoto per un errore non vale come "non c'è". Si chiede solo dopo, e la domanda dice dove si è cercato; vale anche per i dati mancanti a metà lavoro. Nasce da un caso reale: un link chiesto all'utente che compariva centinaia di volte nel marketing di un repo vicino. Le istanze lo ricevono con il prossimo pull del core.
+
 ## [0.14.2] — fix: il RAG tratta come 🔴 solo `local/` alla radice, `os/local/` si indicizza
 
 - fix(rag): il pattern fisso di `tools/rag/profile.py` marcava 🔴 ogni cartella `local/` a qualunque profondità, quindi `os/local/` (varianti d'istanza: regole e agenti, non dati riservati) restava fuori dall'indice di ogni istanza e il profilo non poteva rimediare. Ora `local/` è 🔴 (e sempre escluso) solo alla radice del repo, dove vive lo scratch personale gitignorato; `vault/` resta 🔴 a qualunque profondità. Docstring di `profile.py` e `privacy.py` e README del RAG aggiornati; nuovi test per `os/local/`.

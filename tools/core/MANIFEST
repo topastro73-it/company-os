@@ -1,6 +1,6 @@
 # MANIFEST del core comune di company-os. Generato da tools/core/sync.py: non editare a mano.
 # Un solo MANIFEST, una sola versione (system/CHANGELOG.md). Vedi ADR-004 e ADR-008.
-# version 0.14.2
+# version 0.14.3
 8f36f7b52a8b8d79a6b232540baed3f4ea0b54b2344f6eb7e29f38f4a21b645d  os/agents/admin/AGENT.en.md
 6a9d1ce550501aa622450e70269673f3fec348545748c394fb395be6a4dd7929  os/agents/admin/AGENT.md
 d71649056df85e7e864d1aca668bdf78c3cc8fba823d296ea571fb176afb316b  os/agents/admin/commands/acl-audit.en.md
@@ -301,8 +301,8 @@ e4425eb35e840084909b00e650eafcf21e65b47218be26a5789e9ac87bfc466a  os/skills/clic
 7a184d3159d741160baf8800c20cf1d9718fa348fcf4064f7dcc2258d9822184  os/skills/communication-principles/SKILL.md
 1284530ea34a1047399be6f7ac557b2bc4727c999921e91a714c6908c5d90b48  os/skills/content-library/SKILL.en.md
 80546160a4f8cf3e5ed456646e8041f3920854a147f2ea77f9d4a4a55febd1ad  os/skills/content-library/SKILL.md
-64cee3a52ba88159f9683415b43f7dd8fad566fa81139abf727705c87aff06e7  os/skills/context-search/SKILL.en.md
-ff9adf44d6a2ebf5ebbca2d1271f359916fde8441ee78e560cbba3960aded952  os/skills/context-search/SKILL.md
+032c3c362745d668fe311f234b34a1e62ab8f0280b4ad4e16a363f85eb5b1c7c  os/skills/context-search/SKILL.en.md
+d1f0f14377e49dfe4a4e98a5c9b88454d91376185294ee4d338609c6cd1cd4db  os/skills/context-search/SKILL.md
 1ccf32e4fb8d1876e3c8eb4e42ef31ab43266e0bb760a0430a38b3ecc7104a41  os/skills/customer-success/SKILL.en.md
 567d03f1a708320af359efb17dfa623e9fac6fd1313f5aa791ca48c35dd660b1  os/skills/customer-success/SKILL.md
 abd46735305e5a38d5ebeb5b3630bde877028e0541d28b924ce49b03d45c5a80  os/skills/customer-success/references/segments.en.md
